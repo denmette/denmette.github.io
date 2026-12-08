@@ -19,7 +19,7 @@ Onderwerpen die nog openstaan voor latere posts.
 ## Reflectie
 
 - [ ] Sollicitatiegesprekken door de jaren heen: technische kennis, groei en de plaats van iemand in het team
-  Concept: [Interviews door de jaren heen](/Users/macs/Coding/Personal/denmette.github.io/content/posts/interviews-door-de-jaren-heen/index.md)
+  Concept: [Interviews door de jaren heen](/Users/macs/Coding/Personal/denmette.github.io/content/posts/2026-12-16-interviews-door-de-jaren-heen/index.md)
   Onderwerpen: `reflectie`, `java`
 - [ ] Top Vakantie en mijn parcours als instructeur in het jeugdwerk
   Onderwerp: `reflectie`

@@ -3,9 +3,9 @@ title: "Interviews door de jaren heen: hard voor de feiten, zacht voor de mens"
 description: "Hoe ik sollicitatiegesprekken in softwareteams aanpak: aandacht voor technische kennis, groeiruimte en de plaats van iemand in het team."
 summary: "Een sollicitatiegesprek gaat voor mij over meer dan de juiste antwoorden. Wat weet iemand vandaag, wat kan die persoon leren en hoe vinden kandidaat en team elkaar? Door de jaren heen zijn mijn vragen veranderd, maar die insteek is gebleven."
 author: "Maarten"
-date: 2026-10-19
-lastmod: 2026-10-19
-slug: "interviews-door-de-jaren-heen"
+date: 2026-12-16
+lastmod: 2026-12-16
+slug: "202612-interviews-door-de-jaren-heen"
 draft: true
 tags: [reflectie, java]
 cover:
