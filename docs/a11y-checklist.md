@@ -1,6 +1,7 @@
-# Accessibility checklist (Hugo theme)
+# Accessibility checklist
 
-Use this list for quick manual checks after template or content changes.
+Use this list for quick manual checks after template or content changes. The skip link, the focus outline and the
+keyboard shortcut of the search are also tested in a browser: `UC001KeyboardBrowserTest`, `UC004SearchPostsBrowserTest`.
 
 ## Keyboard-only navigation flow
 - Tab from the top of the page: focus starts on the skip link, then header controls, then nav, then main content.
