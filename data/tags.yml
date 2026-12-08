@@ -1,0 +1,35 @@
+# The tags of the posts: the title, description and summary of every tag page (was content/tags/*/_index.md).
+# A tag without an entry here gets its own name as title (UC-003 BR-004).
+tags:
+  gitops:
+    title: "GitOps"
+    description: "Over Git als bron van waarheid, deployflows en het veilig beheren van infrastructuur in mijn homelab."
+    summary: "Hoe versiebeheer en deployments elkaar versterken in de praktijk."
+  homelab:
+    title: "Homelab"
+    description: "Praktische stukken over mijn thuissetup, home automation en de technische keuzes die daarachter zitten."
+    summary: "Van domotica tot infrastructuur in mijn eigen homelab."
+  java:
+    title: "Java"
+    description: "Persoonlijke en technische stukken over Java, van taalkeuzes en testing tot onderhoud van bestaande systemen."
+    summary: "Java als vak, gereedschap en constante in mijn werk."
+  monitoring:
+    title: "Monitoring"
+    description: "Over zicht krijgen op systemen, signalen juist interpreteren en alerting werkbaar houden in een homelab."
+    summary: "Monitoring en alerting die nuttig blijven in plaats van lawaai te worden."
+  obsidian:
+    title: "Obsidian"
+    description: "Hoe ik Obsidian gebruik om notities, check-ins en persoonlijk werkritme eenvoudiger te maken."
+    summary: "Praktische workflows met Obsidian voor denken en opvolgen."
+  podcast:
+    title: "Podcast"
+    description: "Achtergrond bij JCast en andere stukken waarin audio, community en het delen van ervaring samenkomen."
+    summary: "Verhalen over podcasten, community en waarom gesprekken blijven hangen."
+  reflectie:
+    title: "Reflectie"
+    description: "Meer persoonlijke stukken over werk, leren, leiderschap en keuzes die pas achteraf echt beginnen te landen."
+    summary: "Persoonlijke reflecties over werk, groei en wat onderweg blijft hangen."
+  webontwikkeling:
+    title: "Webontwikkeling"
+    description: "Over de technische kant van websites, metadata, structuur en keuzes die invloed hebben op performance en vindbaarheid."
+    summary: "Webontwikkeling met aandacht voor inhoud, structuur en kwaliteit."

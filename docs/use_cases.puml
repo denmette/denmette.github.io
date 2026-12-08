@@ -1,0 +1,36 @@
+@startuml Use Cases Overview
+left to right direction
+
+actor "Reader" as reader
+actor "Author" as author
+actor "Release Scheduler" as scheduler
+actor "Search Engine" as searchengine
+actor "Comment Service" as comments
+actor "Analytics Provider" as analytics
+
+rectangle "casteels.dev" {
+    usecase "UC-001\nBrowse Posts" as UC001
+    usecase "UC-002\nRead Post" as UC002
+    usecase "UC-003\nExplore Tags" as UC003
+    usecase "UC-004\nSearch Posts" as UC004
+    usecase "UC-005\nIndex The Site" as UC005
+    usecase "UC-006\nGive Analytics Consent" as UC006
+    usecase "UC-007\nPublish Post" as UC007
+    usecase "UC-008\nMeet The Author" as UC008
+}
+
+reader --> UC001
+reader --> UC002
+reader --> UC003
+reader --> UC004
+reader --> UC006
+reader --> UC008
+searchengine --> UC005
+author --> UC007
+scheduler --> UC007
+
+UC002 --> comments
+UC006 --> analytics
+UC007 --> searchengine
+
+@enduml

@@ -1,0 +1,134 @@
+name: Deploy the site to S3
+
+# UC-007. Four jobs, each with only what it needs to move on:
+#   build   the build and its checks (build.yml, the same as every pull request)
+#   deploy  the only job with the AWS keys: the checked site to S3
+#   verify  waits until casteels.dev serves this build
+#   notify  tells IndexNow, only once readers get the change
+# A failure points at one job, and that job can be run again on its own.
+
+on:
+  push:
+    branches:
+      - main
+  # By hand, and by publish-due.yml when a post dated in the future came due.
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  # gh run list: the commit of the last successful deploy, for IndexNow.
+  actions: read
+
+# UC-007 BR-009 and A9. One deploy at a time, so two S3 syncs never run
+# against each other. A deploy that starts while one runs waits for it; when
+# a third arrives, GitHub drops the waiting one, which loses nothing: the
+# newest run builds the newest main, and IndexNow compares with what is live
+# rather than with its own push.
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  deploy:
+    name: Publish to S3
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Take the built site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: target
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: eu-west-1
+
+      # --delete: a file the build no longer has leaves the bucket too, as
+      # with the Hugo deploy.
+      - name: Sync to S3
+        run: aws s3 sync target/roq/ "s3://${{ secrets.S3_BUCKET_NAME }}/" --delete
+
+  # CloudFront can serve the previous version of a page until its cache lets
+  # go. Rather than waiting a guessed time, ask casteels.dev until every page,
+  # the sitemap and the files at the root match the build (UC-007 A8).
+  verify:
+    name: Check that casteels.dev serves this build
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts
+
+      - name: Take the built site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: target
+
+      - name: Compare casteels.dev with the build
+        run: bash scripts/verify-live.sh
+
+  notify:
+    name: Notify IndexNow
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history: without the live sitemap, IndexNow falls back to the
+          # content changed since the commit the live site was built from.
+          fetch-depth: 0
+
+      - name: Take the built site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: target
+
+      - name: Restore IndexNow submission state
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .indexnow-state.json
+          # No hashFiles: this state changes on every run, so it is keyed by
+          # branch and run, and the newest one is restored.
+          key: indexnow-state-${{ github.ref_name }}
+          restore-keys: |
+            indexnow-state-
+
+      # The live site was built from the last successful deploy, not from the
+      # push before this one: a waiting deploy can have been dropped, and a
+      # scheduled publish has no push at all.
+      - name: Find the commit the live site was built from
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(gh run list --workflow deploy.yml --branch main --status success --limit 1 \
+            --json headSha --jq '.[0].headSha // empty' || true)
+          echo "Live site built from: ${sha:-unknown}"
+          echo "sha=${sha}" >> "$GITHUB_OUTPUT"
+
+      # PREVIOUS_SITEMAP is what was live before the sync, kept by the build.
+      - name: Submit URLs to IndexNow
+        env:
+          BEFORE_SHA: ${{ steps.live.outputs.sha || github.event.before }}
+          PREVIOUS_SITEMAP: target/live-sitemap.xml
+          AFTER_SHA: ${{ github.sha }}
+        run: bash scripts/submit-indexnow.sh
+
+      - name: Save IndexNow submission state
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .indexnow-state.json
+          key: indexnow-state-${{ github.ref_name }}-${{ github.run_id }}

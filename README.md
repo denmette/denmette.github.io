@@ -1,83 +1,101 @@
-# denmette.github.io
+# casteels.dev
 
-Personal blog for Maarten Casteels at `https://casteels.dev`, built with Hugo and a custom theme.
+De broncode en de inhoud van `https://casteels.dev`, de persoonlijke blog van Maarten Casteels. De site wordt gebouwd met
+[Quarkus Roq](https://iamroq.com), een statische sitegenerator op Quarkus, en draait op S3 achter CloudFront.
 
-## Stack
-- Hugo (site generation)
-- Tailwind CSS + PostCSS (styling)
-- Pagefind (static search index)
-- AWS S3 + CloudFront + Route53 (hosting)
-- Terraform (infrastructure as code)
+## Wat je nodig hebt
 
-## Local development
-Requirements:
-- Hugo (extended)
-- Node.js + npm
+- Java 25 (Maven zit in de repo: `./mvnw`)
+- [JBang](https://www.jbang.dev) voor de controlescripts
+- Node.js en npm, alleen voor Pagefind (de zoekindex)
+- `bash`, `curl`, `jq` en `python3` voor de publicatiescripts
 
-Common commands:
+## Lokaal werken
+
 ```sh
-npm install
-npm run dev
+./mvnw quarkus:dev
 ```
 
-What it does:
-- Builds the CSS once, then keeps Tailwind/PostCSS watching for changes
-- Builds the site (including drafts and future posts)
-- Runs Pagefind on `public/`
-- Starts the Hugo dev server
+De site draait dan op `http://localhost:8080` en herlaadt bij elke wijziging aan inhoud, templates of stijl. In deze
+modus zie je ook concepten (`draft: true`) en posts met een datum in de toekomst; de echte build laat die weg.
 
-Important:
-- `hugo server` alone does not rebuild `static/css/main.css`.
-- For template or Tailwind changes, use `npm run dev` or run `npm run build:css` manually.
+Zoeken werkt pas na een volledige build, want Pagefind indexeert de gebouwde site.
 
-## Build
+## Bouwen
+
 ```sh
-npm run build
-```
-Outputs the site to `public/` and generates the Pagefind index.
-
-To preview the IndexNow payload from the current sitemap:
-```sh
-npm run build
-npm run indexnow:dry-run
+./mvnw verify quarkus:run -Dquarkus.roq.generator.batch=true   # tests, daarna de site in target/roq/
+npx pagefind --site target/roq                                 # de zoekindex
 ```
 
-## Content structure
-- `content/` - posts and pages
-- `layouts/` - custom layouts/shortcodes
-- `themes/custom/` - theme source
-- `static/` - static assets copied to the site
-- `resources/` - Hugo pipeline cache/artifacts
+Wat de pipeline daarna nog controleert, kan je lokaal ook draaien:
 
-### Post convention
-- Blog posts under `content/posts/...` should use `cover.webp` as the hero image.
-- Preferred cover size is `2400x1260`.
-- New posts created with `hugo new posts/...` use `archetypes/posts.md`, which includes the standard cover front matter.
+```sh
+jbang scripts/validate/Frontmatter.java                       # front matter van alle posts
+./mvnw surefire:test -Dgroups=built-site -Dtests.excluded=    # browsertests op de gebouwde site
+sh scripts/verify-image-output.sh                             # covers, breedtes en oude Hugo-afbeeldingsadressen
+curl -fsS https://casteels.dev/sitemap.xml -o target/live-sitemap.xml
+jbang scripts/validate/BuiltSite.java target/roq target/live-sitemap.xml   # links, en geen live adres kwijt
+```
 
-## Infrastructure
-Terraform lives in `infra/` and manages:
-- S3 buckets: `casteels.dev` and `www.casteels.dev`
-- CloudFront distributions (main + www redirect)
-- ACM certs (us-east-1) and Route53 records
-- Security headers (CSP, HSTS, etc.)
+En wat een deploy naar IndexNow zou sturen, zonder iets te versturen:
 
-Typical workflow:
+```sh
+DRY_RUN=true PREVIOUS_SITEMAP=target/live-sitemap.xml bash scripts/submit-indexnow.sh
+```
+
+## Structuur
+
+- `content/posts/<datum>-<naam>/index.md`: een post, met `cover.webp` ernaast
+- `content/`: de andere pagina's (home, artikels, onderwerpen, over mij, zoeken, 404, sitemap)
+- `data/`: de onderwerpen (`tags.yml`), het menu en de instellingen van de blog
+- `templates/`: de layouts en partials (Qute)
+- `web/app/main.css`: Tailwind, gebundeld door de Web Bundler
+- `static/`: bestanden die ongewijzigd in de root van de site komen (favicons, `robots.txt`, IndexNow-sleutel)
+- `src/main/java/`: wat de templates niet zelf kunnen: JSON-LD, afbeeldingen, leestijd, sitemapdatums
+- `src/test/`: de tests per use case, de vastgelegde live site (`resources/live/`) en een kleine testsite
+  (`fixture-site/`) voor de randgevallen
+- `scripts/`: controles en publicatiescripts
+- `docs/use_cases/`: wat de site doet, als use cases; elke test verwijst naar zijn use case met `@Tag("UC-00x")`
+- `infra/`: Terraform voor S3, CloudFront, certificaten, DNS en de security headers
+
+## Een post schrijven
+
+- Front matter: `title`, `description`, `summary`, `author`, `date`, `lastmod`, `slug`, `draft`, `tags`, `cover`
+  en `images`. `Frontmatter.java` controleert ze allemaal, ook of elk onderwerp in `data/tags.yml` staat.
+- Het adres komt uit de `slug`: `/posts/<slug>/`. Verander je de slug van een gepubliceerde post, zet dan het oude adres
+  in `aliases`, anders faalt de build.
+- De cover heet `cover.webp`, bij voorkeur 2400x1260, met een concrete `cover.alt`.
+- De reacties (utterances) hangen aan de exacte titel van de post. Verander de titel van een post met reacties niet.
+
+## Publiceren
+
+Alles loopt via GitHub Actions:
+
+- `check.yml`: bij elke pull request naar `main` de volledige build en alle controles (`build / Build and check`),
+  plus een voorbeeld van wat de deploy naar IndexNow zou sturen (`IndexNow preview`), met de reden per adres.
+- `deploy.yml`: bij elke push naar `main` dezelfde build, dan de sync naar S3, dan wachten tot casteels.dev de nieuwe
+  build toont, en pas dan de gewijzigde adressen naar IndexNow.
+- `publish-due.yml`: elke ochtend om 5u30 UTC. Staat er op `main` een post waarvan de datum gekomen is maar die nog niet
+  live staat, dan start die een deploy. Een post vooraf mergen met een datum in de toekomst is dus genoeg; tijdelijke
+  cron-triggers per post zijn niet meer nodig.
+- `terraform.yml`: de infrastructuur.
+
+Alle tijden en datums volgen Europe/Brussels.
+
+## Infrastructuur
+
+Terraform staat in `infra/` en beheert de S3-buckets (`casteels.dev` en de `www`-redirect), de CloudFront-distributies,
+de certificaten, de DNS-records en de security headers. De Content Security Policy staat in `infra/cloudfront.tf`; een
+test vergelijkt ze met de policy van de live site (`src/test/resources/live/csp.txt`), zodat ze niet ongemerkt ruimer
+wordt.
+
 ```sh
 terraform -chdir=infra init
 terraform -chdir=infra plan
-terraform -chdir=infra apply
 ```
 
-Notes:
-- Backend state is stored in `s3://casteels-dev-terraform-state-bucket/hugo-site/terraform.tfstate`.
-- AWS credentials are required for `eu-west-1` and `us-east-1`.
-- CSP allowlists are defined in `infra/cloudfront.tf` (fonts, analytics, comments, etc.). If a browser reports CSP violations, add the required domains to the relevant `csp_*_allow` list.
+## Reacties
 
-## IndexNow
-- The site hosts its IndexNow key at `/a9396471fd0ec31f789c1992bb07f313.txt`.
-- The first deploy after the key goes live submits the full sitemap to IndexNow.
-- The deploy workflow compares the live sitemap with the freshly built `public/sitemap.xml`.
-- After the S3 sync, it submits added, updated, and removed URLs to the IndexNow global endpoint.
-
-## Comments
-Comments are handled via `utteranc.es` linked to `denmette/denmette.github.io` (see `hugo.toml`).
+Reacties komen van [utterances](https://utteranc.es), gekoppeld aan `denmette/denmette.github.io`. utterances zoekt het
+issue van een post op zijn `og:title`.
