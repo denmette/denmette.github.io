@@ -30,9 +30,9 @@ Wat ik vooral uit deze aanpak haal, is rust. Mijn repository beschrijft welke ho
 
 De structuur is bewust eenvoudig gehouden: per host één map, en daaronder per dienst een aparte Compose-stack. Daardoor blijft het leesbaar.
 
-{{< note title="Compose-stack, kort uitgelegd" >}}
+{#note title="Compose-stack, kort uitgelegd"}
 [Docker Compose](https://docs.docker.com/compose/) is een tool om toepassingen met meerdere containers te definiëren en te draaien vanuit één YAML-configuratie. Met een **Compose-stack** bedoel ik hier zo'n afgebakende configuratie voor één dienst of één logisch geheel.
-{{< /note >}}
+{/note}
 
 ```text
 infra/
@@ -77,9 +77,9 @@ Dat lijkt banaal, maar het helpt wel. Ik kan versie-updates reviewen zoals gewon
 
 Een tweede keuze waar ik tevreden over ben, is dat terugkerende bouwstenen ook echt terugkerende bouwstenen zijn. Monitoring is daar een goed voorbeeld van. Elke host draait dezelfde basis voor metrics en logs, in plaats van vier bijna-gelijke varianten die langzaam uit elkaar groeien.
 
-{{< note title="Monitoring-agent, kort uitgelegd" >}}
+{#note title="Monitoring-agent, kort uitgelegd"}
 `monitoring-agent` is in deze reeks geen aparte standaardtool, maar mijn naam voor een klein pakket monitoringcomponenten per host. Die laag verzamelt alleen metrics en logs en stuurt ze door, zonder daar al dashboards of alertlogica aan vast te hangen.
-{{< /note >}}
+{/note}
 
 ```yaml
 name: monitoring-agent

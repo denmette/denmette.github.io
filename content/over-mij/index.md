@@ -1,4 +1,5 @@
 ---
+layout: about
 title: "Over mij"
 slug: "over-mij"
 description: "Maak kennis met Maarten Casteels: tech lead, Java architect, consultant, schrijver en co-host van JCast."
