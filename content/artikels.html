@@ -1,0 +1,12 @@
+---
+title: "Posts"
+layout: default
+kind: posts-list
+link: /posts/
+paginate:
+  collection: posts
+  size: 5
+  link: /posts/page/:page/
+---
+{! UC-001: all posts, five per page (was Hugo's posts section at /posts/). !}
+{#include partials/post-list posts=page.shownPosts paginator=page.paginator /}

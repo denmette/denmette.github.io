@@ -15,11 +15,12 @@ Onderwerpen die nog openstaan voor latere posts.
 
 - [ ] JCast Studio vanuit mijn perspectief, gepubliceerd op casteels.dev en verbonden met jcast.dev
   Onderwerpen: `podcast`, `webontwikkeling`
-- [ ] Interviews afnemen door de jaren heen: wat veranderd is in mijn aanpak, mijn vragen en mijn luisterhouding
-  Onderwerpen: `podcast`, `reflectie`
 
 ## Reflectie
 
+- [ ] Sollicitatiegesprekken door de jaren heen: technische kennis, groei en de plaats van iemand in het team
+  Concept: [Interviews door de jaren heen](/Users/macs/Coding/Personal/denmette.github.io/content/posts/2026-12-16-interviews-door-de-jaren-heen/index.md)
+  Onderwerpen: `reflectie`, `java`
 - [ ] Top Vakantie en mijn parcours als instructeur in het jeugdwerk
   Onderwerp: `reflectie`
 - [ ] Mijn nieuwe rol als People Manager en hoe die de voorbije periode veranderd is
