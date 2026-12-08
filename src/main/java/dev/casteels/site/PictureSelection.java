@@ -20,8 +20,8 @@ import jakarta.inject.Singleton;
 
 /**
  * Tells the generator about every resized image, which no page links to with an {@code href} the generator could
- * follow: the cover of every post, the images in its text, and the addresses Hugo gave its resized images (UC-006
- * BR-003).
+ * follow: the cover of every post, the images in its text, and the addresses Hugo gave its resized images (UC-002
+ * BR-008, BR-009).
  */
 @ApplicationScoped
 public class PictureSelection {
@@ -39,7 +39,9 @@ public class PictureSelection {
     @Singleton
     RoqSelection pictures() {
         List<Pictures.Picture> used = new ArrayList<>();
+        List<String> postPaths = new ArrayList<>();
         for (DocumentPage post : Posts.newestFirst(site)) {
+            postPaths.add(post.url().path());
             String cover = Posts.text(post, "cover", "image");
             if (cover != null) {
                 used.add(pictures.of(Pictures.attached(post, cover)));
@@ -47,7 +49,9 @@ public class PictureSelection {
             inText(post).forEach(name -> used.add(pictures.of(Pictures.attached(post, name))));
         }
         Set<String> paths = new LinkedHashSet<>(pictures.used(used));
-        paths.addAll(pictures.legacyAddresses());
+        // Only the Hugo addresses of a post this build has: a draft, or another site such as the test fixture, has none.
+        pictures.legacyAddresses().stream().filter(address -> postPaths.stream().anyMatch(address::startsWith))
+                .forEach(paths::add);
         return new RoqSelection(paths.stream().map(path -> SelectedPath.builder().path(path).build()).toList());
     }
 
