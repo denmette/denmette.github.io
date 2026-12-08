@@ -1,0 +1,14 @@
+# The tags of the fixture site. "zonder-entry" is used by a post but missing here on purpose (UC-003 BR-004).
+tags:
+  alpha:
+    title: "Alpha"
+    description: "Alles over alpha."
+    summary: "Alpha."
+  beta:
+    title: "Beta"
+    description: "Alles over beta."
+    summary: "Beta."
+  concept:
+    title: "Concept"
+    description: "Enkel gebruikt door een draft."
+    summary: "Concept."
