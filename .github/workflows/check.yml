@@ -1,0 +1,43 @@
+name: Check content
+
+# Every pull request to main: the build and its checks, then a preview of what
+# its deploy would share with IndexNow. Only on the pull request, not also on
+# the push to its branch, so each push is checked once. The main ruleset
+# requires "build / Build and check" to pass before a pull request merges.
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  # What the deploy of this pull request would share with IndexNow, and why, on
+  # the run's summary page: every address, with its reason. Nothing is sent and
+  # nothing recorded. It compares the built site with the live sitemap the
+  # build was checked against.
+  preview:
+    name: IndexNow preview
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts
+
+      - name: Take the built site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: target
+
+      - name: Preview the IndexNow submission
+        env:
+          DRY_RUN: "true"
+          PREVIOUS_SITEMAP: target/live-sitemap.xml
+        run: bash scripts/submit-indexnow.sh
