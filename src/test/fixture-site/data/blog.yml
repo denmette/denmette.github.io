@@ -1,0 +1,51 @@
+# Site-wide settings (was the [params] and [menus] of hugo.toml).
+title: "Maarten's Blog"
+description: "Persoonlijke Nederlandstalige blog over software, samenwerking en dingen die het opschrijven waard zijn."
+descriptionLong: "Persoonlijke Nederlandstalige blog van Maarten Casteels, met verhalen, reflecties en praktische stukken over software, samenwerking, home automation en tools die onderweg blijven hangen."
+keywords: ["Maarten Casteels", "home automation", "domotica", "java", "agile", "software engineering"]
+tagline: "Persoonlijke notities over software en wat blijft hangen"
+author: "Maarten Casteels"
+avatar: "/maarten.webp"
+image: "/maarten.png"
+locale: "nl-BE"
+# The page overview of all tags, at /tags/.
+tagsTitle: "Onderwerpen"
+tagsDescription: "Blader door onderwerpen op de blog, van Java en webontwikkeling tot homelab, Obsidian en reflecties uit de praktijk."
+person:
+  name: "Maarten Casteels"
+  id: "https://casteels.dev/#person-maarten-casteels"
+  url: "https://casteels.dev"
+  image: "/maarten.webp"
+  worksFor:
+    name: "Sopra Steria BeLux"
+    url: "https://www.soprasteria.be/"
+  sameAs:
+    - "https://github.com/denmette"
+    - "https://www.linkedin.com/in/maartencasteels"
+    - "https://bsky.app/profile/casteels.dev"
+    - "https://x.com/denmette"
+    - "https://denmette.be/"
+  memberOf:
+    - id: "https://jcast.dev/#org"
+      name: "JCast"
+      url: "https://jcast.dev/"
+      roleName: "Co-host"
+    - name: "Top Vakantie VZW"
+      url: "https://www.topvakantie.be/"
+      roleName: "Vrijwilliger"
+# utterances: a post finds its comments through the GitHub issue named after its og:title.
+comments:
+  repo: "denmette/denmette.github.io"
+  issueTerm: "og:title"
+  label: "comments"
+menu:
+  - name: "Start"
+    url: "/"
+  - name: "Zoeken"
+    url: "/zoeken/"
+  - name: "Onderwerpen"
+    url: "/tags/"
+  - name: "Over mij"
+    url: "/over-mij/"
+  - name: "Privacy"
+    url: "/privacy/"

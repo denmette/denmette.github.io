@@ -26,6 +26,10 @@
         <assertj.version>3.27.7</assertj.version>
         <!-- 2.5.0 is built on Quarkus 3.40; 4.0.0 needs Quarkus 4. -->
         <quarkus-playwright.version>2.5.0</quarkus-playwright.version>
+        <!-- The browser tests of the finished site (search, comments and consent under the live security policy) need
+             target/roq/ with its search index, which only exists after the generator and Pagefind ran. They are left
+             out of `verify` and run on their own afterwards: ./mvnw surefire:test -Dgroups=built-site -Dtests.excluded= -->
+        <tests.excluded>built-site</tests.excluded>
     </properties>
 
     <dependencyManagement>
@@ -158,6 +162,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${surefire-plugin.version}</version>
                 <configuration>
+                    <excludedGroups>${tests.excluded}</excludedGroups>
                     <systemPropertyVariables>
                         <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
                     </systemPropertyVariables>

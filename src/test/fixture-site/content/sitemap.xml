@@ -1,0 +1,17 @@
+---
+link: /sitemap.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+{! The sitemap (UC-007 BR-007): every page a search engine may index, with lastmod from LastModified: the last change
+   a reader could see, not the build time. Of a paginated list only the first page: the next pages shift with every
+   new post and name nothing the sitemap does not already name. The tag pages come from the tagging plugin, as a
+   derived collection. !}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{#for p in site.sitemapPages}
+  <url>
+    <loc>{=p.url.absolute}</loc>
+    {#let lastmod=p.sitemapLastmod}{#if lastmod}<lastmod>{=lastmod}</lastmod>{/if}{/let}
+  </url>
+{/for}
+</urlset>
