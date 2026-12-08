@@ -3,9 +3,9 @@ title: "JCast Studio vanuit mijn perspectief"
 description: "Hoe JCast Studio groeide van losse scripts naar een tool voor podcastpostproductie, en waarom ik na Devoxx de mogelijkheden van Java wil onderzoeken."
 summary: "Een aflevering die een dag te vroeg online kwam, een website die soms achterliep en veel stappen om te onthouden: daaruit groeide JCast Studio. Wat begon met een tekstbestand en losse scripts, werd een tool voor de postproductie. Na Devoxx denk ik na over een volgende stap met Java."
 author: "Maarten"
-date: 2026-10-28
-lastmod: 2026-10-28
-slug: "202610-jcast-studio-vanuit-mijn-perspectief"
+date: 2026-12-30
+lastmod: 2026-12-30
+slug: "202612-jcast-studio-vanuit-mijn-perspectief"
 draft: true
 tags: [podcast, webontwikkeling]
 cover:
