@@ -1,0 +1,17 @@
+{! The main menu (was [menus.main] in hugo.toml): the page you are on is marked as current (UC-008 BR-003).
+   Params: navClass, and desktop=true for the menu in the header that hides on small screens. !}
+{#if desktop??}
+<nav aria-label="Hoofdnavigatie" class="hidden items-center md:flex">
+{/if}
+<ul class="{=navClass}">
+  {#for item in cdi:blog.menu}
+  {#let current=page.isCurrent(item.url)}
+  <li>
+    <a class="rounded px-2 py-1 text-slate-700 hover:text-moss hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss dark:text-slate-300 dark:hover:text-mustard dark:focus-visible:outline-moss {#if current}text-moss dark:text-mustard{/if}" href="{=item.url}"{#if current} aria-current="page"{/if}>{=item.name}</a>
+  </li>
+  {/let}
+  {/for}
+</ul>
+{#if desktop??}
+</nav>
+{/if}
