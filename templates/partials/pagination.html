@@ -1,0 +1,46 @@
+{! Previous, the page numbers with gaps, next (UC-001 BR-005); nothing for a single page. Param: paginator !}
+{#if paginator && paginator.total > 1}
+  <nav aria-label="Paginering" class="mt-6 flex w-full flex-wrap items-center justify-between gap-4 text-sm text-slate-700 dark:text-slate-200">
+    <div class="flex items-center gap-2">
+      {#if paginator.previous}
+        <a class="inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-moss hover:text-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss motion-reduce:transition-none dark:border-slate-800 dark:text-slate-200 dark:hover:border-mustard dark:hover:text-mustard dark:focus-visible:outline-moss" href="{=paginator.previous}" rel="prev">
+          <span aria-hidden="true">←</span>
+          Vorige
+        </a>
+      {#else}
+        <span class="inline-flex items-center gap-2 rounded-full border border-dashed border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-400 opacity-70 dark:border-slate-800 dark:text-slate-500" aria-disabled="true">
+          <span aria-hidden="true">←</span>
+          Vorige
+        </span>
+      {/if}
+    </div>
+    <div class="hidden flex-wrap items-center gap-2 md:flex">
+      {#for num in paginator.pageLinks}
+        {#if num == null}
+          <span class="px-2 py-1 text-slate-500 dark:text-slate-400" aria-hidden="true">…</span>
+        {#else if num == paginator.currentIndex}
+          <span aria-current="page" class="inline-flex min-w-10 items-center justify-center rounded-full border border-moss bg-moss px-3 py-1.5 text-sm font-semibold text-white">
+            {=num}
+          </span>
+        {#else}
+          <a class="inline-flex min-w-10 items-center justify-center rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-moss hover:text-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss motion-reduce:transition-none dark:border-slate-800 dark:text-slate-200 dark:hover:border-mustard dark:hover:text-mustard dark:focus-visible:outline-moss" href="{=paginator.pageUrl(num)}" aria-label="Pagina {=num}">
+            {=num}
+          </a>
+        {/if}
+      {/for}
+    </div>
+    <div class="flex items-center gap-2">
+      {#if paginator.next}
+        <a class="inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-moss hover:text-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss motion-reduce:transition-none dark:border-slate-800 dark:text-slate-200 dark:hover:border-mustard dark:hover:text-mustard dark:focus-visible:outline-moss" href="{=paginator.next}" rel="next">
+          Volgende
+          <span aria-hidden="true">→</span>
+        </a>
+      {#else}
+        <span class="inline-flex items-center gap-2 rounded-full border border-dashed border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-400 opacity-70 dark:border-slate-800 dark:text-slate-500" aria-disabled="true">
+          Volgende
+          <span aria-hidden="true">→</span>
+        </span>
+      {/if}
+    </div>
+  </nav>
+{/if}

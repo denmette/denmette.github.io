@@ -1,0 +1,189 @@
+# Use Case: Publish Post
+
+## Overview
+
+**Use Case ID:** UC-007  
+**Use Case Name:** Publish Post  
+**Primary Actor:** Author, Release Scheduler  
+**Secondary Actors:** Search Engine  
+**Goal:** Put a new or changed post or page live on casteels.dev, and tell the search engines what changed  
+**Trigger:** Author delivers a change to the main line of the site, or the Release Scheduler finds a post whose date has come  
+**Status:** Tested  
+
+## Preconditions
+
+- Author may change the site's sources
+
+## Main Success Scenario
+
+1. Author writes or changes a post in its own folder, with its text, cover, tags and front matter.
+2. Author delivers the change to the main line.
+3. System checks the front matter of every post and page, and the tag list (BR-001 to BR-004).
+4. System builds the whole site without drafts and future posts, checks that every page renders, and checks that every
+   image a page shows is there in every width and that every earlier image address still answers (UC-002 BR-009).
+5. System builds the search index, and checks that every link, image, script and stylesheet of the built pages and
+   every address of the sitemap point at a file of the build, and that every address of the live sitemap is still in
+   the build (BR-005, BR-006).
+6. System replaces the live site with the new build.
+7. System waits until the live site serves the new build to readers: every page of its sitemap, the sitemap and the
+   files at the root.
+8. System tells the Search Engine which pages changed, which pages are new since the live sitemap, and which addresses
+   left it because their page moved; a page changed when its date in the sitemap moved (BR-007). System reports every
+   address, with the reason it was told or left out, on the summary of the publication. Every change delivered for
+   review shows the same report beforehand, without telling the Search Engine.
+
+## Alternative Flows
+
+### A1: Draft Or Future Post
+
+**Trigger:** The post is marked as draft or dated in the future (step 4)  
+**Flow:**
+
+1. System leaves the post, and the tags only it uses, out of the build.
+2. Use case continues at step 5; a post dated in the future goes live on its date (A7).
+
+### A2: Image Missing
+
+**Trigger:** An image a page shows, one of its widths or an earlier image address is missing from the build (step 4)  
+**Flow:**
+
+1. System stops the publication and names each missing image.
+2. Use case ends.
+
+### A3: Front Matter Invalid
+
+**Trigger:** The front matter breaks a rule of BR-001 to BR-004 (step 3)  
+**Flow:**
+
+1. System stops the publication and reports each error with the file it is in.
+2. Use case ends.
+
+### A4: Broken Link Or Lost Address
+
+**Trigger:** A link the site's templates make points at a file that is not in the build, or an address of the live sitemap is not in the build as a page or as a redirect (step 5)  
+**Flow:**
+
+1. System stops the publication and names each broken link with its page, and each lost address, to be added to the
+   aliases of the post that replaces it.
+2. Use case ends.
+
+### A5: Only Layout Changed
+
+**Trigger:** No post or page changed for its readers (step 8)  
+**Flow:**
+
+1. System tells the Search Engine nothing.
+2. Use case ends.
+
+### A6: Notify Every Page
+
+**Trigger:** The Author asks to notify every page, for example after moving the site (step 8)  
+**Flow:**
+
+1. System tells the Search Engine every address of the live sitemap, without looking at changes or at BR-008.
+2. Use case ends.
+
+### A7: Post Came Due
+
+**Trigger:** Every morning, the Release Scheduler finds a post on the main line whose date has come and that the live site does not show yet (step 2)  
+**Flow:**
+
+1. System starts a publication of the main line as it is.
+2. Use case continues at step 3.
+
+### A8: Live Site Not Updated
+
+**Trigger:** The live site still serves another version of a page of the new build after five minutes (step 7)  
+**Flow:**
+
+1. System names each address that differs and tells the Search Engine nothing.
+2. Use case ends.
+
+### A9: Publication Already Running
+
+**Trigger:** Another publication is still running (step 2)  
+**Flow:**
+
+1. System waits until the running publication has finished.
+2. When an even newer publication arrives while this one waits, System drops this one; the newer one builds the
+   newest main line, which holds this change too.
+3. Use case continues at step 3 for the publication that waited last.
+
+### A10: Live Sitemap Not Read
+
+**Trigger:** The live sitemap cannot be fetched (step 5)  
+**Flow:**
+
+1. System reports that the addresses of the live site were not checked.
+2. Use case continues at step 5 with the other checks.
+
+### A11: Page Recently Notified
+
+**Trigger:** A changed page was told to the Search Engine less than five minutes ago (step 8)  
+**Flow:**
+
+1. System leaves that page out and reports why.
+2. Use case continues at step 8 for the other pages.
+
+## Postconditions
+
+### Success Postconditions
+
+- The live site shows the new or changed post
+- The Search Engine knows which pages changed
+
+### Failure Postconditions
+
+- The live site keeps the previous build when the front matter check, the build, the image check or the link check
+  fails, or when the build would lose an address of the live site
+- The Search Engine is told nothing when the live site does not serve the new build (A8)
+- A failed check leaves its test reports, and a screenshot and a trace of each failing browser test, for a few days
+
+## Business Rules
+
+### BR-001: Texts On One Line
+
+The title, description and summary of a post or page stay on one line: they are shown in lists, in search results and
+in the previews of other sites.
+
+### BR-002: Address Of A Post
+
+A post is served at /posts/ followed by its slug. The slug is lower case letters, digits and hyphens, belongs to one
+post only, and does not change once the post is live.
+
+### BR-003: Front Matter Of A Post
+
+A post carries only known keys, and always a title, description, summary, slug, author, date, last change date (never
+before its date), and draft as true or false. It lists at least one tag of the tag list, each once. A tag of the tag
+list that no post uses is reported as a warning and never stops the publication.
+
+### BR-004: Cover
+
+Every post has a cover image in its own folder, with a text that describes what it shows, and names that image as the
+image of its previews (UC-005 BR-006). A cover of another size than 2400 by 1260 pixels is reported as a warning.
+
+### BR-005: Addresses Stay
+
+Every address of the live site stays served by the new build. A post that moves keeps its earlier address as an
+alias, which leads to its new address; an alias is an address of this site without a file extension, and is no
+address of another page.
+
+### BR-006: Links In Post Text
+
+A link typed in the text of a post that points nowhere is reported as a warning; it does not stop the publication. A
+link the site's templates make that points nowhere stops it.
+
+### BR-007: Last Change Date
+
+The sitemap dates a post at the last change date its front matter states, never before its date; without one, at the
+last committed change a reader can see. A list or tag page is dated at the newest post it shows, any other page at
+the last change of its source. Of a list that spans several pages, the sitemap lists the first page only.
+
+### BR-008: Notification Debounce
+
+A page is told to the Search Engine at most once every five minutes.
+
+### BR-009: One Publication At A Time
+
+Publications run one after the other, never at the same time. A running publication is never cancelled; of the
+publications waiting, only the newest is kept, as it builds the newest main line.
