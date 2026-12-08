@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"><url>
+    <loc>https://casteels.dev/</loc><lastmod>2026-10-14T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202610-mijn-blog-voelde-af-tot-ik-er-op-toegankelijkheid-naar-keek/</loc><lastmod>2026-10-14T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/tags/</loc><lastmod>2026-10-14T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/</loc><lastmod>2026-10-14T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/tags/webontwikkeling/</loc><lastmod>2026-10-14T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/tags/homelab/</loc><lastmod>2026-09-23T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/tags/monitoring/</loc><lastmod>2026-09-23T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202610-monitoring-en-alerting-in-mijn-homelab/</loc><lastmod>2026-09-23T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/tags/gitops/</loc><lastmod>2026-09-09T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202609-secrets-en-deployflow-in-mijn-homelab/</loc><lastmod>2026-09-09T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202609-mijn-gitops-homelab/</loc><lastmod>2026-08-26T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/tags/reflectie/</loc><lastmod>2026-08-06T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202608-jeugdwerk-maakt-mij-betere-tech-lead/</loc><lastmod>2026-08-06T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202601-jsonld-is-geen-seo-truc/</loc><lastmod>2026-01-07T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202512-eigen-hugo-theme-na-papermod/</loc><lastmod>2025-12-30T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202512-terugblik-op-een-bewogen-jaar/</loc><lastmod>2025-12-03T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202510-check-ins-die-blijven-plakken/</loc><lastmod>2025-10-09T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/tags/obsidian/</loc><lastmod>2025-10-09T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/tags/java/</loc><lastmod>2025-05-16T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202505-the-story-behind-jcast/</loc><lastmod>2025-05-16T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/tags/podcast/</loc><lastmod>2025-05-16T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202504-herschrijven-is-geen-oplossing/</loc><lastmod>2025-04-02T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202502-30jaar-java-en-ik/</loc><lastmod>2025-02-12T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202502-tdd-waarom-is-het-nog-relevant/</loc><lastmod>2025-02-10T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202502-mijn-ervaring-met-obsidian-een-jaar-later/</loc><lastmod>2025-02-06T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202501-agile-terug-naar-kern/</loc><lastmod>2025-01-29T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202501-home-assistant-sectie-header/</loc><lastmod>2025-01-28T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202501-maven-dependency-hell/</loc><lastmod>2025-01-22T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/posts/202501-van-philips-hue-naar-zigbee2mqtt/</loc><lastmod>2025-01-21T00:00:00&#43;00:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/over-mij/</loc><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
+    <loc>https://casteels.dev/privacy/</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+</urlset>
