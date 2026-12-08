@@ -1,0 +1,28 @@
+{! The posts of a list page, five per page (UC-001): on the first page the newest post is featured. Params: posts
+   (the posts of this page), paginator, intro=true for the introduction of the home page. !}
+<div class="mx-auto flex w-full max-w-3xl flex-col gap-6 text-slate-800 dark:text-slate-100">
+    <h1 class="hidden">Laatste posts</h1>
+    <div class="flex flex-col gap-6">
+      {#let first=paginator.isFirst}
+      {#if first && intro??}
+        <section class="space-y-2">
+          <h2 class="text-[0.72rem] font-medium uppercase tracking-[0.22em] text-slate-600 dark:text-slate-400">Nieuwste stukken</h2>
+          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300 md:hidden">
+            Recente artikels, meestal vanuit iets dat bleef hangen en dus opgeschreven moest worden.
+          </p>
+          <p class="hidden text-base leading-relaxed text-slate-600 dark:text-slate-300 md:block">
+            Recente artikels, meestal ontstaan uit iets dat bleef hangen en dus opgeschreven moest worden. Soms praktisch, soms eerder reflectie, maar wel altijd met de bedoeling om er achteraf nog iets aan te hebben.
+          </p>
+        </section>
+      {/if}
+      {#for post in posts}
+        {#if first && post_isFirst}
+        {#include partials/post-card post=post featured=true /}
+        {#else}
+        {#include partials/post-card post=post /}
+        {/if}
+      {/for}
+      {/let}
+    </div>
+    {#include partials/pagination paginator=paginator /}
+</div>

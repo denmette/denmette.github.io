@@ -1,6 +1,5 @@
-scripts
-!scripts/
-!scripts/indexnow-submit.mjs
+# Maven: the build, the generated site (target/roq/) and the Playwright evidence
+target/
 
 node_modules
 
@@ -9,27 +8,16 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-.postcss-cache/
-
 *.pxd
 
 
 # Created by https://www.toptal.com/developers/gitignore/api/hugo,intellij+all,windows,macos,terraform
 # Edit at https://www.toptal.com/developers/gitignore?templates=hugo,intellij+all,windows,macos,terraform
 
-### Hugo ###
-# Generated files by hugo
+### Hugo (left over from before Quarkus Roq, so an old local build is not committed) ###
 /public/
 /resources/_gen/
-/assets/jsconfig.json
 hugo_stats.json
-
-# Executable may be added to repository
-hugo.exe
-hugo.darwin
-hugo.linux
-
-# Temporary lock file while building
 /.hugo_build.lock
 
 ### Intellij+all ###

@@ -1,0 +1,41 @@
+---
+layout: default
+---
+{! UC-002: a post with its cover, title, dates, reading time, text, tags, share links, related posts, the newer and
+   older post, and the comments. !}
+<article class="space-y-4" aria-labelledby="post-title">
+    {#if page.data.cover.image}
+    <figure class="relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm dark:border-slate-800">
+        {=page.img(page.data.cover.image, page.data.cover.alt, "w-full object-cover", "(max-width: 768px) 100vw, 768px", "eager", "high")}
+        {#if page.coverCaption}
+            <figcaption class="absolute inset-x-0 bottom-0 px-4 py-2 text-center text-xs text-slate-100 bg-black/50 backdrop-blur-sm">
+                {=page.coverCaption}
+            </figcaption>
+        {/if}
+    </figure>
+    {/if}
+
+    <header class="space-y-2">
+        <h1 id="post-title" class="text-2xl font-semibold text-slate-900 dark:text-slate-100">{=page.title}</h1>
+        <div class="flex flex-wrap items-center gap-y-1 text-sm text-slate-500 dark:text-slate-400">
+            <p>
+              Gepubliceerd op {=page.date.nlDate}{#if page.modified} <span aria-hidden="true">&bull;</span> bijgewerkt {=page.modified.nlDate}{/if}
+            </p>
+          <span class="px-3 text-slate-400 dark:text-slate-500" aria-hidden="true">&bull;</span>
+          <p>{=page.readingMinutes} min leestijd</p>
+          <span class="px-3 text-slate-400 dark:text-slate-500" aria-hidden="true">&bull;</span>
+          <p>{=page.wordCount} woorden</p>
+        </div>
+    </header>
+
+    <div class="space-y-4 text-slate-800 dark:text-slate-100">
+        <div class="prose prose-slate max-w-none prose-headings:font-heading prose-h2:text-xl prose-h2:leading-7 prose-h2:mt-[1.6em] prose-h2:mb-[0.6em] prose-h3:text-lg prose-h3:leading-7 prose-h3:mt-[1.4em] prose-h3:mb-[0.5em] prose-h4:text-base prose-h4:font-semibold prose-h4:leading-6 prose-h4:mt-[1.2em] prose-h4:mb-[0.4em] prose-a:text-moss prose-a:no-underline prose-a:underline-offset-4 hover:prose-a:text-moss hover:prose-a:underline dark:prose-invert dark:prose-a:text-mustard dark:hover:prose-a:text-mustard dark:hover:prose-a:underline">
+            {=page.body}
+        </div>
+
+        {#include partials/post-footer /}
+        {#include partials/related-posts /}
+
+        {#include partials/comments /}
+    </div>
+</article>

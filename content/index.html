@@ -1,0 +1,11 @@
+---
+title: "Maarten's Blog"
+layout: default
+kind: home
+paginate:
+  collection: posts
+  size: 5
+  link: /page/:page/
+---
+{! UC-001: the newest posts, five per page, the newest one featured on the first page. !}
+{#include partials/post-list posts=page.shownPosts paginator=page.paginator intro=true /}

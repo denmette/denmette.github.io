@@ -28,9 +28,9 @@ Ik probeer daarbij hard te zijn voor de feiten en zacht voor de mens. Technische
 
 Bij technische interviews stel ik vandaag nog altijd vragen over de SOLID-principes. Ook AI is erbij gekomen. Niet omdat iedereen op alles meteen een perfect antwoord moet hebben, maar omdat zulke onderwerpen iets kunnen vertellen over iemands kennis en hoe die naar softwareontwikkeling kijkt.
 
-{{< note title="SOLID, kort uitgelegd" >}}
+{#note title="SOLID, kort uitgelegd"}
 SOLID is een verzamelnaam voor vijf principes die helpen om objectgeoriënteerde software begrijpelijk en aanpasbaar te houden. De namen van de principes kennen is één ding; kunnen uitleggen wat ze betekenen voor code is minstens zo interessant.
-{{< /note >}}
+{/note}
 
 Een programmeertaal, een tool of een manier van werken kan iemand leren. Dat betekent niet dat voorkennis onbelangrijk is. Soms heeft een team iemand nodig die snel zelfstandig aan de slag kan. In een andere situatie is er meer ruimte om samen te leren.
 

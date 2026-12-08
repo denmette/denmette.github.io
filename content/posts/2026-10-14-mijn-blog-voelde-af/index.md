@@ -26,16 +26,11 @@ Eerst met WAVE, daarna ook gewoon door echte pagina's na te lopen en een paar di
 
 Niet alles bleek een echte fout. Sommige meldingen waren vooral een waarschuwing of een kwestie van nuance. Andere dingen zaten dan weer niet in die scan, maar kwamen pas boven toen we keken naar focusgedrag, heading-structuur en embeds. Net dat onderscheid bleef voor mij het meest hangen.
 
-{{< note title="WAVE, kort uitgelegd" >}}
+{#note title="WAVE, kort uitgelegd"}
 [WAVE](https://wave.webaim.org/) is een gratis accessibility-evaluatietool van WebAIM die visueel toont waar op een pagina mogelijke toegankelijkheidsproblemen zitten. Het vervangt geen handmatige test, maar is wel heel bruikbaar om snelle fouten, ARIA-problemen en twijfelgevallen zichtbaar te maken.
-{{< /note >}}
+{/note}
 
-{{< figure
-  src="images/wave-overview-post.png"
-  alt="WAVE-overlay op een blogpost met één error en twee alerts"
-  title="Eerste scan"
-  caption="De eerste scan gaf geen lange lijst aan fouten, maar wel genoeg signalen om de pagina gerichter te bekijken."
->}}
+{#figure page=page src="images/wave-overview-post.png" alt="WAVE-overlay op een blogpost met één error en twee alerts" title="Eerste scan" caption="De eerste scan gaf geen lange lijst aan fouten, maar wel genoeg signalen om de pagina gerichter te bekijken." /}
 
 ## Je merkt pas iets als je echt begint te kijken
 
@@ -59,12 +54,7 @@ Dat is geen spectaculaire bug. Je merkt dat niet visueel. De pagina werkt nog st
 
 Dat is ook waar zo'n scan helpt. Niet omdat ze alles oplost, maar omdat ze kleine breuken zichtbaar maakt die je op gevoel niet altijd ziet.
 
-{{< figure
-  src="images/wave-broken-aria.png"
-  alt="WAVE-paneel met een broken ARIA reference melding"
-  title="De enige echte fout"
-  caption="De melding zelf was generiek, maar bleek te verwijzen naar een ontbrekende koppeling tussen het artikel en de posttitel."
->}}
+{#figure page=page src="images/wave-broken-aria.png" alt="WAVE-paneel met een broken ARIA reference melding" title="De enige echte fout" caption="De melding zelf was generiek, maar bleek te verwijzen naar een ontbrekende koppeling tussen het artikel en de posttitel." /}
 
 ## Niet elk signaal vraagt dezelfde reactie
 
@@ -87,12 +77,7 @@ Dat is technisch gezien iets wat een tool mag signaleren, maar voor mij was het 
 
 Belangrijker: die dubbele bestemming maakt de pagina niet verwarrend, breekt geen keyboardflow en neemt geen cruciale context weg. Dan is de juiste reactie voor mij niet automatisch "wegoptimaliseren", maar eerder bewust beslissen dat de interface hier nog altijd helder genoeg blijft.
 
-{{< figure
-  src="images/wave-post-neighbors-comments.png"
-  alt="WAVE-overlay op de zone met postnavigatie en reacties onderaan een blogpost"
-  title="Waar waarschuwingen nuance vragen"
-  caption="In dezelfde zone zag ik tegelijk een echte ARIA-fout en een paar signalen die eerder om interpretatie vroegen dan om een directe fix."
->}}
+{#figure page=page src="images/wave-post-neighbors-comments.png" alt="WAVE-overlay op de zone met postnavigatie en reacties onderaan een blogpost" title="Waar waarschuwingen nuance vragen" caption="In dezelfde zone zag ik tegelijk een echte ARIA-fout en een paar signalen die eerder om interpretatie vroegen dan om een directe fix." /}
 
 In dezelfde ronde zat trouwens nog een tweede punt dat niet rechtstreeks uit de scan kwam, maar wel uit hetzelfde nakijken van de echte pagina: de focusflow van mijn cookiebanner en voorkeurendialoog. Daar bleek het mogelijk dat focus op een verborgen of niet bruikbaar element terechtkwam zodra de banner verdween of de modal sloot.
 

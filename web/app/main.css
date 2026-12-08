@@ -1,0 +1,50 @@
+/* Built by the Web Bundler (quarkus-web-bundler-tailwindcss), which scans the templates and the content itself. */
+@import "tailwindcss";
+
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Work Sans", sans-serif;
+  --font-heading: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-moss: #576238;
+  --color-mustard: #FFD95D;
+  --color-eggshell: #F0EADC;
+  --color-forest: #1f2a1a;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-mustard) 65%, white);
+    color: var(--color-forest);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html:focus-within {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Classes the scripts in static/js/ and the Java in src/main/java set at run time: the scan does not read those files. */
+@source inline("-translate-y-2 bg-slate-50 bg-white border border-slate-200 dark:bg-slate-900 dark:bg-slate-950 dark:border-slate-800 dark:focus-visible:ring-moss/70 dark:focus-visible:ring-offset-slate-950 dark:hover:border-slate-700 dark:hover:text-mustard dark:text-slate-100 dark:text-slate-300 dark:text-slate-400 flex flex-wrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 font-semibold gap-2 hidden hover:border-slate-300 hover:shadow-md hover:text-moss hover:underline items-center mt-1 mt-3 opacity-0 opacity-100 overflow-hidden p-4 px-2 py-0.5 rounded-2xl rounded-full shadow-sm text-[11px] text-lg text-slate-500 text-slate-600 text-slate-700 text-slate-900 text-sm text-xs transition translate-y-0 underline-offset-4");
+@source inline("inline-flex items-center gap-1 my-6 rounded-lg h-4 w-4 stroke-current");

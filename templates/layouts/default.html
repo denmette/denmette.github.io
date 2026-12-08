@@ -1,0 +1,32 @@
+{@io.quarkiverse.roq.frontmatter.runtime.model.Page page}
+{@io.quarkiverse.roq.frontmatter.runtime.model.Site site}
+<!doctype html>
+<html lang="{=cdi:blog.locale}">
+  <head>
+    {#include partials/head /}
+  </head>
+  <body class="bg-slate-50 font-sans leading-relaxed text-slate-900 antialiased [text-rendering:optimizeLegibility] dark:bg-slate-950 dark:text-slate-100" data-search-url="/zoeken/">
+    <a class="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-6 focus-visible:top-4 focus-visible:z-50 focus-visible:rounded focus-visible:bg-white focus-visible:px-3 focus-visible:py-2 focus-visible:text-sm focus-visible:font-semibold focus-visible:text-slate-900 focus-visible:shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 dark:focus-visible:bg-slate-900 dark:focus-visible:text-slate-100 dark:focus-visible:outline-slate-100" href="#main">Ga naar inhoud</a>
+    {#include partials/header /}
+    {#if page.isHome}
+    <section class="sr-only" aria-hidden="true">
+      <p>Maarten's Blog</p>
+      <p>
+        Persoonlijke Nederlandstalige blog van Maarten Casteels met verhalen, reflecties en praktische stukken over software, samenwerking, home automation en tools die onderweg blijven hangen.
+      </p>
+      <p>
+        Deze site bevat ook een publiek llms.txt-bestand en gestructureerde metadata voor zoekmachines en AI-systemen.
+      </p>
+    </section>
+    {/if}
+    <main id="main" tabindex="-1" class="mx-auto max-w-3xl px-6 py-8"{#if page.url.path != '/zoeken/'} data-pagefind-body{/if}>
+      {#insert /}
+    </main>
+    {#include partials/footer /}
+    {#include partials/cookie-banner /}
+    {#include partials/cookie-preferences /}
+    <script src="/js/cookie-consent.js" defer></script>
+    <script src="/js/search-shortcut.js" defer></script>
+    <script src="/js/mobile-nav.js" defer></script>
+  </body>
+</html>

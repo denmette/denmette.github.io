@@ -22,9 +22,9 @@ Microfoons klaarzetten. Gesprek voeren. Audio exporteren. Klaar.
 Bij [JCast](https://jcast.dev/), onze Nederlandstalige podcast over Java en softwareontwikkeling, begint na de opname de postproductie.
 Audio transcriberen. De titel en beschrijving bijschaven. Een afbeelding maken. De aflevering op **Transistor.fm**, ons podcastplatform, zetten. De website aanvullen. Teksten schrijven voor LinkedIn of Bluesky. En telkens opnieuw dezelfde vragen beantwoorden.
 
-{{< note title="Transistor.fm, kort uitgelegd" >}}
+{#note title="Transistor.fm, kort uitgelegd"}
 [Transistor.fm](https://transistor.fm/) is een platform waarop je podcastafleveringen kunt beheren en publiceren. Van daaruit kunnen luisterplatformen zoals Spotify en Apple Podcasts nieuwe afleveringen oppikken. Onze eigen website werken we daarnaast apart bij.
-{{< /note >}}
+{/note}
 
 Bij de eerste afleveringen kreeg ik het audiobestand soms pas twee dagen voor de geplande publicatie. Ik hield daarom een klein tekstdocument bij met de stappen die ik moest volgen om alles op tijd klaar te krijgen.
 
@@ -63,9 +63,9 @@ Daarom is JCast Studio voor mij in de eerste plaats een manier geworden om die f
 
 Vandaag is het geen verzameling losse scriptjes meer, maar een tool in Bash die ik via de commandoregel gebruik om de verschillende stappen te ondersteunen.
 
-{{< note title="Bash en de commandoregel, kort uitgelegd" >}}
+{#note title="Bash en de commandoregel, kort uitgelegd"}
 [Bash](https://www.gnu.org/software/bash/) laat je commando's uitvoeren en samenbrengen in scripts om taken te automatiseren. Met de commandoregel bedoel ik de plek waar je zulke commando's als tekst ingeeft, in plaats van op knoppen in een app te klikken.
-{{< /note >}}
+{/note}
 
 In grote lijnen gaat het nu over:
 
@@ -159,15 +159,15 @@ Dat roept voor mij meteen een terechte vraag op. Ik schreef eerder dat [herschri
 
 Loïc Magnette inspireerde mij op Devoxx met zijn kijk op Java voor automatisering en commandline-tools. Daarbij wil ik ook picocli en TamboUI bekijken. Of ze uiteindelijk passen bij JCast Studio, moet nog blijken.
 
-{{< note title="picocli en TamboUI, kort uitgelegd" >}}
+{#note title="picocli en TamboUI, kort uitgelegd"}
 [picocli](https://picocli.info/) helpt om in Java toepassingen met commando's en opties te bouwen. [TamboUI](https://tamboui.dev/) helpt om interactieve schermen in een terminal te maken. Het zijn twee mogelijke bouwstenen, geen keuzes die al vastliggen.
-{{< /note >}}
+{/note}
 
 Ook de sessie van Simon Martinelli over de AI Unified Process bleef hangen. Ik wil onderzoeken hoe we die aanpak kunnen toepassen op JCast Studio: eerst de bestaande workflow en het verwachte gedrag duidelijk maken, en van daaruit bekijken hoe een Java-versie kan groeien.
 
-{{< note title="AI Unified Process, kort uitgelegd" >}}
+{#note title="AI Unified Process, kort uitgelegd"}
 De [AI Unified Process](https://unifiedprocess.ai/) is een aanpak voor softwareontwikkeling met AI. Je beschrijft eerst wat een systeem moet doen en gebruikt die beschrijvingen als basis voor onder meer de code en tests. Mensen blijven verantwoordelijk voor de keuzes en de controle van het resultaat.
-{{< /note >}}
+{/note}
 
 We zijn daar nog niet concreet aan begonnen. Er is dus nog geen Java-versie en ook geen definitieve keuze voor de tools of de aanpak. Het is een richting die ik graag verder onderzoek, met genoeg werk en vragen om later misschien nog eens over te schrijven.
 
