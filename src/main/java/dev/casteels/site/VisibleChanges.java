@@ -26,7 +26,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * For every post, the last commit that changed what a reader of the page sees (UC-007 BR-005).
+ * For every post, the last commit that changed what a reader of the page sees (UC-007 BR-007).
  * <p>
  * A commit can touch the files of a post without changing the page: a key only the build reads ({@code slug},
  * {@code draft}, {@code aliases}, {@code images}...), a Hugo shortcode written as a Qute tag, a folder renamed.

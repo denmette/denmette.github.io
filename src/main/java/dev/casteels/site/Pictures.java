@@ -46,7 +46,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
 /**
- * Responsive images, as the Hugo theme made them (UC-006 BR-002): every image of a post is offered at 320, 480, 768,
+ * Responsive images, as the Hugo theme made them (UC-002 BR-008): every image of a post is offered at 320, 480, 768,
  * 1024 and 1280 pixels wide, as far as the original is that wide, plus the original itself, in the format of the
  * original. A phone then does not download a 2400 pixel cover to show it 400 pixels wide.
  * <p>
@@ -56,7 +56,7 @@ import jakarta.inject.Singleton;
  * <p>
  * Hugo named its variants after a hash ({@code cover_hu_6ab7dcc5ce64f58.webp}) that cannot be made again. The ones that
  * were live are listed in {@code legacy-images.tsv} with their width, and stay reachable as a resize of the original
- * (UC-006 BR-003).
+ * (UC-002 BR-009).
  */
 @Singleton
 public class Pictures {
@@ -152,7 +152,7 @@ public class Pictures {
         return paths;
     }
 
-    /** Every Hugo address that stays reachable (UC-006 BR-003). */
+    /** Every Hugo address that stays reachable (UC-002 BR-009). */
     public Set<String> legacyAddresses() {
         return legacy().keySet();
     }
