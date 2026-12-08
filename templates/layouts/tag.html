@@ -5,7 +5,9 @@ tagging:
   link: /tags/:tag/
 paginate:
   size: 5
-  link: /tags/:tag/page/:page/
+  # :tag is only known to the tag page itself. For its next pages, :slug is the slug of the page's title, which the
+  # tagging plugin sets to "#" and the tag.
+  link: /tags/:slug/page/:page/
 ---
 {@io.quarkiverse.roq.frontmatter.runtime.model.NormalPage page}
 {! UC-003 Step 2: the posts with a tag, newest first, five per page, under the title and description of the tag. !}
