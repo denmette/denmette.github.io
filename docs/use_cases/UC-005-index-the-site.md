@@ -1,0 +1,81 @@
+# Use Case: Index The Site
+
+## Overview
+
+**Use Case ID:** UC-005  
+**Use Case Name:** Index The Site  
+**Primary Actor:** Search Engine  
+**Goal:** Know every page of the site, what it is about and how to preview it  
+**Trigger:** Search Engine visits the site, or another site asks for the preview of a page  
+**Status:** Tested  
+
+## Preconditions
+
+- The site is live
+
+## Main Success Scenario
+
+1. Search Engine reads which pages it may visit and the sitemap.
+2. System lists every page that may be indexed, with its last change date (UC-007 BR-007).
+3. Search Engine fetches a page.
+4. System offers the title, the description, the keywords, the canonical address, the robots rule, the preview for
+   social media and the structured description of the page, its site and its author (BR-001 to BR-006).
+
+## Alternative Flows
+
+### A1: Later Page Of A List
+
+**Trigger:** The page is a later page of a list (step 4)  
+**Flow:**
+
+1. System asks not to index the page, and names the first page of the list as its address in the preview.
+2. Use case ends.
+
+### A2: Unknown Address
+
+**Trigger:** The Search Engine asks for an address that does not exist (step 3)  
+**Flow:**
+
+1. System answers with the page for an unknown address, which asks not to be indexed (UC-008 A1).
+2. Use case ends.
+
+## Postconditions
+
+### Success Postconditions
+
+- The Search Engine can index and preview the page
+
+### Failure Postconditions
+
+- _None — the use case changes no data._
+
+## Business Rules
+
+### BR-001: Page Title
+
+A post's title is its own title. The home page is "Maarten's Blog | Software en samenwerking"; the tag overview
+"Onderwerpen | Maarten's Blog"; a tag page "Onderwerp: " with the tag key; any other page its own title followed by
+" | Maarten's Blog". A later page of a list is named after the list ("Start", "Artikels", "Onderwerp: " with the tag
+key) with " - Pagina " and its number, followed by " | Maarten's Blog".
+
+### BR-002: Description
+
+The description is the description of the page, else its summary, else the description of the site, at most 220
+characters.
+
+### BR-003: Structured Description
+
+Every page describes the site, the blog and its author, with the author's profiles; a post describes itself as a blog
+post with its dates, words, tags and image, and a list names the posts it shows.
+
+### BR-004: Later Pages Not Indexed
+
+A later page of a list asks not to be indexed, and is not in the sitemap.
+
+### BR-005: One Address Per Page
+
+Every page names its own address as the canonical one; there is no feed.
+
+### BR-006: Preview Image
+
+The preview of a post shows its cover; any other page shows the portrait of the author.

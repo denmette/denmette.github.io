@@ -10,8 +10,8 @@ import io.quarkiverse.roq.frontmatter.runtime.model.Page;
  * (themes/custom/layouts/_default/_markup):
  * <ul>
  * <li>a link to another site opens in a new tab and carries the external-link icon (UC-002 BR-006);</li>
- * <li>an image is offered in several widths with its size, lazily loaded (UC-006 BR-002); an image without alt text
- * takes the title of the page, so it never reads as an empty image (UC-008 BR-002);</li>
+ * <li>an image is offered in several widths with its size, lazily loaded (UC-002 BR-008); an image without alt text
+ * takes the title of the page, so it never reads as an empty image (UC-002 BR-010);</li>
  * <li>the text of a note is shown inline, as Hugo's RenderString gave it for one paragraph.</li>
  * </ul>
  */
@@ -33,7 +33,7 @@ public final class Markup {
             return "";
         }
         String done = typographer(html);
-        // A code block can scroll sideways; tabindex lets a keyboard user reach and scroll it, as on the Hugo site (UC-008).
+        // A code block can scroll sideways; tabindex lets a keyboard user reach and scroll it, as on the Hugo site (UC-001 BR-006).
         done = done.replace("<pre>", "<pre tabindex=\"0\">");
         done = NOTE.matcher(done).replaceAll(m -> Matcher.quoteReplacement(m.group(1) + m.group(2) + m.group(3)));
         done = LINK.matcher(done).replaceAll(m -> Matcher.quoteReplacement("<a href=\"" + m.group(1) + "\""

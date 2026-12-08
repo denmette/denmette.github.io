@@ -18,7 +18,7 @@ import io.quarkiverse.roq.frontmatter.runtime.model.Page;
 import io.quarkiverse.roq.frontmatter.runtime.model.SourceFile;
 
 /**
- * When a page last changed, for the sitemap's {@code lastmod} (UC-007 BR-005).
+ * When a page last changed, for the sitemap's {@code lastmod} (UC-007 BR-007).
  * <p>
  * Roq takes the page date, or the time of the build for a page without one, and on a fresh checkout every file is as
  * new as the checkout. A sitemap where every page changed at every deploy tells search engines nothing. Here the date

@@ -398,7 +398,7 @@ public final class SiteExtensions {
 
     // ---------------------------------------------------------------- images and markup
 
-    /** An image of the page or the site, as the {@code <img>} the theme's image partial wrote (UC-006 BR-002). */
+    /** An image of the page or the site, as the {@code <img>} the theme's image partial wrote (UC-002 BR-008). */
     static RawString img(Page page, String src, String alt, String cssClass, String sizes, String loading,
             String fetchPriority) {
         String url = Pictures.attached(page, src);
@@ -438,7 +438,7 @@ public final class SiteExtensions {
     }
 
     /**
-     * The pages of the sitemap (UC-007 BR-005): every HTML page that may be indexed, only the first page of a list,
+     * The pages of the sitemap (UC-007 BR-007): every HTML page that may be indexed, only the first page of a list,
      * the home page first, then the posts newest first, then the other pages by address.
      */
     static List<Page> sitemapPages(Site site) {
