@@ -149,7 +149,9 @@ in the previews of other sites.
 ### BR-002: Address Of A Post
 
 A post is served at /posts/ followed by its slug. The slug is lower case letters, digits and hyphens, belongs to one
-post only, and does not change once the post is live.
+post only, and does not change once the post is live. It starts with YYYYMM- (four digits for the year and a valid
+month 01–12), followed by words separated by single hyphens. This applies to drafts too. The prefix is not required
+to match the front matter date: existing published addresses remain stable when dates are corrected.
 
 ### BR-003: Front Matter Of A Post
 

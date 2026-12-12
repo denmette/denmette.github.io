@@ -137,6 +137,24 @@ class UC007FrontMatterCheckTest {
     }
 
     @Test
+    @DisplayName("BR-002: every slug, including drafts, needs a valid YYYYMM prefix")
+    void datedSlugRequired() throws Exception {
+        for (String slug : java.util.List.of("interviews", "20261-interviews", "202600-interviews",
+                "202613-interviews", "202601-", "202601-two--words", "202601-Upper")) {
+            post("2026-01-01-eerste", frontMatter(slug).replace("draft: false", "draft: true"));
+            fails("must start with YYYYMM-");
+        }
+    }
+
+    @Test
+    @DisplayName("BR-002: an existing dated address survives a corrected publication date")
+    void slugMonthCanDifferFromDate() throws Exception {
+        post("2026-01-01-eerste", frontMatter("202612-eerste"));
+        ScriptRunner.Result result = check();
+        assertThat(result.exitCode()).as(result.out()).isZero();
+    }
+
+    @Test
     @DisplayName("A3, BR-002: two posts with the same slug stop the publication")
     void duplicateSlug() throws Exception {
         post("2026-01-02-tweede", frontMatter("202601-eerste"));
