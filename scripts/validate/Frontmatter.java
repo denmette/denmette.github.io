@@ -45,6 +45,7 @@ import java.util.stream.Stream;
 public class Frontmatter {
 
     static final Pattern CLEAN_SLUG = Pattern.compile("[a-z0-9]+(?:-[a-z0-9]+)*");
+    static final Pattern DATED_SLUG = Pattern.compile("[0-9]{4}(?:0[1-9]|1[0-2])-[a-z0-9]+(?:-[a-z0-9]+)*");
     static final Pattern DATED_FOLDER = Pattern.compile("(\\d{4}-\\d{2}-\\d{2})-.+");
     static final Pattern FRONT_MATTER = Pattern.compile("\\A---\\R(.*?)\\R---(?:\\R|\\z)", Pattern.DOTALL);
     /** A Hugo shortcode left in a text: Roq shows it as it is written. */
@@ -175,6 +176,9 @@ public class Frontmatter {
         String value = slug.toString();
         if (!CLEAN_SLUG.matcher(value).matches()) {
             report.error(where, "slug '" + value + "' is not lower case letters, digits and hyphens");
+        }
+        if (!DATED_SLUG.matcher(value).matches()) {
+            report.error(where, "slug '" + value + "' must start with YYYYMM- (a valid month), followed by lower case words separated by hyphens");
         }
         String earlier = slugs.putIfAbsent(value, where);
         if (earlier != null) {
