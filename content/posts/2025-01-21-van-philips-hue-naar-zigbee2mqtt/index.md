@@ -4,7 +4,7 @@ description: "Een persoonlijke terugblik op de overstap van Philips Hue naar Zig
 summary: "Alles werkte, maar toch voelde mijn smart home onnodig complex aan. Twee Zigbee-systemen, meerdere bridges en instellingen die ik nooit gebruikte. De overstap naar Zigbee2MQTT bracht rust, tot een update alles weer op scherp zette. Dit is hoe vereenvoudiging soms eerst door chaos moet."
 author: "Maarten"
 date: 2025-01-21
-lastmod: 2025-01-21
+lastmod: 2026-12-12
 slug: "202501-van-philips-hue-naar-zigbee2mqtt"
 draft: false
 tags: [homelab]
@@ -33,7 +33,7 @@ De volgende stap was **Zigbee2MQTT**, wat inhield dat ik een **MQTT-broker** moe
 **Een onverwachte hobbel: Zigbee2MQTT versie 2**  
 Net toen alles soepel leek te lopen, kwam **Zigbee2MQTT versie 2** uit. De update bleek niet compatibel met mijn bestaande Zigbee-stick. Dat betekende dat ik de firmware van de stick moest upgraden. Na heel wat tutorials en pogingen via Linux, macOS en Windows, besloot ik er niet te veel tijd aan te besteden.
 
-Uiteindelijk vond ik een handige oplossing via **een [website](https://darkxst.github.io/silabs-firmware-builder/) in Google Chrome op een Windows-machine**. Met die methode kon ik de stick updaten, en daarna werkte alles weer probleemloos.
+Uiteindelijk vond ik een handige oplossing via **een [firmwaretool voor de Zigbee-stick](https://darkxst.github.io/silabs-firmware-builder/) in Google Chrome op een Windows-machine**. Met die methode kon ik de stick updaten, en daarna werkte alles weer probleemloos.
 
 **Conclusie**  
 De overstap naar Zigbee2MQTT heeft ons een eenvoudigere en efficiëntere setup opgeleverd. Het verwijderen van de Philips Hue Bridge maakte ruimte vrij, en dankzij Home Assistant is alles perfect geïntegreerd. Ondanks de kleine uitdaging met de Zigbee2MQTT-update is het resultaat meer dan de moeite waard.
