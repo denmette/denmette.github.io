@@ -1,0 +1,8 @@
+extends: substitution
+message: "Gebruik '%s' in plaats van '%s'."
+level: warning
+scope: text
+ignorecase: true
+swap:
+  teststrategiën: teststrategieën
+  ga er vanuit: ga ervan uit

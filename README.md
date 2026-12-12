@@ -99,3 +99,23 @@ terraform -chdir=infra plan
 
 Reacties komen van [utterances](https://utteranc.es), gekoppeld aan `denmette/denmette.github.io`. utterances zoekt het
 issue van een post op zijn `og:title`.
+
+## Schrijfcontrole met Vale
+
+[Vale](https://vale.sh) geeft redactionele waarschuwingen voor blogposts, ook concepten. Installeer Vale 3.31.0
+(bijvoorbeeld met `brew install vale`) en draai vanuit de root:
+
+```sh
+vale --no-global content/posts
+```
+
+De eigen regels in `.vale/styles/Casteels/` signaleren enkele Nederlandse vulzinnen en superlatieven uit de
+schrijfpersona. Bekijk een melding in haar context: een citaat of een bewuste formulering hoeft niet weg.
+Dit is geen volledige grammatica- of spellingcontrole. Er worden geen Engelse stijlpakketten gebruikt.
+Markdown-code en Qute-tags worden overgeslagen; de tekst binnen een note blijft controleerbaar.
+In pull requests draait dit als aparte, adviserende job naast de verplichte build en de IndexNow-preview.
+De bestaande front matter-check blijft verantwoordelijk voor metadata, datums, slugs en adressen.
+
+De uitgebreidere [schrijfstijlgids](docs/blog-schrijfstijl.md) is afgeleid uit alle 20 posts en de pagina ‘Over mij’.
+Ze onderscheidt reflecties van technische uitleg en bewaart onder meer de Vlaamse woordkeuze, concrete afwegingen
+en het wisselende ritme. Vale controleert daarnaast enkele aangetroffen schrijfwijzen en nietszeggende linkteksten.

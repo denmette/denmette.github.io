@@ -1,0 +1,12 @@
+extends: existence
+message: "Maak '%s' concreter of laat het weg; vertrek vanuit je eigen praktijk."
+level: warning
+scope: text
+ignorecase: true
+tokens:
+  - in de snel veranderende wereld
+  - in het huidige digitale tijdperk
+  - het is belangrijk om op te merken
+  - het is vermeldenswaard
+  - laten we eens duiken in
+  - naar een hoger niveau (?:te )?tillen

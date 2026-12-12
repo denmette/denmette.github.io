@@ -41,3 +41,22 @@ jobs:
           DRY_RUN: "true"
           PREVIOUS_SITEMAP: target/live-sitemap.xml
         run: bash scripts/submit-indexnow.sh
+
+  prose:
+    name: Blog prose (Vale, advisory)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout posts and rules
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Vale 3.31.0
+        run: |
+          curl -fsSL https://github.com/vale-cli/vale/releases/download/v3.31.0/vale_3.31.0_Linux_64-bit.tar.gz -o "$RUNNER_TEMP/vale.tar.gz"
+          echo "78a1eb4c3ba135e90867cad31d4c3833aa14fb996a1ac1c8c15b1bdadf95c407  $RUNNER_TEMP/vale.tar.gz" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/vale-bin"
+          tar -xzf "$RUNNER_TEMP/vale.tar.gz" -C "$RUNNER_TEMP/vale-bin" vale
+          echo "$RUNNER_TEMP/vale-bin" >> "$GITHUB_PATH"
+
+      # Editorial suggestions are advisory; front matter and URL checks still gate the build.
+      - name: Review Dutch blog prose
+        run: vale --no-global --no-exit content/posts
