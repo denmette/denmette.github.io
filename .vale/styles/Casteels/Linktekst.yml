@@ -1,0 +1,11 @@
+extends: existence
+message: "Geef '%s' een beschrijvende linktekst: waar gaat de link heen of wat kan de lezer daar doen?"
+level: warning
+scope: link
+ignorecase: true
+tokens:
+  - '^hier$'
+  - '^klik hier$'
+  - '^lees meer$'
+  - '^website$'
+  - '^link$'

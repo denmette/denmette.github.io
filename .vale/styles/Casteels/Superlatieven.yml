@@ -1,0 +1,11 @@
+extends: existence
+message: "Onderbouw '%s' met een concreet voorbeeld of kies een rustiger formulering."
+level: warning
+scope: text
+ignorecase: true
+tokens:
+  - baanbrekend
+  - revolutionair
+  - ongeëvenaard
+  - gamechanger
+  - game-changer
