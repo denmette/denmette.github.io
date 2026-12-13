@@ -65,7 +65,8 @@ DRY_RUN=true PREVIOUS_SITEMAP=target/live-sitemap.xml bash scripts/submit-indexn
   en `images`. `Frontmatter.java` controleert ze allemaal, ook of elk onderwerp in `data/tags.yml` staat.
 - Het adres komt uit de `slug`: `/posts/<slug>/`. Verander je de slug van een gepubliceerde post, zet dan het oude adres
   in `aliases`, anders faalt de build.
-- De cover heet `cover.webp`, bij voorkeur 2400x1260, met een concrete `cover.alt`.
+- Maak bij iedere nieuwe post drie verschillende coveropties in de afgesproken [beeldstijl](docs/visuals/README.md). Laat Maarten kiezen voordat de post publish-ready is.
+- De gekozen cover heet `cover.webp`, bij voorkeur 2400x1260, met een concrete `cover.alt`.
 - De reacties (utterances) hangen aan de exacte titel van de post. Verander de titel van een post met reacties niet.
 
 ## Publiceren
