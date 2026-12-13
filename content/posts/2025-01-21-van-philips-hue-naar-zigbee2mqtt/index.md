@@ -4,13 +4,13 @@ description: "Een persoonlijke terugblik op de overstap van Philips Hue naar Zig
 summary: "Alles werkte, maar toch voelde mijn smart home onnodig complex aan. Twee Zigbee-systemen, meerdere bridges en instellingen die ik nooit gebruikte. De overstap naar Zigbee2MQTT bracht rust, tot een update alles weer op scherp zette. Dit is hoe vereenvoudiging soms eerst door chaos moet."
 author: "Maarten"
 date: 2025-01-21
-lastmod: 2026-12-12
+lastmod: 2026-12-13
 slug: "202501-van-philips-hue-naar-zigbee2mqtt"
 draft: false
 tags: [homelab]
 cover:
   image: "cover.webp"
-  alt: "Abstracte illustratie van een slim huis met pijlen, lampen en automatisatie-iconen"
+  alt: "Een huisvormige hub is verbonden met een lamp, een sensor en een stopcontact."
   title: "Van losse bridges naar één slim Zigbee-netwerk"
   caption: "Een visuele samenvatting van de evolutie naar een eenvoudiger en centraal aangestuurd smart home."
 images: ["cover.webp"]

@@ -4,13 +4,13 @@ description: "Hoe ik secrets uit Git hou en toch een homelab behoud dat voorspel
 summary: "Git als bron van waarheid klinkt mooi, tot je moet beslissen waar wachtwoorden, tokens en runtime configuratie dan wel thuishoren. In mijn homelab zit de rust net in die scheiding: Git voor structuur en versies, een aparte secret store voor gevoelige inhoud, en een deployflow die die twee opnieuw samenbrengt."
 author: "Maarten"
 date: 2026-09-09
-lastmod: 2026-09-09
+lastmod: 2026-12-13
 slug: "202609-secrets-en-deployflow-in-mijn-homelab"
 draft: false
 tags: [homelab, gitops]
 cover:
   image: "cover.webp"
-  alt: "Schematische illustratie van configuratiebestanden, een secret store en een deploymentpijl"
+  alt: "Een document, een gesloten groen doosje met een sleutel en een kleine serverstack zijn met lijnen verbonden."
   title: "Niet alles wat nodig is, hoort in Git"
   caption: "Een werkbare setup ontstaat pas wanneer code, secrets en uitrol elk hun juiste plaats krijgen."
 images: ["cover.webp"]

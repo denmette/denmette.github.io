@@ -4,13 +4,13 @@ description: "Een praktische stap-voor-stap uitleg om in Home Assistant een dyna
 summary: "Een dashboard kan mooi zijn en toch in de weg zitten. Met een paar slimme keuzes kan één header ineens context tonen, acties sturen en zichzelf aanpassen aan de situatie. Minder knoppen, meer duidelijkheid, precies waar je kijkt."
 author: "Maarten"
 date: 2025-01-28
-lastmod: 2025-01-28
+lastmod: 2026-12-13
 slug: "202501-home-assistant-sectie-header"
 draft: false
 tags: [homelab]
 cover:
   image: "cover.webp"
-  alt: "Home Assistant-dashboard met de titel Home Keuken en tegels voor temperatuur en luchtvochtigheid"
+  alt: "Een tablet met drie dashboardkaarten en losse tegels met een zon en een waterdruppel."
   title: "Een slimme sectie header voor je Home Assistant dashboard"
   caption: "Een gepersonaliseerde Home Assistant header die context, metingen en acties samenbrengt in één overzicht."
 images: ["cover.webp"]

@@ -4,13 +4,13 @@ description: "Een kritische reflectie op wat Agile werkelijk betekent, waarom Sc
 summary: "Agile begon als een manier om beter samen te werken, maar onderweg werd het een verzameling rituelen en regels. Sprints, points en ceremonies namen het over. Misschien is het tijd om even stil te staan en terug te keren naar wat ooit de bedoeling was."
 author: "Maarten"
 date: 2025-01-29
-lastmod: 2025-01-29
+lastmod: 2026-12-13
 slug: "202501-agile-terug-naar-kern"
 draft: false
 tags: [reflectie]
 cover:
   image: "cover.webp"
-  alt: "Softwareontwikkelaars die samen aan code en een whiteboard werken"
+  alt: "Drie mensen bespreken enkele kaartjes rond een tafel."
   title: "Agile voorbij processen en ceremonies"
   caption: "Agile draait om mensen, samenwerking en leren, niet om rituelen of vaste processen."
 images: ["cover.webp"]

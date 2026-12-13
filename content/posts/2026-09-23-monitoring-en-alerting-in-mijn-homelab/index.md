@@ -4,13 +4,13 @@ description: "Hoe ik monitoring en alerting in mijn homelab heb opgezet met éé
 summary: "Een homelab draait niet alleen op goede configuratie, maar ook op snel merken wanneer iets afwijkt. In mijn setup splits ik monitoring op in één kleine laag per host en één centrale plek voor dashboards, logs en alerts. Dat geeft rust, zeker omdat overzicht en operatie voor mij niet dezelfde vraag beantwoorden."
 author: "Maarten"
 date: 2026-09-23
-lastmod: 2026-09-23
+lastmod: 2026-12-13
 slug: "202610-monitoring-en-alerting-in-mijn-homelab"
 draft: false
 tags: [homelab, monitoring]
 cover:
   image: "cover.webp"
-  alt: "Schematische illustratie van meerdere systemen en een centraal dashboard"
+  alt: "Drie kleine servers staan naast een scherm met een signaallijn en een gele piek."
   title: "Monitoring moet helpen, niet alleen bestaan"
   caption: "Dashboards zijn pas nuttig wanneer ze snel tonen wat aandacht vraagt en wat gewoon gezond draait."
 images: ["cover.webp"]

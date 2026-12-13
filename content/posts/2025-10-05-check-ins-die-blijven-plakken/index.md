@@ -4,13 +4,13 @@ description: "Een praktische en persoonlijke kijk op hoe Obsidian, met Templater
 summary: "Mijn check-ins verwaterden niet door gebrek aan intentie, maar door kleine fricties. Te veel keuzes, te weinig ritme. Met een paar gerichte automatisaties werd opvolging weer vanzelfsprekend en kreeg het systeem opnieuw ademruimte."
 author: "Maarten"
 date: 2025-10-05
-lastmod: 2025-10-09
+lastmod: 2026-12-13
 slug: "202510-check-ins-die-blijven-plakken"
 draft: false
 tags: [obsidian]
 cover:
   image: "cover.webp"
-  alt: "Illustratie van een paarse interface met chatballonnen, taken en een kalender"
+  alt: "Twee spreekballonnen zijn met een lijn verbonden aan een open notitieboek met aankruisvakjes."
   title: "Check-ins zonder frictie in Obsidian"
   caption: "Met slimme automatisatie worden check-ins geen last, maar een vast en vol te houden ritme."
 images: ["cover.webp"]

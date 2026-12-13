@@ -4,15 +4,15 @@ description: "Een heldere uitleg van Maven Dependency Hell, hoe het ontstaat in 
 summary: "Het project bouwt nog, maar elke dependency-update voelt als Russische roulette. Conflicterende versies, oude libraries en niemand die nog weet waarom iets er staat. Dependency Hell sluipt langzaam binnen. Gelukkig hoeft het geen eindstation te zijn."
 author: "Maarten"
 date: 2025-01-22
-lastmod: 2025-01-22
+lastmod: 2026-12-13
 slug: "202501-maven-dependency-hell"
 draft: false
 tags: [java]
 cover:
   image: "cover.webp"
-  alt: "Abstracte illustratie van gekleurde kabels die in een zwart gat samenkomen"
-  title: "Wanneer dependencies elkaar opslokken"
-  caption: "Dependency Hell verbeeld als een zwart gat waarin ongecontroleerde afhankelijkheden samenkomen."
+  alt: "Groene modules met snoeren en twee verschillend gevormde uiteinden die niet op elkaar aansluiten."
+  title: "Afhankelijkheden die niet op elkaar aansluiten"
+  caption: "Afhankelijkheden blijven beheersbaar wanneer versies op elkaar aansluiten en je weet waarom een library in je project zit."
 images: ["cover.webp"]
 ---
 Maven, de bekende build tool binnen het Java-ecosysteem, wordt nog steeds breed ingezet. Het is een krachtig hulpmiddel dat door de jaren heen veel uitdagingen heeft overwonnen. Voor mijn gevoel blijft Maven de eerste keuze voor de meeste Java-projecten. Toch brengt het gebruik ervan soms ook problemen met zich mee, zoals het fenomeen _Dependency Hell_. Maar wat betekent dat precies, en hoe kun je het voorkomen met Maven zelf?

@@ -4,15 +4,15 @@ description: "Het ontstaan van JCast, een Nederlandstalige podcast waarin Java h
 summary: "Wat begon als een onverwachte vraag van twee collega’s, groeide uit tot een podcast met goesting. Java is het vertrekpunt, maar de gesprekken gaan veel breder. Geen zenden, wel delen, lachen en herkenning voor developers."
 author: "Maarten"
 date: 2025-05-16
-lastmod: 2025-05-16
+lastmod: 2026-12-13
 slug: "202505-the-story-behind-jcast"
 draft: false
 tags: [podcast, java]
 cover:
   image: "cover.webp"
-  alt: "Illustratie van drie mensen met microfoons in gesprek"
+  alt: "Drie microfoons en een hoofdtelefoon staan op een kleine tafel."
   title: "JCast, een podcast met goesting"
-  caption: "Drie Java-ontwikkelaars, één microfoon en veel zin om te praten over code en alles errond."
+  caption: "Java is het vertrekpunt voor gesprekken over code, samenwerking en alles errond."
 images: ["cover.webp"]
 ---
 We moeten even terug in de tijd. Twee collega’s, Oumaima en Viktor, kwamen naar me toe met een onverwachte vraag:  

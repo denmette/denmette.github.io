@@ -4,13 +4,13 @@ description: "JSON+LD dwingt je om expliciet na te denken over entiteiten, rolle
 summary: "Ik dacht dat JSON+LD draaide om zoekmachines. Het bleek vooral te gaan over verantwoordelijkheid, identiteit en nuance. Deze walkthrough laat zien waarom correcte modellering meer oplevert dan snelle optimalisatie."
 author: "Maarten"
 date: 2026-01-07
-lastmod: 2026-01-07
+lastmod: 2026-12-13
 slug: "202601-jsonld-is-geen-seo-truc"
 draft: false
 tags: ["webontwikkeling"]
 cover:
   image: "cover.webp"
-  alt: "Illustratie van een persoon, een microfoon en een venster die met lijnen verbonden zijn."
+  alt: "Een silhouet van een persoon, een microfoon en een browservenster zijn met lijnen verbonden."
   caption: "JSON+LD als modelleerprobleem: niet de pagina staat centraal, maar de relaties tussen entiteiten."
 images: ["cover.webp"]
 ---

@@ -4,13 +4,13 @@ description: "Een persoonlijke terugblik op 2025, waarin werk, community, gezin 
 summary: "2025 was een jaar waarin alles samenkwam: werk, community, vrijwilligerswerk en gezin. Er was groei en lef, maar ook afscheid en dankbaarheid. Sommige momenten waren luid, andere stil, en net die mix maakte het jaar zo intens."
 author: "Maarten"
 date: 2025-12-03
-lastmod: 2025-12-03
+lastmod: 2026-12-13
 slug: "202512-terugblik-op-een-bewogen-jaar"
 draft: false
 tags: [reflectie]
 cover:
   image: "cover.webp"
-  alt: "Illustratie van een ontwikkelaar voor een scherm met iconen voor community, conferenties en audio"
+  alt: "Een open notitieboek ligt tussen een microfoon, kaartjes en een ingelijste afbeelding van een groep mensen."
   title: "Een jaar vol groei en reflectie"
   caption: "2025 in vogelvlucht, met ruimte voor werk, mensen en momenten die blijven hangen."
 images: ["cover.webp"]

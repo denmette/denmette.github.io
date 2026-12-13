@@ -4,13 +4,13 @@ description: "Hoe ik als consultant sollicitatiegesprekken voor mijn werkgever a
 summary: "Een sollicitatiegesprek gaat voor mij over meer dan de juiste antwoorden. Wat weet iemand vandaag, wat kan die persoon leren en wat kunnen kandidaat en werkgever elkaar bieden? Door de jaren heen zijn mijn vragen veranderd, maar die insteek is gebleven."
 author: "Maarten"
 date: 2026-12-12
-lastmod: 2026-12-12
+lastmod: 2026-12-13
 slug: "202612-interviews-door-de-jaren-heen"
 draft: false
 tags: [reflectie, java]
 cover:
   image: "cover.webp"
-  alt: "Illustratie van twee mensen die aan een tafel een gesprek voeren"
+  alt: "Twee mensen praten aan een tafel met een open notitieboek en een gesloten laptop."
   title: "Een gesprek over meer dan technische kennis"
   caption: "Een sollicitatiegesprek gaat voor mij ook over de persoon tegenover mij en wat we elkaar als kandidaat en werkgever kunnen bieden."
 images: ["cover.webp"]
