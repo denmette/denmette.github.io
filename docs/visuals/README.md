@@ -1,15 +1,16 @@
 # Beeldstijl van casteels.dev
 
-De richting voor nieuwe covers: rustige redactionele illustraties in de kleuren van de blog. Deze eerste verkenning
-bevat drie voorbeelden voor bestaande onderwerpen. Ze vervangen de gepubliceerde covers nog niet.
+De covers volgen één beeldstijl: rustige redactionele illustraties in de kleuren van de blog. Maarten heeft de
+drie eerste voorbeelden goedgekeurd en gevraagd die richting op alle 20 bestaande posts toe te passen, inclusief
+het concept. Deze uitrol staat op `feat/consistent-blog-covers` en is nog niet gemerged of gepubliceerd.
 
-![Drie voorbeeldcovers: een interview, verbonden modules en servers met een monitor](preview.png)
+![Overzicht van alle 20 covers in de gedeelde beeldstijl](all-covers.png)
 
 ## Wat de bestaande covers laten zien
 
-Alle 20 bestaande covers zijn 2400×1260 pixels. De verschillen zitten in de beeldtaal: fotografie, realistische
-illustraties, cartoons, abstracte beelden en eenvoudige diagrammen staan naast elkaar. Een aantal oudere beelden
-bevat gegenereerde woorden of interfaces die op klein formaat moeilijk leesbaar zijn.
+De oorspronkelijke 20 covers hadden allemaal het formaat 2400×1260 pixels. De beeldtaal liep uiteen: fotografie,
+realistische illustraties, cartoons, abstracte beelden en eenvoudige diagrammen stonden naast elkaar. Een aantal
+oudere beelden bevatte gegenereerde woorden of interfaces die op klein formaat moeilijk leesbaar waren.
 
 Het doel is dat onderwerpen herkenbaar blijven en de covers toch bij dezelfde blog horen. Een technisch onderwerp
 hoeft daarom geen scène met mensen te krijgen. Een persoonlijke reflectie hoeft geen schema te worden.
@@ -55,9 +56,16 @@ Dit is een vaste afspraak met Maarten:
 Een enkele cover die al bestaat, vervangt deze keuze uit drie opties bij een nieuwe post niet. Voor een bestaande
 post blijft de huidige cover behouden zolang een vervanging niet gekozen is.
 
-## Drie voorbeelden van de richting
+Voor deze uitrol heeft Maarten expliciet gekozen om alle bestaande covers in de goedgekeurde richting te vervangen.
+Daarvoor krijgt iedere bestaande post één nieuwe cover. De afspraak met drie opties blijft gelden voor iedere
+nieuwe post.
 
-Dit zijn voorbeelden voor **drie verschillende bestaande posts**, niet drie keuzes voor één nieuwe post.
+## De drie goedgekeurde voorbeelden
+
+Deze voorbeelden zijn de stijlreferentie voor de uitrol. Ze worden hergebruikt bij de bijbehorende posts.
+Het zijn voorbeelden voor **drie verschillende bestaande posts**, niet drie keuzes voor één nieuwe post.
+
+![De eerste drie voorbeelden: een interview, verbonden modules en servers met een monitor](preview.png)
 
 | Onderwerp | Bestand | Wat zichtbaar is / voorstel alt-tekst |
 |---|---|---|
@@ -65,20 +73,24 @@ Dit zijn voorbeelden voor **drie verschillende bestaande posts**, niet drie keuz
 | Maven dependencies | [maven-dependencies.webp](examples/maven-dependencies.webp) | Groene modules zijn met snoeren verbonden; twee verschillend gevormde uiteinden passen niet op elkaar. |
 | Monitoring | [monitoring.webp](examples/monitoring.webp) | Drie kleine servers staan naast een scherm met een signaallijn; één server en een piek zijn geel gemarkeerd. |
 
-De bestanden zijn als WebP op 2400×1260 geëxporteerd. De gegenereerde bronbeelden zijn 1731×909; de export schaalt
-ze naar de bestaande siteconventie. Dat voegt geen nieuwe details toe. De finale bestanden
-zijn opnieuw geopend en gecontroleerd. De oorspronkelijke covers en hun adressen zijn in deze branch ongewijzigd.
+De drie voorbeeldbestanden zijn als WebP op 2400×1260 geëxporteerd. Hun gegenereerde bronbeelden zijn 1731×909;
+de export schaalt ze naar de bestaande siteconventie. Dat voegt geen nieuwe details toe.
 
-## Prompts en verdere uitrol
+## Prompts en uitrol
 
-De [promptset](prompts.md) beschrijft de gedeelde stijl, de drie onderwerpen en de gerichte correctie op het
-monitoringbeeld. De voorbeelden zijn met de ingebouwde imagegen-tool gemaakt; WebP-export en maatcontrole gebeurden
-met Java. Er is geen Python-tooling aan de repository toegevoegd.
+De [eerste promptset](prompts.md) beschrijft de gedeelde stijl, de drie voorbeelden en de gerichte correctie op het
+monitoringbeeld. Het [uitrolmanifest](rollout-prompts.json) legt de gebruikte prompts, bronformaten en bestemmingen
+van de volledige reeks vast. De covers worden met de ingebouwde imagegen-tool gemaakt; WebP-export en maatcontrole
+gebeuren met Java. Er is geen Python-tooling aan de repository toegevoegd.
+
+Alle covers worden als `cover.webp` op 2400×1260 geëxporteerd. Dat is het formaat voor de site, niet noodzakelijk
+de oorspronkelijke resolutie van het gegenereerde beeld. Een export naar meer pixels voegt geen details toe.
+Controleer de bronformaten in het manifest wanneer een hogere resolutie nodig is.
 
 Gebruik bij volgende beelden een gekozen voorbeeld uitsluitend als stijlreferentie. Neem niet onbedoeld ook de
 planten, meubels of compositie uit dat voorbeeld over. Vergelijk iedere reeks op kleur, textuur, onderwerp,
 contrast en detailniveau voordat ze aan de gebruiker wordt voorgelegd.
 
-Een verdere vervanging van bestaande covers gebeurt na beoordeling van deze voorbeelden. Bij iedere gekozen
-vervanging worden ook de concrete alt-tekst en eventuele caption nagekeken en de afbeeldingschecks uitgevoerd.
-Titels en slugs veranderen daarvoor niet.
+Bij iedere vervanging worden ook de concrete alt-tekst en eventuele caption nagekeken en de afbeeldingschecks
+uitgevoerd. De posttitels, slugs en adressen blijven behouden. De volledige reeks wordt samen beoordeeld op
+herkenbaarheid en samenhang, ook op klein formaat. Mergen en publiceren volgen pas na de beoordeling van de PR.
