@@ -104,3 +104,9 @@ geen Engelse stijlgids en geen automatische herschrijving.
 - [Monitoring](../content/posts/2026-09-23-monitoring-en-alerting-in-mijn-homelab/index.md): technische keuzes gekoppeld aan dagelijks gebruik.
 - [Toegankelijkheid](../content/posts/2026-10-14-mijn-blog-voelde-af/index.md): concrete fouten en bewust verschillende reacties.
 - [Interviews](../content/posts/2026-12-12-interviews-door-de-jaren-heen/index.md): mensgerichte afwegingen, zonder eigen vergissingen weg te poetsen.
+
+## Covers bij nieuwe posts
+
+Maak voor iedere nieuwe blogpost drie verschillende coveropties binnen de afgesproken
+[beeldstijl](visuals/README.md). Laat Maarten kiezen; pas daarna wordt de gekozen afbeelding `cover.webp`.
+De alt-tekst beschrijft het gekozen beeld concreet, de caption kan de context dragen.
