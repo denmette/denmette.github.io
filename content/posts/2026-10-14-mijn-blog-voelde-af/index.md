@@ -4,13 +4,13 @@ description: "Mijn blog leek technisch in orde, tot een gerichte accessibility-p
 summary: "Mijn blog voelde eerlijk gezegd al af. Tot ik er gericht op toegankelijkheid naar keek. Niet alles wat ik vond was ernstig, maar er kwamen wel genoeg concrete problemen uit om mijn templates, afbeeldingen en checklist voor nieuwe posts scherper te maken."
 author: "Maarten"
 date: 2026-10-14
-lastmod: 2026-10-14
+lastmod: 2026-12-13
 slug: "202610-mijn-blog-voelde-af-tot-ik-er-op-toegankelijkheid-naar-keek"
 draft: false
 tags: [webontwikkeling]
 cover:
   image: "cover.webp"
-  alt: "Illustratie van een blogscherm met toegankelijkheidsmarkeringen en controle-iconen"
+  alt: "Een hand bedient een toetsenbord voor een browservenster met een geel omlijnd element."
   title: "Toegankelijkheid wordt pas echt wanneer je kijkt"
   caption: "Een kleine accessibility-audit bleek geen formaliteit, maar een manier om scherper te zien waar mijn blog nog frictie had."
 images: ["cover.webp"]

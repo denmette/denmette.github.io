@@ -4,13 +4,13 @@ description: "Hoe JCast Studio groeide van losse scripts naar een tool voor podc
 summary: "Een aflevering die een dag te vroeg online kwam, een website die soms achterliep en veel stappen om te onthouden: daaruit groeide JCast Studio. Wat begon met een tekstbestand en losse scripts, werd een tool voor de postproductie. Na Devoxx denk ik na over een volgende stap met Java."
 author: "Maarten"
 date: 2026-10-28
-lastmod: 2026-10-28
+lastmod: 2026-12-13
 slug: "202610-jcast-studio-vanuit-mijn-perspectief"
 draft: true
 tags: [podcast, webontwikkeling]
 cover:
   image: "cover.webp"
-  alt: "Illustratie van een microfoon, een terminalvenster, een transcript en een social post"
+  alt: "Een microfoon, een document met een geluidsgolf en een leeg browservenster zijn met lijnen verbonden."
   title: "De workflow achter JCast"
   caption: "JCast Studio helpt ons om van ruwe audio naar transcript, website en announcements te gaan zonder overal opnieuw te beginnen."
 images: ["cover.webp"]

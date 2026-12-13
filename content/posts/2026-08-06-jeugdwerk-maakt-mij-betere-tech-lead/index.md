@@ -4,13 +4,13 @@ description: "Wat ik als instructeur in het jeugdwerk leer over verantwoordelijk
 summary: "Jeugdwerk lijkt op het eerste gezicht ver weg van software. Toch leerde ik daar enkele van mijn belangrijkste lessen over leiderschap: richting geven zonder alles over te nemen, feedback bespreekbaar maken en verantwoordelijkheid laten landen waar ze hoort."
 author: "Maarten"
 date: 2026-08-06
-lastmod: 2026-08-06
+lastmod: 2026-12-13
 slug: "202608-jeugdwerk-maakt-mij-betere-tech-lead"
 draft: false
 tags: [reflectie]
 cover:
   image: "cover.webp"
-  alt: "Illustratie van een begeleider met een kleine groep jongeren rond een tafel"
+  alt: "Vijf mensen zitten buiten rond een opengevouwen blad en zijn in gesprek."
   title: "Jeugdwerk als leerschool voor leiderschap"
   caption: "Veel van wat mij helpt als tech lead, leerde ik niet alleen in softwareteams maar ook in het jeugdwerk."
 images: ["cover.webp"]

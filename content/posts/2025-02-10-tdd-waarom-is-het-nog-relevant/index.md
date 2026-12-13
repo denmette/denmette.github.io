@@ -4,15 +4,15 @@ description: "Een persoonlijke en hedendaagse kijk op Test Driven Development, m
 summary: "TDD wordt vaak gezien als dogma, theorie of tijdverlies. En toch blijf ik ernaar teruggrijpen, zelfs wanneer ik het even loslaat. Niet omdat het perfect is, maar omdat het me dwingt beter na te denken over wat ik bouw."
 author: "Maarten"
 date: 2025-02-10
-lastmod: 2025-02-10
+lastmod: 2026-12-13
 slug: "202502-tdd-waarom-is-het-nog-relevant"
 draft: false
 tags: [java]
 cover:
   image: "cover.webp"
-  alt: "Illustratie van een testpiramide met unit-, integratie- en end-to-endtests"
+  alt: "Drie groene blokken met geometrische vormen en een geel vinkje zijn met gebogen lijnen verbonden."
   title: "TDD in 2025"
-  caption: "Van testpiramide naar testtrofee, een evolutie in hoe we testen benaderen."
+  caption: "Testen helpt om in kleine stappen vertrouwen op te bouwen en aannames te toetsen."
 images: ["cover.webp"]
 ---
 

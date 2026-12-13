@@ -4,13 +4,13 @@ description: "Waarom een bestaand Hugo theme niet meer volstond en hoe het bouwe
 summary: "Waarom een bestaand Hugo theme niet meer volstond en hoe een eigen theme bouwen zorgde voor meer rust, controle en bewuste technische keuzes."
 author: "Maarten"
 date: 2025-12-30
-lastmod: 2025-12-30
+lastmod: 2026-12-13
 slug: "202512-eigen-hugo-theme-na-papermod"
 draft: false
 tags: [webontwikkeling]
 cover:
   image: "cover.webp"
-  alt: "Werkplek met laptop waarop een blog en code zichtbaar zijn"
+  alt: "Een hand plaatst een geel blok in een eenvoudig browservenster."
   title: "Eigenaarschap boven gemak"
   caption: "Terugkijkend op 2025, waarin het loslaten van een bestaand theme plaatsmaakte voor bewuste keuzes, technische rust en bouwen vanuit begrip."
 images: ["cover.webp"]

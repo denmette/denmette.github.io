@@ -4,13 +4,13 @@ description: "Een persoonlijke terugblik op dertig jaar Java, van de eerste stap
 summary: "Ik begon met Java zonder te vermoeden dat het zo’n constante zou worden. Versies kwamen en gingen, maar mijn oude code bleef werken. Net die combinatie van stabiliteit en vernieuwing maakt dat Java na al die jaren nog steeds mijn eerste reflex is."
 author: "Maarten"
 date: 2025-02-12
-lastmod: 2025-02-12
+lastmod: 2026-12-13
 slug: "202502-30jaar-java-en-ik"
 draft: false
 tags: [java, reflectie]
 cover:
   image: "cover.webp"
-  alt: "Illustratie van een koffiekop met Java-logo en symbolen rond de programmeertaal"
+  alt: "Een kop koffie met opstijgende damp op een groen schoteltje, naast enkele koffiebonen."
   title: "30 jaar Java, stabiliteit in evolutie"
   caption: "Java als vertrouwde metgezel, meegroeiend zonder zijn verleden te breken."
 images: ["cover.webp"]

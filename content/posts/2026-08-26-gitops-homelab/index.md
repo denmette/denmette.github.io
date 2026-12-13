@@ -4,13 +4,13 @@ description: "Hoe ik mijn homelab organiseer met Git als bron van waarheid, zond
 summary: "Een homelab documenteren is nuttig, maar ook delicaat. Ik wil tonen hoe mijn setup werkt, waarom ik voor GitOps koos en welke patronen bruikbaar zijn voor anderen, zonder tegelijk mijn volledige thuisnetwerk prijs te geven."
 author: "Maarten"
 date: 2026-08-26
-lastmod: 2026-08-26
+lastmod: 2026-12-13
 slug: "202609-mijn-gitops-homelab"
 draft: false
 tags: [homelab, gitops]
 cover:
   image: "cover.webp"
-  alt: "Schematische illustratie van meerdere servers in een deploymentflow"
+  alt: "Een uitgevouwen blad met een vertakkend schema is verbonden met drie kleine servers."
   title: "Een homelab dat je in Git kunt begrijpen"
   caption: "Niet alles hoeft publiek te zijn om wel helder gedocumenteerd en reproduceerbaar te blijven."
 images: ["cover.webp"]

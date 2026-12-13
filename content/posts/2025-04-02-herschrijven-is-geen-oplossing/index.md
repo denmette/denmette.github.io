@@ -4,13 +4,13 @@ description: "Een pleidooi tegen de reflex om legacy software te herschrijven, m
 summary: "Zodra iets ‘legacy’ genoemd wordt, duikt het woord rewrite op. Alsof opnieuw beginnen altijd de redding is. In de praktijk levert het vaak nieuwe problemen op. Kleine, doordachte stappen blijken verrassend vaak de betere weg."
 author: "Maarten"
 date: 2025-04-02
-lastmod: 2025-04-02
+lastmod: 2026-12-13
 slug: "202504-herschrijven-is-geen-oplossing"
 draft: false
 tags: [java]
 cover:
   image: "cover.webp"
-  alt: "Illustratie van een tuin die van rommelig naar verzorgd evolueert"
+  alt: "Een hand snoeit een takje van een groene plant in een pot."
   title: "Van herschrijven naar verzorgen"
   caption: "Legacy software verbetert niet door alles om te gooien, maar door gerichte en doordachte stappen."
 images: ["cover.webp"]

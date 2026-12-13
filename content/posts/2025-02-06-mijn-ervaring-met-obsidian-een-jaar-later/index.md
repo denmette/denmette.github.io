@@ -4,13 +4,13 @@ description: "Een persoonlijke reflectie na een jaar werken met Obsidian, waarin
 summary: "Ik probeerde jarenlang notities bij te houden, maar niets bleef plakken. Tot één tool wél bleef hangen en langzaam mijn dagelijkse werk overnam. Na een jaar is het duidelijk wat werkt, wat niet en waarom ik niet meer terug wil."
 author: "Maarten"
 date: 2025-02-06
-lastmod: 2025-02-06
+lastmod: 2026-12-13
 slug: "202502-mijn-ervaring-met-obsidian-een-jaar-later"
 draft: false
 tags: [obsidian]
 cover:
   image: "cover.webp"
-  alt: "Laptop met Obsidian-interface en een grafiek van verbonden notities"
+  alt: "Een open notitieboek is met lijnen verbonden aan drie losse notitiekaartjes, naast een potlood."
   title: "Een jaar werken met Obsidian"
   caption: "Obsidian als centrale plek voor notities, verbanden en dagelijkse kennisopbouw."
 images: ["cover.webp"]
