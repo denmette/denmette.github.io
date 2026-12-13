@@ -27,7 +27,7 @@ Eerst met WAVE, daarna ook gewoon door echte pagina's na te lopen en een paar di
 Niet alles bleek een echte fout. Sommige meldingen waren vooral een waarschuwing of een kwestie van nuance. Andere dingen zaten dan weer niet in die scan, maar kwamen pas boven toen we keken naar focusgedrag, heading-structuur en embeds. Net dat onderscheid bleef voor mij het meest hangen.
 
 {#note title="WAVE, kort uitgelegd"}
-[WAVE](https://wave.webaim.org/) is een gratis accessibility-evaluatietool van WebAIM die visueel toont waar op een pagina mogelijke toegankelijkheidsproblemen zitten. Het vervangt geen handmatige test, maar is wel heel bruikbaar om snelle fouten, ARIA-problemen en twijfelgevallen zichtbaar te maken.
+[WAVE](https://wave.webaim.org/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-mijn-blog-voelde-af-tot-ik-er-op-toegankelijkheid-naar-keek) is een gratis accessibility-evaluatietool van WebAIM die visueel toont waar op een pagina mogelijke toegankelijkheidsproblemen zitten. Het vervangt geen handmatige test, maar is wel heel bruikbaar om snelle fouten, ARIA-problemen en twijfelgevallen zichtbaar te maken.
 {/note}
 
 {#figure page=page src="images/wave-overview-post.png" alt="WAVE-overlay op een blogpost met één error en twee alerts" title="Eerste scan" caption="De eerste scan gaf geen lange lijst aan fouten, maar wel genoeg signalen om de pagina gerichter te bekijken." /}
@@ -48,7 +48,7 @@ En net daar kruipen de fouten binnen.
 
 Ze zat in mijn post-template.
 
-Mijn post-template gebruikte op het `<article>`-element een `aria-labelledby` dat naar `post-title` wees. Alleen: die `id` stond niet op de `h1`.
+Mijn post-template gebruikte op het `<article>`-element een [`aria-labelledby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-mijn-blog-voelde-af-tot-ik-er-op-toegankelijkheid-naar-keek) dat naar `post-title` wees. Alleen: die `id` stond niet op de `h1`.
 
 Dat is geen spectaculaire bug. Je merkt dat niet visueel. De pagina werkt nog steeds. Maar voor mensen die de site met assistieve technologie gebruiken, zoals een screenreader, is het wel relevant, want de relatie tussen de artikelcontainer en de titel klopt dan gewoon niet.
 
@@ -89,7 +89,7 @@ Nog zo'n punt dat niet spectaculair oogt, maar wel relevant is: een paar blogpos
 
 Visueel lijkt dat vaak geen ramp. De tekst staat er nog, de pagina blijft leesbaar, en als auteur denk je snel dat het alleen over typografie gaat. Maar voor screenreaders en voor de structuur van een document is dat toch slordig. Zo'n pagina heeft dan wel koppen, maar geen logische opbouw.
 
-Dat hebben we dus ook rechtgetrokken. Niet omdat een tool zegt dat elke pagina perfect hiërarchisch moet aanvoelen, maar omdat koppen meer doen dan tekst groter zetten. Ze bepalen ook hoe een pagina gelezen en geïnterpreteerd wordt.
+Dat hebben we dus ook rechtgetrokken. Niet omdat een tool zegt dat elke pagina perfect hiërarchisch moet aanvoelen, maar omdat [koppen meer doen dan tekst groter zetten](https://www.w3.org/WAI/tutorials/page-structure/headings/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-mijn-blog-voelde-af-tot-ik-er-op-toegankelijkheid-naar-keek). Ze bepalen ook hoe een pagina gelezen en geïnterpreteerd wordt.
 
 ## Mijn dark mode was blijkbaar nog niet af
 

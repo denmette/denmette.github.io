@@ -16,7 +16,7 @@ cover:
 images: ["cover.webp"]
 ---
 
-Test Driven Development, ofwel TDD, is al talloze keren besproken in boeken, blogposts, video's, artikelen en interviews. Waarom schrijf ik er dan nog eens over? Simpel: het is mijn passie.
+[Test Driven Development](https://agilealliance.org/glossary/tdd/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202502-tdd-waarom-is-het-nog-relevant), ofwel TDD, is al talloze keren besproken in boeken, blogposts, video's, artikelen en interviews. Waarom schrijf ik er dan nog eens over? Simpel: het is mijn passie.
 
 TDD is een ontwikkelmethodologie waarbij je een test schrijft voordat er ook maar één regel functionele code wordt geschreven. De eerste test zal altijd falen, omdat de implementatie nog ontbreekt. Vervolgens schrijf je net genoeg code om de test te laten slagen. Zodra de test werkt, kun je de code refactoren om deze te verbeteren zonder functionaliteit te breken.
 
@@ -36,9 +36,9 @@ Soms lijkt een codebase zo complex dat het haast onmogelijk is om tests te schri
 
 ## Van de testpiramide naar de testtrofee
 
-Een van de meest gebruikte modellen binnen softwaretesten is de testpiramide. Dit model stelt dat de meeste tests unit tests zijn, gevolgd door integratietests en een klein aantal end-to-end tests. Deze structuur helpt om testefficiëntie te optimaliseren en testcycli kort te houden.
+Een van de meest gebruikte modellen binnen softwaretesten is de [testpiramide](https://martinfowler.com/articles/practical-test-pyramid.html?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202502-tdd-waarom-is-het-nog-relevant). Dit model stelt dat de meeste tests unit tests zijn, gevolgd door integratietests en een klein aantal end-to-end tests. Deze structuur helpt om testefficiëntie te optimaliseren en testcycli kort te houden.
 
-In moderne softwareontwikkeling merk ik echter dat de testpiramide steeds vaker evolueert naar een testtrofee. Waar de piramide een statische hiërarchie suggereert, symboliseert de trofee een flexibele aanpak waarin tests dynamisch worden ingezet op basis van noodzaak en toegevoegde waarde. Het gaat niet langer puur om aantallen, maar om de juiste balans en effectieve teststrategiën.
+In moderne softwareontwikkeling merk ik echter dat de testpiramide steeds vaker evolueert naar een [testtrofee](https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202502-tdd-waarom-is-het-nog-relevant). Waar de piramide een statische hiërarchie suggereert, symboliseert de trofee een flexibele aanpak waarin tests dynamisch worden ingezet op basis van noodzaak en toegevoegde waarde. Het gaat niet langer puur om aantallen, maar om de juiste balans en effectieve teststrategiën.
 
 De basis van de trofee is de statische laag, zoals de compiler en de IDE, die al vroeg mogelijke fouten kan detecteren. Moderne ontwikkelomgevingen geven suggesties om code te verbeteren en helpen problemen sneller te identificeren. Daarbovenop hebben we unit-tests, die specifiek gericht zijn op technische implementaties en helpen om de werking van individuele componenten te verifiëren.
 
@@ -56,7 +56,7 @@ Een vuistregel die ik hanteer: niet alles hoeft een end-to-end (E2E) test te zij
 
 ## Testcontainers en de moderne testaanpak
 
-Een van de tools die ik tegenwoordig niet meer wil missen is Testcontainers. Toch verbaast het me hoeveel collega's hier nog niet mee bekend zijn. Testcontainers integreert perfect in de meeste softwareprojecten en maakt het mogelijk om betrouwbare integratietests te schrijven met realistische afhankelijkheden.
+Een van de tools die ik tegenwoordig niet meer wil missen is [Testcontainers](https://java.testcontainers.org/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202502-tdd-waarom-is-het-nog-relevant). Toch verbaast het me hoeveel collega's hier nog niet mee bekend zijn. Testcontainers integreert perfect in de meeste softwareprojecten en maakt het mogelijk om betrouwbare integratietests te schrijven met realistische afhankelijkheden.
 
 Met de huidige CI/CD-oplossingen is containerondersteuning standaard. Mocht je pipeline nog geen containers ondersteunen, dan is het tijd om die te herzien. Containers maken het eenvoudiger om robuuste tests op te zetten zonder afhankelijk te zijn van lokale installaties. Testcontainers biedt kant-en-klare oplossingen voor databases, message brokers en andere infrastructuurcomponenten die in softwaretests gebruikt worden.
 

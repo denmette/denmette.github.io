@@ -28,7 +28,7 @@ Het is belangrijk om te weten dat ik in mijn voorbeeld gebruikmaak van de Renson
 
 ## 1. Begin met de Edit-modus
 
-Open je dashboard in Home Assistant en ga naar de **edit-modus** van je view. Beweeg met de muis over de **Heading Card** waar je de header wilt aanpassen, en klik op het **potlood-icoon** dat verschijnt. 
+Open je dashboard in Home Assistant en ga naar de **edit-modus** van je view. Beweeg met de muis over de **[Heading Card](https://www.home-assistant.io/dashboards/heading/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202501-home-assistant-sectie-header)** waar je de header wilt aanpassen, en klik op het **potlood-icoon** dat verschijnt.
 
 ![Editeer modus van een view](images/editeer-modus-view.png)
 
@@ -56,7 +56,7 @@ waar je de zichtbaarheid van deze entiteit kunt configureren. Gebruik de volgend
 
 ![Aanpassingsscherm van de entiteit keuken boost](images/popup-heading-card-visibility-boost.png)
 
-> **Tip**: Vergeet niet om de interactie-instellingen aan te passen. Omdat het een script betreft, kun je dit eenvoudig instellen als een **Toggle**.
+> **Tip**: Vergeet niet om de interactie-instellingen aan te passen. Omdat het een script betreft, kun je dit eenvoudig instellen als een **[Toggle](https://www.home-assistant.io/dashboards/actions/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202501-home-assistant-sectie-header)**.
 
 ---
 

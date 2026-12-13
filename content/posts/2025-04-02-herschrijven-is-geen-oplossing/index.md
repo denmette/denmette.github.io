@@ -52,13 +52,13 @@ Binnen het team werken we ook aan enkele petprojecten die al jaren meegaan. En o
 
 Maar waarom eigenlijk?
 
-Door terug naar de kern te gaan – wat gebruiken we nog, wat niet – hebben we het project weer op de rails gekregen. We zijn gestart met domeinen te introduceren. En in plaats van meteen over te stappen op Maven modules (een brug te ver), zetten we nu stappen met Spring Modulith.
+Door terug naar de kern te gaan – wat gebruiken we nog, wat niet – hebben we het project weer op de rails gekregen. We zijn gestart met domeinen te introduceren. En in plaats van meteen over te stappen op Maven modules (een brug te ver), zetten we nu stappen met [Spring Modulith](https://spring.io/projects/spring-modulith/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202504-herschrijven-is-geen-oplossing).
 
 Kleine, hapbare en verklaarbare veranderingen. Maar ze duwen ons wel in de juiste richting.
 
 **Waarom het me raakt**
 
-Het raakt me telkens als ik hoor: *“Ze hadden dat beter zo gedaan.”* Want vaak kunnen we niet eens uitleggen waarom iets zo is beslist. Daarom geloof ik sterk in het documenteren van beslissingen. Of dat nu via een ADR is of gewoon in een kort document: het helpt ons vooruit.
+Het raakt me telkens als ik hoor: *“Ze hadden dat beter zo gedaan.”* Want vaak kunnen we niet eens uitleggen waarom iets zo is beslist. Daarom geloof ik sterk in het documenteren van beslissingen. Of dat nu via een [ADR](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202504-herschrijven-is-geen-oplossing) is of gewoon in een kort document: het helpt ons vooruit.
 
 Het biedt context. Begrip. En het zorgt ervoor dat we als team – met oude rotten én nieuwe collega’s – niet blijven hangen in frustratie, maar samen naar een betere applicatie bouwen.
 

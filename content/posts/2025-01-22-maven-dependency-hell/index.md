@@ -15,7 +15,7 @@ cover:
   caption: "Afhankelijkheden blijven beheersbaar wanneer versies op elkaar aansluiten en je weet waarom een library in je project zit."
 images: ["cover.webp"]
 ---
-Maven, de bekende build tool binnen het Java-ecosysteem, wordt nog steeds breed ingezet. Het is een krachtig hulpmiddel dat door de jaren heen veel uitdagingen heeft overwonnen. Voor mijn gevoel blijft Maven de eerste keuze voor de meeste Java-projecten. Toch brengt het gebruik ervan soms ook problemen met zich mee, zoals het fenomeen _Dependency Hell_. Maar wat betekent dat precies, en hoe kun je het voorkomen met Maven zelf?
+[Maven](https://maven.apache.org/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202501-maven-dependency-hell), de bekende build tool binnen het Java-ecosysteem, wordt nog steeds breed ingezet. Het is een krachtig hulpmiddel dat door de jaren heen veel uitdagingen heeft overwonnen. Voor mijn gevoel blijft Maven de eerste keuze voor de meeste Java-projecten. Toch brengt het gebruik ervan soms ook problemen met zich mee, zoals het fenomeen _Dependency Hell_. Maar wat betekent dat precies, en hoe kun je het voorkomen met Maven zelf?
 
 ## Wat is Maven Dependency Hell?
 
@@ -39,19 +39,19 @@ Het probleem doet zich echter vooral voor in oudere applicaties die:
 Gelukkig biedt Maven zelf meerdere manieren om _Dependency Hell_ te voorkomen of te beperken. Hier zijn enkele best practices en tools die je kunt gebruiken:
 
 1. **Renovate voor automatische updates**  
-    Activeer een tool zoals [Renovate](https://docs.renovatebot.com/) in je project. Deze tool houdt je dependencies up-to-date door automatisch pull requests aan te maken voor nieuwe versies. Zo blijf je beter bij met de laatste ontwikkelingen en voorkom je dat je met verouderde libraries werkt.
+    Activeer een tool zoals [Renovate](https://docs.renovatebot.com/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202501-maven-dependency-hell) in je project. Deze tool houdt je dependencies up-to-date door automatisch pull requests aan te maken voor nieuwe versies. Zo blijf je beter bij met de laatste ontwikkelingen en voorkom je dat je met verouderde libraries werkt.
     
 2. **OpenRewrite voor automatische code-aanpassingen**  
-    [OpenRewrite](https://openrewrite.org/) biedt templates die je helpen om code automatisch aan te passen. Dit is vooral handig bij het upgraden van libraries die breaking changes introduceren.
+    [OpenRewrite](https://docs.openrewrite.org/running-recipes/getting-started?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202501-maven-dependency-hell) biedt templates die je helpen om code automatisch aan te passen. Dit is vooral handig bij het upgraden van libraries die breaking changes introduceren.
     
 3. **Gebruik de Maven Enforcer Plugin**  
-    De [Maven Enforcer Plugin](https://maven.apache.org/enforcer/) is een krachtige tool om extra controles op dependencies uit te voeren. Hiermee kun je bijvoorbeeld:
+    De [Maven Enforcer Plugin](https://maven.apache.org/enforcer/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202501-maven-dependency-hell) is een krachtige tool om extra controles op dependencies uit te voeren. Hiermee kun je bijvoorbeeld:
     
     - Specifieke versies afdwingen.
     - Controleren op conflicterende dependencies.
     - Policies definiëren, zoals het blokkeren van SNAPSHOT-versies in productie.
     
-    Door de Enforcer Plugin te combineren met de **`<dependencyManagement>`**-tag in je `pom.xml`, kun je een consistente versiecontrole garanderen binnen je project. Dit voorkomt dat ontwikkelaars onbewust afwijkende versies van een dependency gebruiken.
+    Door de Enforcer Plugin te combineren met de **[`<dependencyManagement>`](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202501-maven-dependency-hell#dependency-management)**-tag in je `pom.xml`, kun je een consistente versiecontrole garanderen binnen je project. Dit voorkomt dat ontwikkelaars onbewust afwijkende versies van een dependency gebruiken.
     
 4. **Regelmatig onderhoud en opschoning**  
     Plan periodieke audits van je dependencies. Door overtollige of ongebruikte dependencies te verwijderen, houd je je project slank en beheersbaar.

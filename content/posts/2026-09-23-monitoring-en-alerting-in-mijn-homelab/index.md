@@ -48,9 +48,9 @@ Ik vind die scheiding belangrijk omdat de taken ook echt anders zijn. Dicht bij 
 
 Per host draait die agentlaag met drie bekende bouwstenen:
 
-- `cadvisor` voor containermetrics
-- `node-exporter` voor hostmetrics
-- `promtail` voor logs richting Loki
+- [`cadvisor`](https://github.com/google/cadvisor?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-monitoring-en-alerting-in-mijn-homelab) voor containermetrics
+- [`node-exporter`](https://prometheus.io/docs/guides/node-exporter/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-monitoring-en-alerting-in-mijn-homelab) voor hostmetrics
+- [`promtail`](https://grafana.com/docs/loki/latest/send-data/promtail/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-monitoring-en-alerting-in-mijn-homelab) voor logs richting Loki
 
 Heel kort gezegd:
 
@@ -67,7 +67,7 @@ Die keuze helpt ook bij herstel. Als ik een host opnieuw moet opbouwen, hoef ik 
 Een van de nuttigste beslissingen in deze setup is dat ik niet alles in één groot dashboard probeer te proppen. Ik gebruik vooral twee homelab-dashboards in Grafana, en die hebben bewust een ander doel.
 
 {#note title="Grafana, kort uitgelegd"}
-[Grafana](https://grafana.com/docs/grafana/latest/introduction/) is een open-source platform om metrics, logs en andere observabilitydata te visualiseren en te verkennen. Het bewaart die data meestal niet zelf, maar leest ze uit andere systemen zoals Prometheus of Loki.
+[Grafana](https://grafana.com/docs/grafana/latest/introduction/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-monitoring-en-alerting-in-mijn-homelab) is een open-source platform om metrics, logs en andere observabilitydata te visualiseren en te verkennen. Het bewaart die data meestal niet zelf, maar leest ze uit andere systemen zoals Prometheus of Loki.
 {/note}
 
 Het eerste is een **overzichtsdashboard**. Dat helpt mij antwoorden op vragen zoals:
@@ -105,7 +105,7 @@ Dat klinkt als een klein verschil, maar in de praktijk scheelt het veel. Zeker i
 Naast Grafana draait er ook een Telegram-stroom via Alertmanager. Dat is voor mij geen tweede dashboard in chatvorm, maar gewoon de kortste weg tussen een afwijking en mijn aandacht.
 
 {#note title="Alertmanager, kort uitgelegd"}
-[Alertmanager](https://github.com/prometheus/alertmanager) is een onderdeel uit het Prometheus-ecosysteem dat alerts groepeert, ontdubbelt, routeert en eventueel stillegt. Het krijgt signalen van Prometheus en beslist hoe en waar die meldingen uiteindelijk verstuurd worden.
+[Alertmanager](https://github.com/prometheus/alertmanager?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-monitoring-en-alerting-in-mijn-homelab) is een onderdeel uit het Prometheus-ecosysteem dat alerts groepeert, ontdubbelt, routeert en eventueel stillegt. Het krijgt signalen van Prometheus en beslist hoe en waar die meldingen uiteindelijk verstuurd worden.
 {/note}
 
 Ik vind alerts pas nuttig als ze aan een paar voorwaarden voldoen:
@@ -129,7 +129,7 @@ Wat ik onderweg ook geleerd heb, is dat alleen naar CPU, geheugen en containerme
 Daarom gebruik ik ook probes. Niet alleen op interne endpoints, maar ook op gerouteerde paden en op beschermde routes. Zo meet ik niet alleen of een container nog leeft, maar ook of het pad naar die service logisch intact is.
 
 {#note title="Blackbox Exporter, kort uitgelegd"}
-[Blackbox Exporter](https://github.com/prometheus/blackbox_exporter) is een Prometheus-exporter die externe checks, zoals HTTP-, TCP-, DNS- of ICMP-probes, omzet in gewone meetpunten. Daardoor kun je beschikbaarheid en responstijd opvolgen alsof het andere metrics zijn.
+[Blackbox Exporter](https://github.com/prometheus/blackbox_exporter?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-monitoring-en-alerting-in-mijn-homelab) is een Prometheus-exporter die externe checks, zoals HTTP-, TCP-, DNS- of ICMP-probes, omzet in gewone meetpunten. Daardoor kun je beschikbaarheid en responstijd opvolgen alsof het andere metrics zijn.
 {/note}
 
 Dat verschil is belangrijk. Een applicatieproces kan gezond lijken, terwijl routing, authenticatie of een intern dependencyprobleem de echte ervaring toch breekt. Monitoring moet dus niet alleen zeggen "er draait iets", maar ook "het werkt nog op de manier waarop ik het bedoel".

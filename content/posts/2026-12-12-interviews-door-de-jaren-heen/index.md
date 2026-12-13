@@ -29,7 +29,7 @@ Door de jaren heen zijn mijn vragen en mijn aanpak veranderd. Wat gebleven is, i
 Bij technische interviews stel ik vandaag nog altijd vragen over de SOLID-principes. Ook AI is erbij gekomen. Niet omdat iedereen op alles meteen een perfect antwoord moet hebben, maar omdat zulke onderwerpen iets kunnen vertellen over iemands kennis en hoe die naar softwareontwikkeling kijkt.
 
 {#note title="SOLID, kort uitgelegd"}
-SOLID is een verzamelnaam voor vijf principes die helpen om objectgeoriënteerde software begrijpelijk en aanpasbaar te houden. De namen van de principes kennen is één ding; kunnen uitleggen wat ze betekenen voor code is minstens zo interessant.
+[SOLID](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-interviews-door-de-jaren-heen) is een verzamelnaam voor vijf principes die helpen om objectgeoriënteerde software begrijpelijk en aanpasbaar te houden. De namen van de principes kennen is één ding; kunnen uitleggen wat ze betekenen voor code is minstens zo interessant.
 {/note}
 
 Een programmeertaal, een tool of een manier van werken kan iemand leren. Dat betekent niet dat voorkennis onbelangrijk is. Voor sommige rollen is voldoende ervaring nodig om snel zelfstandig aan de slag te kunnen. Bij andere is er meer ruimte om te leren en begeleiding te voorzien.

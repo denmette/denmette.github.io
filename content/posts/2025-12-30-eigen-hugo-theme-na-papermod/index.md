@@ -16,7 +16,7 @@ cover:
 images: ["cover.webp"]
 ---
 
-Soms werkt een bestaand theme perfect. Tot het dat niet meer doet. Voor mij was dat het kantelpunt om afscheid te nemen van PaperMod en mijn blog opnieuw op te bouwen met een volledig eigen Hugo theme. Niet omdat PaperMod tekortschoot, maar omdat mijn verwachtingen veranderden.
+Soms werkt een bestaand theme perfect. Tot het dat niet meer doet. Voor mij was dat het kantelpunt om afscheid te nemen van [PaperMod](https://github.com/adityatelange/hugo-PaperMod?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202512-eigen-hugo-theme-na-papermod) en mijn blog opnieuw op te bouwen met een volledig eigen [Hugo](https://gohugo.io/documentation/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202512-eigen-hugo-theme-na-papermod) theme. Niet omdat PaperMod tekortschoot, maar omdat mijn verwachtingen veranderden.
 
 Wat begon als een paar kleine aanpassingen, groeide uit tot een fundamentele heropbouw. Achteraf bekeken was dat geen rationele beslissing, maar een gevoel dat bleef terugkomen. Ik was meer bezig met het omzeilen van het theme dan met het bouwen van mijn site.
 
@@ -40,7 +40,7 @@ Die keuze bracht rust, maar ook verantwoordelijkheid. Plots was er niets meer om
 
 Een van de eerste verrassingen kwam bij het renderen van markdown. Zonder bewuste keuzes ziet content er vlak uit. Te veel ruimte, te grote koppen en geen duidelijke hiërarchie. Dat werd snel duidelijk toen ik TailwindCSS combineerde met markdown-content.
 
-De oplossing zat niet in één class of plugin, maar in het scheiden van verantwoordelijkheden. De H1 in de template bleef leidend en definieerde de pagina. Markdown-koppen moesten daar visueel onder blijven, zonder de semantiek te breken. Met behulp van de typography-plugin en gerichte overrides kreeg de content opnieuw rust en leesbaarheid.
+De oplossing zat niet in één class of plugin, maar in het scheiden van verantwoordelijkheden. De H1 in de template bleef leidend en definieerde de pagina. Markdown-koppen moesten daar visueel onder blijven, zonder de semantiek te breken. Met behulp van de [typography-plugin](https://github.com/tailwindlabs/tailwindcss-typography?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202512-eigen-hugo-theme-na-papermod) en gerichte overrides kreeg de content opnieuw rust en leesbaarheid.
 
 Het was een kleine ingreep, maar met een grote impact.
 

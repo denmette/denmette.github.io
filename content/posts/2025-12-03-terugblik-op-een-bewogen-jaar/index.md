@@ -20,18 +20,18 @@ Het einde van 2025 nadert en dat moment zet me automatisch aan het denken. Het i
 
 ## JCast, van idee tot vaste waarde
 
-Als ik één hoogtepunt moet kiezen, dan blijft de start van **JCast** bovenaan staan. Wat begon als een wild idee groeide snel uit tot een echte podcast voor ontwikkelaars. Java vormt de basis, maar onze insteek is veel breder. Onze slogan vat het dan ook mooi samen: _Java als startpunt, de rest is ons speelveld_.
+Als ik één hoogtepunt moet kiezen, dan blijft de start van **[JCast](https://jcast.dev/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202512-terugblik-op-een-bewogen-jaar)** bovenaan staan. Wat begon als een wild idee groeide snel uit tot een echte podcast voor ontwikkelaars. Java vormt de basis, maar onze insteek is veel breder. Onze slogan vat het dan ook mooi samen: _Java als startpunt, de rest is ons speelveld_.
 
 Intussen verschijnt elke eerste maandag van de maand een nieuwe aflevering. Een vast ritme dat perfect past bij een werkweek waarin mensen even willen bijleren of ontspannen. We nemen op met een vaste kern van drie, soms vier, afhankelijk van het onderwerp. De aflevering voor januari staat zelfs al klaar op het moment dat ik dit schrijf. Dat geeft een kick, want het toont dat we als team groeien en dat het format werkt. De weg ernaartoe kon je hier al eens volgen, maar het is pas nu dat het echt begint te leven.
 
 
 ## Conferenties, communities en lef verzamelen
 
-Een terugblik zonder **Devoxx** zou niet compleet zijn. De conferentie blijft bijzonder en dit jaar waagde ik me aan mijn eerste CFP. Niet geselecteerd, en eerlijk gezegd voelde dat achteraf niet dramatisch. De ambitie om ooit op dat podium te staan leeft nog steeds, maar de zenuwen evenzeer.
+Een terugblik zonder **[Devoxx](https://devoxx.be/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202512-terugblik-op-een-bewogen-jaar)** zou niet compleet zijn. De conferentie blijft bijzonder en dit jaar waagde ik me aan mijn eerste CFP. Niet geselecteerd, en eerlijk gezegd voelde dat achteraf niet dramatisch. De ambitie om ooit op dat podium te staan leeft nog steeds, maar de zenuwen evenzeer.
 
 Dit jaar besloot ik ook om elke dag een korte update op LinkedIn te posten over hoe mijn Devoxx-dag verlopen was. Dat bleek verrassend leuk om te doen. Het dwong me om bewust stil te staan bij alles wat ik zag, hoorde en voelde. Bovendien maakte het de beleving intenser. Ik was er meestal al vroeg in de ochtend en bleef tot in de avond om nog wat bij te leren of gewoon na te praten. Het totaalplaatje blijft voor mij een echte Devoxx experience die ik iedereen met een hart voor tech kan aanraden.
 
-Daarnaast draag ik **BeJUG** al jaren een warm hart toe. Het organiserend team verdient een pluim. Ze houden de Belgische Java community levendig en toegankelijk. Misschien moet ik daar gewoon mijn eerste talk geven. Geen excuses, niet twijfelen en zeker niet de schijtluis uithangen. Soms moet je gewoon springen.
+Daarnaast draag ik **[BeJUG](https://bejug.github.io/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202512-terugblik-op-een-bewogen-jaar)** al jaren een warm hart toe. Het organiserend team verdient een pluim. Ze houden de Belgische Java community levendig en toegankelijk. Misschien moet ik daar gewoon mijn eerste talk geven. Geen excuses, niet twijfelen en zeker niet de schijtluis uithangen. Soms moet je gewoon springen.
 
 En dan was er nog mijn verschijning in de allereerste videocast van **Sopra Steria Shapers' Voices** als Java expert. Dat was een compleet nieuwe uitdaging en een absolute meevaller. De begeleiding was top en host Okke zorgde voor een ontspannen sfeer. Het bevestigde voor mij hoeveel plezier ik haal uit kennis delen en deel uitmaken van een tech community.
 
@@ -52,7 +52,7 @@ Tegelijk bracht dit jaar ook verdriet. Ik nam afscheid van mijn laatste grootoud
 
 ## Top Vakantie en TopVorm, groei, traditie en vernieuwing
 
-Binnen **Top Vakantie vzw** en het vormingsonderdeel **TopVorm** zetten we dit jaar opnieuw mooie stappen vooruit. Onze vormingen bestaan al jaren en vormen het startpunt voor veel beginnende vrijwilligers. De animatorcursus blijft daarbij onze grootste instroom, en decretaal verzorgen we ook de hoofdanimatorcursus en de instructeurscursus. Alle vormingen worden gegeven door vrijwilligers met een officieel instructeursattest. Wie een cursus bij ons volgt, mag er dus op vertrouwen dat die altijd volgens best practices gegeven wordt.
+Binnen **[Top Vakantie vzw](https://www.topvakantie.be/vorming?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202512-terugblik-op-een-bewogen-jaar)** en het vormingsonderdeel **TopVorm** zetten we dit jaar opnieuw mooie stappen vooruit. Onze vormingen bestaan al jaren en vormen het startpunt voor veel beginnende vrijwilligers. De animatorcursus blijft daarbij onze grootste instroom, en decretaal verzorgen we ook de hoofdanimatorcursus en de instructeurscursus. Alle vormingen worden gegeven door vrijwilligers met een officieel instructeursattest. Wie een cursus bij ons volgt, mag er dus op vertrouwen dat die altijd volgens best practices gegeven wordt.
 
 Naast die vaste pilaren bieden we ook een reeks aanvullende opleidingen aan, zoals co-animator, groom, ritmeester, ski, snowboard, moto en centrumleider. TopVorm draait op een breed netwerk van geëngageerde vrijwilligers die willen leren, kennis willen doorgeven en elkaar daarin blijven ondersteunen. De weekends en overnachtingen in vakantiecentrum Excelsior zorgen telkens voor een sterk groepsgevoel en tonen hoe waardevol leren in groep kan zijn.
 
