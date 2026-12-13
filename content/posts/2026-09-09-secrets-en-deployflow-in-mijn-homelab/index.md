@@ -39,17 +39,17 @@ De reden is eenvoudig: runtime secrets horen niet alleen geheim te blijven, ze v
 Dat betekent niet dat ik meteen het ideale model had. Mijn eerste stap was **SOPS**. Niet omdat dat mijn eindbeeld was, maar omdat ik op dat moment nog niet genoeg naar **OpenBao** had gekeken om daar al met vertrouwen op te bouwen. SOPS was voor mij dus vooral een pragmatische tussenstap: beter dan plaintext secrets in Git of op hosts laten rondslingeren, zonder dat ik meteen mijn hele secretverhaal moest herdenken.
 
 {#note title="SOPS, kort uitgelegd"}
-[SOPS](https://github.com/getsops/sops) is een tool om bestanden zoals YAML-, JSON- of `.env`-bestanden versleuteld te bewaren. Je commit dus niet de plaintext secret, maar een versleutelde versie ervan die alleen met de juiste sleutels opnieuw ontsleuteld kan worden.
+[SOPS](https://github.com/getsops/sops?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202609-secrets-en-deployflow-in-mijn-homelab) is een tool om bestanden zoals YAML-, JSON- of `.env`-bestanden versleuteld te bewaren. Je commit dus niet de plaintext secret, maar een versleutelde versie ervan die alleen met de juiste sleutels opnieuw ontsleuteld kan worden.
 {/note}
 
 Wat ik er handig aan vond, is dat SOPS weinig vraagt om mee te starten. Je kunt je bestaande werkwijze grotendeels behouden, maar de inhoud van die gevoelige bestanden tenminste al versleutelen. Voor een eerste stap is dat heel bruikbaar.
 
 Maar SOPS lost voor mij vooral het opslagprobleem op, minder het distributieprobleem. Het helpt om secrets niet in plaintext in de repo te zetten, maar het blijft nog altijd dicht tegen "bestanden beheren" aanleunen.
 
-Daarom past [OpenBao](https://openbao.org/) beter bij waar deze setup naartoe groeit.
+Daarom past [OpenBao](https://openbao.org/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202609-secrets-en-deployflow-in-mijn-homelab) beter bij waar deze setup naartoe groeit.
 
 {#note title="OpenBao, kort uitgelegd"}
-[OpenBao](https://openbao.org/) is een secrets manager. In plaats van gevoelige waarden als bestand mee te dragen, bewaar je ze centraal en laat je tools of hosts ze gecontroleerd ophalen wanneer ze echt nodig zijn.
+[OpenBao](https://openbao.org/docs/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202609-secrets-en-deployflow-in-mijn-homelab) is een secrets manager. In plaats van gevoelige waarden als bestand mee te dragen, bewaar je ze centraal en laat je tools of hosts ze gecontroleerd ophalen wanneer ze echt nodig zijn.
 {/note}
 
 Voor mijn homelab is dat verschil belangrijk. Ik wil niet alleen vermijden dat secrets uitlekken in Git. Ik wil ook dat hosts hun runtime-configuratie pas krijgen wanneer ze gedeployed of bijgewerkt worden, via een pad dat ik bewust kan controleren.
@@ -95,10 +95,10 @@ AUTHENTIK_GRAFANA_CLIENT_SECRET=...
 ALERTMANAGER_TELEGRAM_BOT_TOKEN=...
 ```
 
-Dat onderscheid helpt op twee manieren. Eerst en vooral technisch: tools zoals [Renovate](https://docs.mend.io/renovate/latest/) kunnen versie-updates behandelen zonder aan secrets te komen. Maar minstens even belangrijk is het mentale model. Als een waarde in Git staat, moet die reviewbaar en deelbaar zijn. Als dat niet zo is, hoort ze daar niet thuis.
+Dat onderscheid helpt op twee manieren. Eerst en vooral technisch: tools zoals [Renovate](https://docs.mend.io/renovate/latest/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202609-secrets-en-deployflow-in-mijn-homelab) kunnen versie-updates behandelen zonder aan secrets te komen. Maar minstens even belangrijk is het mentale model. Als een waarde in Git staat, moet die reviewbaar en deelbaar zijn. Als dat niet zo is, hoort ze daar niet thuis.
 
 {#note title="Renovate, kort uitgelegd"}
-[Renovate](https://docs.mend.io/renovate/latest/) is een tool die automatisch updatevoorstellen maakt voor afhankelijkheden en container-images, meestal in de vorm van pull requests.
+[Renovate](https://docs.mend.io/renovate/latest/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202609-secrets-en-deployflow-in-mijn-homelab) is een tool die automatisch updatevoorstellen maakt voor afhankelijkheden en container-images, meestal in de vorm van pull requests.
 {/note}
 
 Een vereenvoudigd Compose-fragment maakt dat verschil misschien nog concreter:

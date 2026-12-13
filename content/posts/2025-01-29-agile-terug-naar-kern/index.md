@@ -17,9 +17,9 @@ images: ["cover.webp"]
 ---
 Agile is vandaag de dag een containerbegrip geworden. Bedrijven en teams gooien ermee, vaak zonder te begrijpen wat het écht betekent. Maar waar begon het allemaal?
 
-👉 [Agile Manifesto](https://agilemanifesto.org/iso/nl/manifesto.html)
+👉 [Agile Manifesto](https://agilemanifesto.org/iso/nl/manifesto.html?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202501-agile-terug-naar-kern)
 
-Het Agile Manifest legt de fundamentele principes vast:
+Het Agile Manifest legt de [fundamentele principes](https://agilemanifesto.org/iso/nl/principles.html?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202501-agile-terug-naar-kern) vast:
 
 > Wij laten zien dat er betere manieren zijn om software te ontwikkelen door in de praktijk aan te tonen dat dit werkt en door anderen ermee te helpen. Daarom verkiezen we
 >
@@ -32,7 +32,7 @@ Het Agile Manifest legt de fundamentele principes vast:
 
 Mooie woorden. Maar in de praktijk betekent Agile iets anders voor iedereen. Voor mij draait Agile vooral om samenwerking en continu leren. Het is géén managementtool, géén procesmodel, maar een manier van denken.
 
-En toch, als je vandaag de dag vraagt wat Agile betekent, hoor je vaak een lijst Scrum-terminologieën: sprints, story points, velocity, Scrum Masters en daily stand-ups. Agile is zo ver afgedreven van zijn oorspronkelijke idee dat het in veel organisaties niet meer lijkt op wat het ooit was.
+En toch, als je vandaag de dag vraagt wat Agile betekent, hoor je vaak een lijst [Scrum](https://scrumguides.org/download.html?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202501-agile-terug-naar-kern)-terminologieën: sprints, story points, velocity, Scrum Masters en daily stand-ups. Agile is zo ver afgedreven van zijn oorspronkelijke idee dat het in veel organisaties niet meer lijkt op wat het ooit was.
 
 ## Waarom Waterfall heeft gefaald
 
@@ -55,7 +55,7 @@ Scrum werd gepresenteerd als dé oplossing voor de starheid van Waterfall. Maar 
 Robert C. Martin beschrijft dit in *Clean Agile* als een fundamenteel probleem:
 
 > "Agile is not a set of ceremonies. It is not a set of tools. Agile is a set of values and principles."  
-> — Robert C. Martin, *Clean Agile: Back to Basics* ([goodreads.com](https://www.goodreads.com/work/quotes/69991697-clean-agile-back-to-basics))
+> — Robert C. Martin, *Clean Agile: Back to Basics* ([goodreads.com](https://www.goodreads.com/work/quotes/69991697-clean-agile-back-to-basics?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202501-agile-terug-naar-kern))
 
 Veel bedrijven hebben Agile omarmd, maar het doel uit het oog verloren. Agile ging niet over een vast proces volgen. Het ging over **leren, aanpassen en samenwerken**.
 
@@ -89,7 +89,7 @@ Een goed team wacht niet op een stand-up om een probleem te melden. Agile gaat o
 
 Veel bedrijven denken dat Agile en Scrum synoniemen zijn. Maar dat hoeft niet zo te zijn. Er zijn genoeg manieren om Agile te implementeren zonder vast te houden aan het Scrum-proces.
 
-Alternatieven zoals **Kanban, Extreme Programming (XP) en Lean Development** laten zien dat teams Agile kunnen werken zonder sprints, story points of een Scrum Master.
+Alternatieven zoals **Kanban, [Extreme Programming (XP)](https://agilealliance.org/glossary/xp/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202501-agile-terug-naar-kern) en Lean Development** laten zien dat teams Agile kunnen werken zonder sprints, story points of een Scrum Master.
 
 Zelf geef ik de voorkeur aan een hybride aanpak, waarin teams zelf bepalen welke methoden voor hen werken. **De beste teams hebben geen Scrum Master nodig om te weten hoe ze moeten samenwerken. Ze nemen zelf verantwoordelijkheid.**
 
@@ -98,12 +98,12 @@ Zelf geef ik de voorkeur aan een hybride aanpak, waarin teams zelf bepalen welke
 Robert C. Martin benadrukt dat Agile niet draait om snelheid, maar om vroegtijdig inzicht in problemen:
 
 > "Some folks think that Agile is about going fast. It’s not. It’s never been about going fast. Agile is about knowing, as early as possible, just how screwed we are."  
-> — Robert C. Martin, *Clean Agile: Back to Basics* ([goodreads.com](https://www.goodreads.com/work/quotes/69991697-clean-agile-back-to-basics))
+> — Robert C. Martin, *Clean Agile: Back to Basics* ([goodreads.com](https://www.goodreads.com/work/quotes/69991697-clean-agile-back-to-basics?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202501-agile-terug-naar-kern))
 
 En hij beschrijft ook wat een goed management binnen Agile betekent:
 
 > “A good manager drives a project to be good enough, fast enough, cheap enough, and done as much as necessary. A good manager manages the coefficients on these attributes rather than demanding that all those coefficients are 100%. It is this kind of management that Agile strives to enable.”  
-> — Robert C. Martin, *Clean Agile: Back to Basics* ([goodreads.com](https://www.goodreads.com/work/quotes/69991697-clean-agile-back-to-basics))
+> — Robert C. Martin, *Clean Agile: Back to Basics* ([goodreads.com](https://www.goodreads.com/work/quotes/69991697-clean-agile-back-to-basics?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202501-agile-terug-naar-kern))
 
 Agile draait niet om alles perfect doen. Het gaat om **balans vinden**: tussen kwaliteit en snelheid, tussen plannen en flexibiliteit, tussen structuur en vrijheid. En vooral: **het voortdurend verbeteren van hoe we samenwerken**.
 

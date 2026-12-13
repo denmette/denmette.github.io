@@ -19,11 +19,11 @@ images: ["cover.webp"]
 Als je een podcast maakt, lijkt de opname op het eerste gezicht het werk.
 Microfoons klaarzetten. Gesprek voeren. Audio exporteren. Klaar.
 
-Bij [JCast](https://jcast.dev/), onze Nederlandstalige podcast over Java en softwareontwikkeling, begint na de opname de postproductie.
+Bij [JCast](https://jcast.dev/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-jcast-studio-vanuit-mijn-perspectief), onze Nederlandstalige podcast over Java en softwareontwikkeling, begint na de opname de postproductie.
 Audio transcriberen. De titel en beschrijving bijschaven. Een afbeelding maken. De aflevering op **Transistor.fm**, ons podcastplatform, zetten. De website aanvullen. Teksten schrijven voor LinkedIn of Bluesky. En telkens opnieuw dezelfde vragen beantwoorden.
 
 {#note title="Transistor.fm, kort uitgelegd"}
-[Transistor.fm](https://transistor.fm/) is een platform waarop je podcastafleveringen kunt beheren en publiceren. Van daaruit kunnen luisterplatformen zoals Spotify en Apple Podcasts nieuwe afleveringen oppikken. Onze eigen website werken we daarnaast apart bij.
+[Transistor.fm](https://transistor.fm/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-jcast-studio-vanuit-mijn-perspectief) is een platform waarop je podcastafleveringen kunt beheren en publiceren. Van daaruit kunnen luisterplatformen zoals Spotify en Apple Podcasts nieuwe afleveringen oppikken. Onze eigen website werken we daarnaast apart bij.
 {/note}
 
 Bij de eerste afleveringen kreeg ik het audiobestand soms pas twee dagen voor de geplande publicatie. Ik hield daarom een klein tekstdocument bij met de stappen die ik moest volgen om alles op tijd klaar te krijgen.
@@ -35,7 +35,7 @@ Ik doe de postproductie graag, maar naast alles wat er in mijn werk en privélev
 Wat daar ook bij hoort, is dat JCast Studio voor een groot stuk **door en met AI** gegroeid is.
 AI helpt bij het maken van inhoud, maar ook bij de ontwikkeling van de tool zelf. Daardoor werd voor mij duidelijk hoe belangrijk het is om de stappen en hun grenzen helder te houden, zeker wanneer de tool steeds meer werk op zich neemt.
 
-Op [jcast.dev schreven we daar eerder al over](https://jcast.dev/blog/2026-06-03-jcast-studio/), maar dat verhaal vertrekt logischerwijs vanuit JCast zelf.
+Op [jcast.dev schreven we daar eerder al over](https://jcast.dev/blog/2026-06-03-jcast-studio/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-jcast-studio-vanuit-mijn-perspectief), maar dat verhaal vertrekt logischerwijs vanuit JCast zelf.
 Deze versie wil ik bewust vanuit mijn eigen perspectief schrijven.
 Omdat de tool voor mij niet alleen nuttig is voor de podcast, maar ook een verhaal is over hoe kleine frustraties soms uitgroeien tot software die echt een plaats krijgt.
 Wie benieuwd is naar hoe de podcast zelf begon, kan ook [mijn eerdere verhaal over het ontstaan van JCast](/posts/202505-the-story-behind-jcast/) lezen. Je hebt dat verhaal niet nodig om deze post te volgen.
@@ -64,7 +64,7 @@ Daarom is JCast Studio voor mij in de eerste plaats een manier geworden om die f
 Vandaag is het geen verzameling losse scriptjes meer, maar een tool in Bash die ik via de commandoregel gebruik om de verschillende stappen te ondersteunen.
 
 {#note title="Bash en de commandoregel, kort uitgelegd"}
-[Bash](https://www.gnu.org/software/bash/) laat je commando's uitvoeren en samenbrengen in scripts om taken te automatiseren. Met de commandoregel bedoel ik de plek waar je zulke commando's als tekst ingeeft, in plaats van op knoppen in een app te klikken.
+[Bash](https://www.gnu.org/software/bash/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-jcast-studio-vanuit-mijn-perspectief) laat je commando's uitvoeren en samenbrengen in scripts om taken te automatiseren. Met de commandoregel bedoel ik de plek waar je zulke commando's als tekst ingeeft, in plaats van op knoppen in een app te klikken.
 {/note}
 
 In grote lijnen gaat het nu over:
@@ -153,20 +153,20 @@ Dat een intern hulpmiddel je dwingt om betere softwaregewoontes te ontwikkelen z
 
 Devoxx heeft intussen wat roet in het eten gegooid. Op de beste manier, weliswaar: ik ben anders beginnen kijken naar hoe JCast Studio gebouwd is.
 
-De huidige versie draait op Bash en gebruikt onder meer `curl`-commando's. Die aanpak heeft ons ver gebracht, maar naarmate de tool groter wordt, wil ik voor de volgende versie naar Java overstappen. Dat is ook een taal en ecosysteem waarin ik mij thuis voel. Hoe we die overstap aanpakken, wil ik nog verder onderzoeken.
+De huidige versie draait op Bash en gebruikt onder meer [`curl`-commando's](https://curl.se/docs/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-jcast-studio-vanuit-mijn-perspectief). Die aanpak heeft ons ver gebracht, maar naarmate de tool groter wordt, wil ik voor de volgende versie naar Java overstappen. Dat is ook een taal en ecosysteem waarin ik mij thuis voel. Hoe we die overstap aanpakken, wil ik nog verder onderzoeken.
 
 Dat roept voor mij meteen een terechte vraag op. Ik schreef eerder dat [herschrijven geen vanzelfsprekende oplossing is](/posts/202504-herschrijven-is-geen-oplossing/). Waarom zou ik dat hier dan wel overwegen? Omdat ik wil onderzoeken of Java ons kan helpen de groeiende tool beter te onderhouden. Maar de bestaande versie bevat ook werkende stappen en kennis die we niet zomaar mogen verliezen. Hoe we die meenemen, is net een van de vragen die nog openliggen.
 
 Loïc Magnette inspireerde mij op Devoxx met zijn kijk op Java voor automatisering en commandline-tools. Daarbij wil ik ook picocli en TamboUI bekijken. Of ze uiteindelijk passen bij JCast Studio, moet nog blijken.
 
 {#note title="picocli en TamboUI, kort uitgelegd"}
-[picocli](https://picocli.info/) helpt om in Java toepassingen met commando's en opties te bouwen. [TamboUI](https://tamboui.dev/) helpt om interactieve schermen in een terminal te maken. Het zijn twee mogelijke bouwstenen, geen keuzes die al vastliggen.
+[picocli](https://picocli.info/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-jcast-studio-vanuit-mijn-perspectief) helpt om in Java toepassingen met commando's en opties te bouwen. [TamboUI](https://tamboui.dev/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-jcast-studio-vanuit-mijn-perspectief) helpt om interactieve schermen in een terminal te maken. Het zijn twee mogelijke bouwstenen, geen keuzes die al vastliggen.
 {/note}
 
 Ook de sessie van Simon Martinelli over de AI Unified Process bleef hangen. Ik wil onderzoeken hoe we die aanpak kunnen toepassen op JCast Studio: eerst de bestaande workflow en het verwachte gedrag duidelijk maken, en van daaruit bekijken hoe een Java-versie kan groeien.
 
 {#note title="AI Unified Process, kort uitgelegd"}
-De [AI Unified Process](https://unifiedprocess.ai/) is een aanpak voor softwareontwikkeling met AI. Je beschrijft eerst wat een systeem moet doen en gebruikt die beschrijvingen als basis voor onder meer de code en tests. Mensen blijven verantwoordelijk voor de keuzes en de controle van het resultaat.
+De [AI Unified Process](https://unifiedprocess.ai/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-jcast-studio-vanuit-mijn-perspectief) is een aanpak voor softwareontwikkeling met AI. Je beschrijft eerst wat een systeem moet doen en gebruikt die beschrijvingen als basis voor onder meer de code en tests. Mensen blijven verantwoordelijk voor de keuzes en de controle van het resultaat.
 {/note}
 
 We zijn daar nog niet concreet aan begonnen. Er is dus nog geen Java-versie en ook geen definitieve keuze voor de tools of de aanpak. Het is een richting die ik graag verder onderzoek, met genoeg werk en vragen om later misschien nog eens over te schrijven.

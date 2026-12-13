@@ -19,7 +19,7 @@ images: ["cover.webp"]
 
 Als iemand die altijd moeite heeft gehad met het bijhouden van notities en documentatie, heb ik jarenlang gezocht naar de juiste tool. Het begon met papieren notitieboekjes, maar die raakte ik kwijt of vergat ik bij te werken. Vervolgens probeerde ik digitale oplossingen zoals Evernote, Word-documenten, OneNote, en zelfs een Git-repository met Markdown- en tekstbestanden. Maar telkens liep ik tegen dezelfde problemen aan: of het was te omslachtig, te onoverzichtelijk, of het voelde simpelweg niet intuïtief aan.
 
-Geen enkele tool voelde als dé oplossing, tot ik Obsidian ontdekte. Een jaar geleden begon ik met het experimenteren en sindsdien is het mijn centrale plek geworden voor al mijn notities, meetings en documentatie. Wat eerst een poging was om eindelijk structuur aan te brengen, is nu een vast onderdeel van mijn workflow en dagelijkse routine.
+Geen enkele tool voelde als dé oplossing, tot ik [Obsidian](https://obsidian.md/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202502-mijn-ervaring-met-obsidian-een-jaar-later) ontdekte. Een jaar geleden begon ik met het experimenteren en sindsdien is het mijn centrale plek geworden voor al mijn notities, meetings en documentatie. Wat eerst een poging was om eindelijk structuur aan te brengen, is nu een vast onderdeel van mijn workflow en dagelijkse routine.
 
 ## Hoe ik Obsidian gebruik
 
@@ -29,17 +29,17 @@ Tegenwoordig gebruik ik Obsidian op verschillende manieren:
 - **Meeting notes**: Voor elke meeting waar ik verantwoordelijk ben voor het verslag, maak ik een gestructureerde notitie.
 - **Projectdocumentatie**: Analyses, diagrammen en andere relevante documentatie, vaak verrijkt met Excalidraw.
 - **Graph view**: Door tags en links tussen pagina's kan ik visueel relaties zien tussen verschillende notities.
-- **Structuur met MOC’s**: Ik gebruik Maps of Content (MOCs) om overzicht te bewaren. Dit concept leerde ik via de video [_How I Use Maps Of Content (MOCs) // EP 5 Mastering Obsidian_](https://www.youtube.com/watch?v=AwRSTH72MYw) van FromSergio.
+- **Structuur met MOC’s**: Ik gebruik Maps of Content (MOCs) om overzicht te bewaren. Dit concept leerde ik via de video [_How I Use Maps Of Content (MOCs) // EP 5 Mastering Obsidian_](https://www.youtube.com/watch?v=AwRSTH72MYw&utm_source=casteels.dev&utm_medium=referral&utm_campaign=202502-mijn-ervaring-met-obsidian-een-jaar-later) van FromSergio.
 
 ## Mijn favoriete plugins
 
 Een groot voordeel van Obsidian is de flexibiliteit door community-plugins. Deze gebruik ik dagelijks:
 
-- **Templater**: Voor sjablonen die standaardisatie brengen in mijn notities.
-- **Advanced Tables**: Voor geavanceerde tabellen in Markdown.
-- **Dataview**: Maakt dynamische queries mogelijk binnen mijn notities.
-- **Excalidraw**: Voor schetsen en diagrammen binnen Obsidian.
-- **Meta Bind**: Voor extra functionaliteit en interactie tussen pagina’s.
+- **[Templater](https://silentvoid13.github.io/Templater/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202502-mijn-ervaring-met-obsidian-een-jaar-later)**: Voor sjablonen die standaardisatie brengen in mijn notities.
+- **[Advanced Tables](https://github.com/tgrosinger/advanced-tables-obsidian?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202502-mijn-ervaring-met-obsidian-een-jaar-later)**: Voor geavanceerde tabellen in Markdown.
+- **[Dataview](https://blacksmithgu.github.io/obsidian-dataview/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202502-mijn-ervaring-met-obsidian-een-jaar-later)**: Maakt dynamische queries mogelijk binnen mijn notities.
+- **[Excalidraw](https://github.com/zsviczian/obsidian-excalidraw-plugin?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202502-mijn-ervaring-met-obsidian-een-jaar-later)**: Voor schetsen en diagrammen binnen Obsidian.
+- **[Meta Bind](https://github.com/mProjectsCode/obsidian-meta-bind-plugin?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202502-mijn-ervaring-met-obsidian-een-jaar-later)**: Voor extra functionaliteit en interactie tussen pagina’s.
 
 Door de combinatie van deze plugins kan ik knoppen toevoegen aan pagina’s om snel bepaalde acties uit te voeren, zoals het loggen van een gesprek in een specifieke map.
 

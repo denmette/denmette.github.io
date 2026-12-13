@@ -18,7 +18,7 @@ images: ["cover.webp"]
 
 De voorbije maanden ben ik mijn homelab steeds minder gaan behandelen als een verzameling losse containers, en steeds meer als een systeem met duidelijke grenzen. Niet alleen technisch, maar ook operationeel. Als ik iets wijzig, wil ik weten *waar* de bron van waarheid zit, *hoe* die wijziging uitgerold wordt en *wat* ik moet nakijken als er iets misloopt.
 
-Dat is de reden waarom ik het vandaag eerder een **GitOps homelab** noem dan gewoon een self-hosted setup.
+Dat is de reden waarom ik het vandaag eerder een **[GitOps](https://opengitops.dev/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202609-mijn-gitops-homelab) homelab** noem dan gewoon een self-hosted setup.
 
 Met GitOps bedoel ik hier niet een strak afgelijnde enterprise-aanpak, maar iets veel eenvoudigers: Git als vertrekpunt voor hoe het systeem eruit hoort te zien, en een uitrolpad dat die repository ook echt volgt.
 
@@ -31,7 +31,7 @@ Wat ik vooral uit deze aanpak haal, is rust. Mijn repository beschrijft welke ho
 De structuur is bewust eenvoudig gehouden: per host één map, en daaronder per dienst een aparte Compose-stack. Daardoor blijft het leesbaar.
 
 {#note title="Compose-stack, kort uitgelegd"}
-[Docker Compose](https://docs.docker.com/compose/) is een tool om toepassingen met meerdere containers te definiëren en te draaien vanuit één YAML-configuratie. Met een **Compose-stack** bedoel ik hier zo'n afgebakende configuratie voor één dienst of één logisch geheel.
+[Docker Compose](https://docs.docker.com/compose/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202609-mijn-gitops-homelab) is een tool om toepassingen met meerdere containers te definiëren en te draaien vanuit één YAML-configuratie. Met een **Compose-stack** bedoel ik hier zo'n afgebakende configuratie voor één dienst of één logisch geheel.
 {/note}
 
 ```text

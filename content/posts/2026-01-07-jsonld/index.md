@@ -22,13 +22,13 @@ Iets technisch, iets dat je er snel bijneemt.
 Wat ik onderschat had, is dat JSON+LD je dwingt om expliciet te zijn over identiteit, rollen en context.
 Dingen die in tekst logisch aanvoelen, blijken plots vaag of zelfs fout wanneer je ze moet modelleren.
 
-Deze post is geen checklist en geen quick win. Het is een walkthrough van hoe ik JSON+LD heb opgezet voor mijn persoonlijke blog [casteels.dev](https://casteels.dev "Bezoek mijn persoonlijke blog.") en voor de podcastsite [jcast.dev](https://jcast.dev "Bezoek de JCast podcastsite.").
+Deze post is geen checklist en geen quick win. Het is een walkthrough van hoe ik JSON+LD heb opgezet voor mijn persoonlijke blog [casteels.dev](https://casteels.dev "Bezoek mijn persoonlijke blog.") en voor de podcastsite [jcast.dev](https://jcast.dev?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202601-jsonld-is-geen-seo-truc "Bezoek de JCast podcastsite.").
 Inclusief de momenten waarop _"het bijna juist"_ bleek, maar toch niet klopte.
 
 ## Je beschrijft geen pagina’s, je beschrijft entiteiten
 
 Het eerste inzicht dat alles veranderde, was eenvoudig maar confronterend:
-[schema.org](https://schema.org "Open de schema.org documentatie.") gaat niet over webpagina’s. Het gaat over **entiteiten** die los bestaan van waar je ze beschrijft.
+[schema.org](https://schema.org?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202601-jsonld-is-geen-seo-truc "Open de schema.org documentatie.") gaat niet over webpagina’s. Het gaat over **entiteiten** die los bestaan van waar je ze beschrijft.
 
 * Een persoon bestaat los van zijn website.
 * Een podcast bestaat los van haar homepage.
@@ -271,8 +271,8 @@ Ik ben hier geen publisher en geen eigenaar. Ik ben een stem in deze aflevering.
 
 Tijdens dit proces heb ik veel gehad aan validatietools. Niet om het model te ontwerpen, wel om fouten te zien.
 
-De [schema.org validator](https://validator.schema.org "Open de schema.org validator.") laat snel zien wat technisch klopt en wat niet.
-Browser add-ons zoals [OpenLink Structured Data Sniffer](https://osds.openlinksw.com/ "Open de OpenLink Structured Data Sniffer.") maken zichtbaar wat een pagina effectief uitzendt. Soms wat rommelig gepresenteerd, maar enorm verhelderend.
+De [schema.org validator](https://validator.schema.org?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202601-jsonld-is-geen-seo-truc "Open de schema.org validator.") laat snel zien wat technisch klopt en wat niet.
+Browser add-ons zoals [OpenLink Structured Data Sniffer](https://osds.openlinksw.com/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202601-jsonld-is-geen-seo-truc "Open de OpenLink Structured Data Sniffer.") maken zichtbaar wat een pagina effectief uitzendt. Soms wat rommelig gepresenteerd, maar enorm verhelderend.
 
 Wat deze tools niet doen, is beslissen of je model logisch is. Dat blijft jouw verantwoordelijkheid.
 

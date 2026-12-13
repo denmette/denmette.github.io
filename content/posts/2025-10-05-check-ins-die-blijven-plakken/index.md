@@ -30,9 +30,9 @@ Kleine frictie × veel herhaling = grote drempel. En drempels killen routines.
 
 Ik koos voor **snel vastleggen, slim structureren, nul frictie**. Geen grote reorganisatie, wel gerichte ingrepen:
 
-1. **Templater** voor échte automatisering.
-2. **Tasks** voor opvolging, en die **zie ik waar ik dagelijks leef: in mijn Daily note**.
-3. **DataviewJS** voor **paginering** op mijn MOC, zodat lijsten hapbaar blijven.
+1. **[Templater](https://silentvoid13.github.io/Templater/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202510-check-ins-die-blijven-plakken)** voor échte automatisering.
+2. **[Tasks](https://publish.obsidian.md/tasks/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202510-check-ins-die-blijven-plakken)** voor opvolging, en die **zie ik waar ik dagelijks leef: in mijn Daily note**.
+3. **[DataviewJS](https://blacksmithgu.github.io/obsidian-dataview/api/intro/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202510-check-ins-die-blijven-plakken)** voor **paginering** op mijn MOC, zodat lijsten hapbaar blijven.
 
 ## De truc: kies alleen uit mijn teamleden
 

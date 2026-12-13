@@ -68,6 +68,12 @@ DRY_RUN=true PREVIOUS_SITEMAP=target/live-sitemap.xml bash scripts/submit-indexn
 - Maak bij iedere nieuwe post drie verschillende coveropties in de afgesproken [beeldstijl](docs/visuals/README.md). Laat Maarten kiezen voordat de post publish-ready is.
 - De gekozen cover heet `cover.webp`, bij voorkeur 2400x1260, met een concrete `cover.alt`.
 - De reacties (utterances) hangen aan de exacte titel van de post. Verander de titel van een post met reacties niet.
+- Link in de tekst naar nuttige officiële documentatie, oorspronkelijke bronnen en genoemde communities. Gebruik een
+  beschrijvende linktekst; voeg geen links toe alleen om een quotum te halen.
+- Externe artikellinks krijgen `utm_source=casteels.dev`, `utm_medium=referral` en `utm_campaign=<post-slug>`.
+  Bewaar bestaande queryparameters en plaats UTM-parameters vóór een eventueel `#fragment`. Interne links,
+  afbeeldingen, codevoorbeelden, identifiers en raw downloads krijgen geen UTM. Bestaande campagneparameters blijven
+  behouden. Dit geeft de ontvangende website herkomstinformatie; het meet geen uitgaande klikken op deze blog.
 
 ## Publiceren
 
