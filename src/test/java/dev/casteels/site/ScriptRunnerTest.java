@@ -16,6 +16,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 class ScriptRunnerTest {
 
     @Test
+    void failingToolIsNotReportedAsAvailable() {
+        assertThat(ScriptRunner.available("false", "--version")).isFalse();
+        assertThat(ScriptRunner.available("true", "--version")).isTrue();
+    }
+
+    @Test
     @DisplayName("the step's summary page, outputs and annotations are not passed on to a script under test")
     void stepFilesAreNotInherited() {
         Map<String, String> environment = new HashMap<>(Map.of("GITHUB_ACTIONS", "true",

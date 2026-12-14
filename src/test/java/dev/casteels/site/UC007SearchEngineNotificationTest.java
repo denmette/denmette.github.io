@@ -1,6 +1,5 @@
 package dev.casteels.site;
 
-import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -39,9 +38,10 @@ class UC007SearchEngineNotificationTest {
 
     @BeforeAll
     static void needsTools() {
-        // JUnit assumption: AssertJ cannot skip a test; the script needs git, jq and python3 next to bash.
-        Assumptions.assumeTrue(ScriptRunner.available("git", "--version") && ScriptRunner.available("jq", "--version")
-                && ScriptRunner.available("python3", "--version"), "git, jq and python3 are needed");
+        for (String tool : List.of("git", "jq", "python3")) {
+            assertThat(ScriptRunner.available(tool, "--version"))
+                    .as("%s is required for validation; see README.md", tool).isTrue();
+        }
     }
 
     @BeforeEach
@@ -49,6 +49,8 @@ class UC007SearchEngineNotificationTest {
         git("init", "-q");
         git("config", "user.email", "test@example.org");
         git("config", "user.name", "Test");
+        // Temporary fixture commits must not depend on a personal signing agent.
+        git("config", "commit.gpgsign", "false");
         write(repository.resolve(POST), "---\ntitle: a\nslug: \"202601-artikel\"\n---\n");
         write(repository.resolve("templates/layout.html"), "layout 1");
         git("add", ".");
@@ -78,7 +80,9 @@ class UC007SearchEngineNotificationTest {
     private ScriptRunner.Result git(String... args) throws Exception {
         List<String> command = new ArrayList<>(List.of("git"));
         command.addAll(List.of(args));
-        return ScriptRunner.run(repository, Map.of(), command);
+        ScriptRunner.Result result = ScriptRunner.run(repository, Map.of(), command);
+        assertThat(result.exitCode()).as("git %s: %s", String.join(" ", List.of(args)), result.err()).isZero();
+        return result;
     }
 
     private ScriptRunner.Result notify(Map<String, String> extra) throws Exception {
