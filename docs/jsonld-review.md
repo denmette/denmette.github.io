@@ -44,7 +44,7 @@ Behoud titel, slug, cover en de persoonlijke walkthrough. Corrigeer gericht twee
 
 Voeg bij de download een korte gedateerde update toe over de aangescherpte instructies en de skill. Verzin daarbij geen nieuwe praktijkervaring. Werk `lastmod` pas bij wanneer die tekst echt wordt aangepast.
 
-Een eventuele vervolgpost heeft een ander onderwerp: van een groot instruction-bestand naar een herhaalbare review met een skill, bestaande projecttests en expliciete grenzen. Dat kan een praktisch vervolg zijn, maar vervangt bovenstaande correcties in de oorspronkelijke post niet. Er staat nu een [concept voor de vervolgpost](blogpost-jsonld-herzien.md), met een voorbereide correctienoot voor de oorspronkelijke post. De bestaande post is inhoudelijk ongewijzigd; de noot komt er bij publicatie van het vervolg bij.
+Een eventuele vervolgpost heeft een ander onderwerp: van een groot instruction-bestand naar een herhaalbare review met een skill, bestaande projecttests en expliciete grenzen. Dat kan een praktisch vervolg zijn, maar vervangt bovenstaande correcties in de oorspronkelijke post niet. Er staat nu een [concept voor de vervolgpost](../site/content/posts/2026-12-14-jsonld-instructies-herzien/index.md), met een voorbereide correctienoot voor de oorspronkelijke post. De bestaande post is inhoudelijk ongewijzigd; de noot komt er bij publicatie van het vervolg bij.
 
 ## Controle van de nieuwe werkwijze
 
@@ -71,3 +71,9 @@ De drie downloads zijn bewust afzonderlijke publieke gists:
 - [Herbruikbare skill](https://gist.github.com/denmette/d2de83c5b05f0d45c7d92a597fb9cfac)
 
 De oorspronkelijke gist is een snapshot van het bestand op `main` vóór deze herwerking. De twee nieuwe gists zijn publicatiekopieën van de bestanden onder `ai/`. Werk die bij een inhoudelijke wijziging bewust samen bij; er is geen automatische synchronisatie. Het bestaande raw-pad blijft beschikbaar om eerdere links te behouden.
+
+## Correctienoot bij publicatie van het vervolg
+
+Het vervolg staat als `draft: true` met de gekozen cover (optie 3). Voeg onderstaande noot bij publicatie toe aan de oorspronkelijke post en werk dan `lastmod` bij. Behoud titel, slug en bestaande cover. Zolang het vervolg een concept is, zou deze link niet werken op de publieke site.
+
+> **Update:** mijn uitleg over een vaste basisgraph en wederzijds gepubliceerde relaties was te stellig. Een persoonlijke website heeft niet automatisch een Organization nodig en een relatie kan geldig zijn zonder wederzijdse publicatie. In [de terugblik op mijn JSON-LD-instructies](/posts/202612-jsonld-instructies-herzien/) leg ik uit wat ik corrigeer en deel ik de herziene instructies en reviewskill.
