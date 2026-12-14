@@ -1,4 +1,8 @@
-package dev.casteels.site;
+package dev.casteels.site.pages;
+
+import dev.casteels.site.posts.Posts;
+import dev.casteels.site.posts.PostLists;
+import dev.casteels.site.posts.PostDates;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -35,7 +39,7 @@ import io.quarkiverse.roq.frontmatter.runtime.model.SourceFile;
  * allows. A shallow clone dates everything at its one commit, so every workflow that builds checks out the full
  * history.
  */
-public final class LastModified {
+final class LastModified {
 
     private static final Map<Path, Map<String, ZonedDateTime>> HISTORY = new ConcurrentHashMap<>();
     private static final Map<Path, Map<String, ZonedDateTime>> VISIBLE = new ConcurrentHashMap<>();
@@ -44,14 +48,14 @@ public final class LastModified {
     }
 
     /** The date for the sitemap, or null when there is none worth stating. */
-    public static ZonedDateTime of(Page page) {
+    static ZonedDateTime of(Page page) {
         if (Posts.isPost(page)) {
             return document(page);
         }
-        if (SiteExtensions.isTagDirectory(page)) {
+        if (PostLists.isTagDirectory(page)) {
             return newest(Posts.newestFirst(page.site()));
         }
-        List<DocumentPage> listed = SiteExtensions.listedPosts(page);
+        List<DocumentPage> listed = PostLists.listedPosts(page);
         if (!listed.isEmpty()) {
             return newest(listed);
         }
@@ -64,7 +68,7 @@ public final class LastModified {
 
     private static ZonedDateTime document(Page page) {
         if (page.data().getValue("lastmod") != null) {
-            ZonedDateTime stated = SiteExtensions.lastmod(page);
+            ZonedDateTime stated = PostDates.lastmod(page);
             ZonedDateTime date = page.date();
             return date != null && date.isAfter(stated) ? date : stated;
         }

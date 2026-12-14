@@ -1,4 +1,9 @@
-package dev.casteels.site;
+package dev.casteels.site.pages;
+
+import dev.casteels.site.images.Pictures;
+
+import dev.casteels.site.posts.Posts;
+import dev.casteels.site.posts.PostDates;
 
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -15,11 +20,11 @@ import io.quarkiverse.roq.frontmatter.runtime.model.DocumentPage;
 import io.quarkiverse.roq.frontmatter.runtime.model.Page;
 
 /**
- * The JSON-LD graph of a page (UC-005 BR-003), as themes/custom/layouts/partials/schema-jsonld.html built it: the
+ * The JSON-LD graph of a page (UC-005 BR-003): the
  * organisation, the website with its search action, the blog, the person, the page itself, and for a list of posts
- * the posts it shows, for a post the article. The keys come out alphabetically, as Hugo's jsonify wrote them.
+ * the posts it shows, for a post the article. Keys are sorted alphabetically for deterministic output.
  */
-public final class JsonLd {
+final class JsonLd {
 
     private static final ObjectMapper JSON = new ObjectMapper()
             .configure(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS, true);
@@ -32,7 +37,7 @@ public final class JsonLd {
      * @param name the title a reader sees on the page, such as the tag title on a tag page
      * @param shown the posts the page lists, for the home page and the post overview; empty for any other page
      */
-    public static String render(Page page, String name, Settings settings, List<? extends Page> shown, Pictures.Size cover) {
+    static String render(Page page, String name, Settings settings, List<? extends Page> shown, Pictures.Size cover) {
         String siteUrl = siteUrl(page);
         String orgId = siteUrl + "#org";
         String websiteId = siteUrl + "#website";
@@ -160,7 +165,7 @@ public final class JsonLd {
                 article.put("keywords", tags);
             }
             article.put("author", ref(personId));
-            ZonedDateTime modified = SiteExtensions.modified(post);
+            ZonedDateTime modified = PostDates.modified(post);
             if (modified != null) {
                 article.put("dateModified", iso(modified));
             }
@@ -190,10 +195,10 @@ public final class JsonLd {
     }
 
     static String iso(ZonedDateTime date) {
-        return date == null ? null : ISO.format(date.withZoneSameInstant(Posts.ZONE));
+        return date == null ? null : ISO.format(date.withZoneSameInstant(PostDates.ZONE));
     }
 
-    /** "https://casteels.dev/", with the slash Hugo's baseURL always had. */
+    /** The absolute site URL with a trailing slash. */
     private static String siteUrl(Page page) {
         String url = page.site().url().absolute();
         return url.endsWith("/") ? url : url + "/";

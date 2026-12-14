@@ -1,4 +1,6 @@
-package dev.casteels.site;
+package dev.casteels.site.images;
+
+import dev.casteels.site.posts.Posts;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -24,7 +26,7 @@ import jakarta.inject.Singleton;
  * BR-008, BR-009).
  */
 @ApplicationScoped
-public class PictureSelection {
+class PictureSelection {
 
     @Inject
     Site site;

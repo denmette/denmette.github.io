@@ -1,4 +1,4 @@
-package dev.casteels.site;
+package dev.casteels.site.pages;
 
 import java.util.List;
 import java.util.Map;
@@ -9,8 +9,8 @@ import io.quarkiverse.roq.data.runtime.annotations.DataMapping;
 import io.quarkus.qute.RawString;
 
 /**
- * The icon catalogue of {@code data/icons.yml} (Tabler Icons, MIT), rendered as inline SVG the way
- * themes/custom/layouts/partials/icon.html did: decorative, so hidden from screen readers, unless it gets a label.
+ * The icon catalogue of {@code data/icons.yml} (Tabler Icons, MIT), rendered as inline SVG.
+ * Icons are decorative and hidden from screen readers unless given an accessible label.
  */
 @DataMapping("icons")
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -29,7 +29,7 @@ public record Icons(Meta meta, Map<String, Icon> icons) {
     public record Path(String d) {
     }
 
-    /** A decorative icon; an unknown name gives nothing, as Hugo only warned about it. */
+    /** A decorative icon; an unknown name produces no SVG. */
     public RawString svg(String name, String cssClass, Integer size) {
         return svg(name, cssClass, size, null);
     }

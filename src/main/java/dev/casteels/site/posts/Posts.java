@@ -1,9 +1,8 @@
-package dev.casteels.site;
+package dev.casteels.site.posts;
+
+import io.quarkus.qute.TemplateExtension;
 
 import java.text.Collator;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -21,31 +20,21 @@ import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 
 /**
- * What a post, a tag and a list of posts are, independent of any template. The template extensions in
- * {@link SiteExtensions} delegate here, so the rules live (and are tested) in one place. The rules are the ones the
- * Hugo theme had; the use case that states each one is named next to it.
+ * Reading facts, topics and navigation between published posts.
+ * Methods used by Qute are annotated directly, without forwarding wrappers.
  */
 public final class Posts {
 
-    public static final String POSTS = "posts";
+    private static final String POSTS = "posts";
 
-    /** The site's time zone, as config/application.properties sets it. */
-    public static final ZoneId ZONE = ZoneId.of("Europe/Brussels");
-
-    /** Posts per page on the home page, the post overview and a tag page (UC-001 BR-001). */
-    public static final int PAGE_SIZE = 5;
     /** At most two related posts under a post (UC-002 BR-003). */
-    static final int RELATED = 2;
-    /** Hugo's reading speed: words per minute, rounded up (UC-002 BR-001). */
-    static final int WORDS_PER_MINUTE = 213;
-    /** The length of the meta description and of the search summary, as Hugo truncated them. */
-    static final int DESCRIPTION_CHARS = 220;
-    static final int SEARCH_SUMMARY_CHARS = 240;
-    /** Hugo's automatic summary: the first seventy words. */
-    static final int SUMMARY_WORDS = 70;
+    private static final int RELATED = 2;
+    /** Reading speed: words per minute, rounded up (UC-002 BR-001). */
+    private static final int WORDS_PER_MINUTE = 213;
+    /** An automatic summary contains at most the first seventy words. */
+    private static final int SUMMARY_WORDS = 70;
 
     private static final Locale DUTCH = Locale.forLanguageTag("nl-BE");
-    private static final DateTimeFormatter DUTCH_DATE = DateTimeFormatter.ofPattern("d MMMM yyyy", DUTCH);
     private static final Pattern BLOCK_TAGS = Pattern.compile(
             "</?(p|div|br|li|ul|ol|h[1-6]|blockquote|pre|table|tr|td|th|figure|figcaption|section|article|aside|hr)\\b[^>]*>",
             Pattern.CASE_INSENSITIVE);
@@ -65,13 +54,9 @@ public final class Posts {
 
     // ---------------------------------------------------------------- kinds and lists
 
+    @TemplateExtension
     public static boolean isPost(Page page) {
         return page instanceof DocumentPage d && POSTS.equals(d.collectionId());
-    }
-
-    /** The home page and its next pages (/page/2/...). */
-    public static boolean isHome(Page page) {
-        return "/".equals(page.url().path()) || "home".equals(page.data().getString("kind"));
     }
 
     /** Published posts, newest first (UC-001 Step 2); drafts and future posts are not in the collection at all. */
@@ -87,7 +72,7 @@ public final class Posts {
     }
 
     /** Published posts, oldest first: the order of "previous" and "next" (UC-002 BR-004). */
-    public static List<DocumentPage> oldestFirst(Site site) {
+    private static List<DocumentPage> oldestFirst(Site site) {
         List<DocumentPage> list = new ArrayList<>(newestFirst(site));
         java.util.Collections.reverse(list);
         return list;
@@ -95,12 +80,7 @@ public final class Posts {
 
     // ---------------------------------------------------------------- text
 
-    /** "21 januari 2025" (UC-001 BR-002). */
-    public static String dutchDate(ZonedDateTime date) {
-        return date == null ? "" : DUTCH_DATE.format(date.withZoneSameInstant(ZONE));
-    }
-
-    /** HTML as plain text: tags out, entities decoded, white space collapsed (Hugo's plainify | htmlUnescape). */
+    /** HTML as plain text: tags removed, entities decoded and whitespace collapsed. */
     public static String plain(String html) {
         if (html == null) {
             return "";
@@ -111,7 +91,7 @@ public final class Posts {
         return SPACES.matcher(text).replaceAll(" ").strip();
     }
 
-    static String unescape(String text) {
+    public static String unescape(String text) {
         return ENTITY.matcher(text).replaceAll(entity -> {
             String name = entity.group(1);
             String decoded;
@@ -126,7 +106,7 @@ public final class Posts {
         });
     }
 
-    /** Cut at a word boundary with "…" when something was cut, as Hugo's truncate did. */
+    /** Truncate at a word boundary and append "…" when text was cut. */
     public static String truncate(String text, int maxChars) {
         if (text == null) {
             return "";
@@ -142,18 +122,21 @@ public final class Posts {
         return cut.strip() + "…";
     }
 
-    /** The words of the text a reader sees, as Hugo counted them (UC-002 BR-001). */
+    /** The word count of the text a reader sees (UC-002 BR-001). */
+    @TemplateExtension
     public static int wordCount(Page page) {
         String text = plain(page.content());
         return text.isEmpty() ? 0 : SPACES.split(text).length;
     }
 
     /** Word count divided by 213, rounded up (UC-002 BR-001). */
+    @TemplateExtension
     public static int readingMinutes(Page page) {
         return (wordCount(page) + WORDS_PER_MINUTE - 1) / WORDS_PER_MINUTE;
     }
 
     /** The post's own summary, else the first seventy words of its text (UC-001 BR-003). */
+    @TemplateExtension
     public static String summary(Page page) {
         String own = page.data().getString("summary");
         if (own != null && !own.isBlank()) {
@@ -179,6 +162,7 @@ public final class Posts {
     // ---------------------------------------------------------------- tags
 
     /** The tags of a page as written in its front matter, in that order. */
+    @TemplateExtension
     public static List<String> tags(Page page) {
         Object value = page.data().getValue("tags");
         List<String> tags = new ArrayList<>();
@@ -198,15 +182,15 @@ public final class Posts {
         return tags;
     }
 
-    /** "Clean Code" → "clean-code": the tag in an address, as Hugo's urlize made it (UC-003 BR-001). */
-    public static String tagKey(String tag) {
+    /** "Clean Code" → "clean-code": the normalized tag key used in addresses (UC-003 BR-001). */
+    static String tagKey(String tag) {
         String key = java.text.Normalizer.normalize(tag.strip().toLowerCase(Locale.ROOT), java.text.Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "");
         return key.replaceAll("[^a-z0-9]+", "-").replaceAll("(^-|-$)", "");
     }
 
     /** "home-automation" → "Home Automation": the title of a tag without entry in data/tags.yml (UC-003 BR-004). */
-    public static String humanize(String key) {
+    static String humanize(String key) {
         StringBuilder title = new StringBuilder();
         for (String word : key.replace('-', ' ').split(" ")) {
             if (word.isEmpty()) {
@@ -221,13 +205,14 @@ public final class Posts {
     }
 
     /** Published posts with a tag, newest first (UC-003 Step 2). */
-    public static List<DocumentPage> taggedWith(Site site, String key) {
+    static List<DocumentPage> taggedWith(Site site, String key) {
         return newestFirst(site).stream().filter(post -> tags(post).stream().map(Posts::tagKey).anyMatch(key::equals))
                 .toList();
     }
 
     /** Every tag of a published post with its number of posts, in alphabetical order of the key (UC-003 Step 1). */
-    public static List<TagCount> tagDirectory(Site site) {
+    @TemplateExtension
+    static List<TagCount> tagDirectory(Site site) {
         Map<String, Integer> counts = new LinkedHashMap<>();
         for (DocumentPage post : newestFirst(site)) {
             tags(post).stream().map(Posts::tagKey).distinct().forEach(key -> counts.merge(key, 1, Integer::sum));
@@ -236,7 +221,7 @@ public final class Posts {
                 .sorted(Comparator.comparing(TagCount::key, TAG_ORDER)).toList();
     }
 
-    public record TagCount(String key, int count) {
+    record TagCount(String key, int count) {
     }
 
     // ---------------------------------------------------------------- related posts
@@ -245,7 +230,8 @@ public final class Posts {
      * Up to two other posts that share the most tags, the newest first among posts that share as many (UC-002
      * BR-003). A post without tags has none.
      */
-    public static List<DocumentPage> related(Page page) {
+    @TemplateExtension
+    static List<DocumentPage> related(Page page) {
         List<String> own = tags(page).stream().map(Posts::tagKey).toList();
         if (own.isEmpty()) {
             return List.of();
@@ -269,12 +255,14 @@ public final class Posts {
     }
 
     /** The next newer published post, or null for the newest (UC-002 BR-004). */
-    public static DocumentPage newer(Page page) {
+    @TemplateExtension
+    static DocumentPage newer(Page page) {
         return neighbour(page, 1);
     }
 
     /** The next older published post, or null for the oldest (UC-002 BR-004). */
-    public static DocumentPage older(Page page) {
+    @TemplateExtension
+    static DocumentPage older(Page page) {
         return neighbour(page, -1);
     }
 
@@ -301,5 +289,27 @@ public final class Posts {
             value = object.getValue(key);
         }
         return value == null ? null : Objects.toString(value).strip();
+    }
+
+    /** The tags for the search index: "homelab, monitoring" (UC-004 BR-002). */
+    @TemplateExtension
+    static String searchTags(Page page) {
+        return String.join(", ", Posts.tags(page));
+    }
+
+    @TemplateExtension
+    static List<String> tagKeys(Page page) {
+        return Posts.tags(page).stream().map(Posts::tagKey).distinct().toList();
+    }
+
+    @TemplateExtension
+    static String coverAlt(Page page) {
+        String alt = Posts.text(page, "cover", "alt");
+        return alt != null && !alt.isBlank() ? alt : page.title();
+    }
+
+    @TemplateExtension
+    static String coverCaption(Page page) {
+        return Posts.text(page, "cover", "caption");
     }
 }

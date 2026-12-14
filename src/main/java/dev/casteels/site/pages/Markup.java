@@ -1,4 +1,8 @@
-package dev.casteels.site;
+package dev.casteels.site.pages;
+
+import dev.casteels.site.images.Pictures;
+
+import dev.casteels.site.posts.Posts;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -6,16 +10,15 @@ import java.util.regex.Pattern;
 import io.quarkiverse.roq.frontmatter.runtime.model.Page;
 
 /**
- * The rendered Markdown of a page, finished as the Hugo render hooks finished it
- * (themes/custom/layouts/_default/_markup):
+ * Post-processing of a page's rendered Markdown:
  * <ul>
  * <li>a link to another site opens in a new tab and carries the external-link icon (UC-002 BR-006);</li>
  * <li>an image is offered in several widths with its size, lazily loaded (UC-002 BR-008); an image without alt text
  * takes the title of the page, so it never reads as an empty image (UC-002 BR-010);</li>
- * <li>the text of a note is shown inline, as Hugo's RenderString gave it for one paragraph.</li>
+ * <li>a note containing a single paragraph is shown without a redundant paragraph wrapper.</li>
  * </ul>
  */
-public final class Markup {
+final class Markup {
 
     private static final Pattern LINK = Pattern.compile("<a href=\"(https?://[^\"]*)\"((?: title=\"[^\"]*\")?)>(.*?)</a>",
             Pattern.DOTALL);
@@ -28,12 +31,12 @@ public final class Markup {
     private Markup() {
     }
 
-    public static String finish(Page page, String html, Pictures pictures, String externalIcon) {
+    static String finish(Page page, String html, Pictures pictures, String externalIcon) {
         if (html == null) {
             return "";
         }
         String done = typographer(html);
-        // A code block can scroll sideways; tabindex lets a keyboard user reach and scroll it, as on the Hugo site (UC-001 BR-006).
+        // A code block can scroll sideways; tabindex lets a keyboard user reach and scroll it (UC-001 BR-006).
         done = done.replace("<pre>", "<pre tabindex=\"0\">");
         done = NOTE.matcher(done).replaceAll(m -> Matcher.quoteReplacement(m.group(1) + m.group(2) + m.group(3)));
         done = LINK.matcher(done).replaceAll(m -> Matcher.quoteReplacement("<a href=\"" + m.group(1) + "\""
@@ -54,7 +57,7 @@ public final class Markup {
     private static final Pattern TAG = Pattern.compile("<[^>]*>");
 
     /**
-     * Typographic punctuation in the text, as Goldmark's typographer gave it on the Hugo site (UC-002 BR-007): "x" and
+     * Typographic punctuation in prose (UC-002 BR-007): "x" and
      * 'x' become curly quotes, an apostrophe in a word ’, -- and --- dashes and ... an ellipsis. Code, attributes,
      * figure captions and note titles keep what was written.
      */
@@ -138,8 +141,8 @@ public final class Markup {
         return afterSpace && !Character.isWhitespace(next);
     }
 
-    /** An {@code <img>} as themes/custom/layouts/partials/image.html wrote it. */
-    public static String img(Pictures.Picture picture, String src, String alt, String cssClass, String sizes,
+    /** An accessible {@code <img>} with responsive sources when available. */
+    static String img(Pictures.Picture picture, String src, String alt, String cssClass, String sizes,
             String loading, String fetchPriority) {
         StringBuilder img = new StringBuilder("<img src=\"").append(escape(src)).append('"');
         if (picture != null && picture.responsive()) {

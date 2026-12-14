@@ -1,4 +1,4 @@
-package dev.casteels.site;
+package dev.casteels.site.images;
 
 import io.vertx.core.buffer.Buffer;
 import io.vertx.ext.web.Router;
@@ -12,7 +12,7 @@ import jakarta.inject.Inject;
  * on, and so ends as a 404.
  */
 @ApplicationScoped
-public class PictureRoute {
+class PictureRoute {
 
     @Inject
     Pictures pictures;

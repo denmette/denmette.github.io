@@ -1,4 +1,6 @@
-package dev.casteels.site;
+package dev.casteels.site.images;
+
+import dev.casteels.site.posts.Posts;
 
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
@@ -46,7 +48,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
 /**
- * Responsive images, as the Hugo theme made them (UC-002 BR-008): every image of a post is offered at 320, 480, 768,
+ * Responsive images (UC-002 BR-008): every image of a post is offered at 320, 480, 768,
  * 1024 and 1280 pixels wide, as far as the original is that wide, plus the original itself, in the format of the
  * original. A phone then does not download a 2400 pixel cover to show it 400 pixels wide.
  * <p>
@@ -61,8 +63,8 @@ import jakarta.inject.Singleton;
 @Singleton
 public class Pictures {
 
-    /** Hugo's widths (themes/custom/layouts/partials/image.html). */
-    public static final List<Integer> WIDTHS = List.of(320, 480, 768, 1024, 1280);
+    /** Supported responsive image widths. */
+    private static final List<Integer> WIDTHS = List.of(320, 480, 768, 1024, 1280);
 
     static final Pattern VARIANT = Pattern.compile("^(/.+)-(\\d+)w\\.(webp|png|jpe?g)$");
     static final Pattern LEGACY = Pattern.compile("^(/.+)_hu_[0-9a-f]+\\.(webp|png|jpe?g)$");
@@ -112,7 +114,7 @@ public class Pictures {
             return new Picture(url, null, null, null);
         }
         if (!isAttached(url)) {
-            // a file of static/, such as the portrait in the header: no variants, as Hugo had none for it
+            // a root-level static file, such as the header portrait: keep the original only
             return new Picture(url, url + " " + size.width() + "w", size.width(), size.height());
         }
         String stem = stem(url);
@@ -128,7 +130,7 @@ public class Pictures {
     }
 
     /** The address of a file attached to a page ({@code images/x.png}), or the address as given when it is not one. */
-    static String attached(Page page, String name) {
+    public static String attached(Page page, String name) {
         if (name == null || name.startsWith("/") || name.contains("://")) {
             return name;
         }
@@ -153,12 +155,12 @@ public class Pictures {
     }
 
     /** Every Hugo address that stays reachable (UC-002 BR-009). */
-    public Set<String> legacyAddresses() {
+    Set<String> legacyAddresses() {
         return legacy().keySet();
     }
 
     /** The bytes of a variant address, or null when it names no variant of an image of this site. */
-    public Variant variant(String path) {
+    Variant variant(String path) {
         Matcher variant = VARIANT.matcher(path);
         Matcher hugo = LEGACY.matcher(path);
         String original;
@@ -183,7 +185,7 @@ public class Pictures {
         return new Variant(contentType(format), cached(source, width, format));
     }
 
-    public record Variant(String contentType, byte[] bytes) {
+    record Variant(String contentType, byte[] bytes) {
     }
 
     /** The size of the image behind an address of the site, or null when there is none. */
@@ -344,7 +346,7 @@ public class Pictures {
 
     /**
      * Scaled to the width, keeping the proportions. Halving step by step before the last, smaller step keeps the
-     * detail a single jump from 2400 to 320 pixels would lose. A smaller original is scaled up, as Hugo did.
+     * detail a single jump from 2400 to 320 pixels would lose. Legacy variants wider than their original are scaled up to preserve their published dimensions.
      */
     static BufferedImage resize(BufferedImage image, int width) {
         int height = Math.max(1, Math.round((float) image.getHeight() * width / image.getWidth()));

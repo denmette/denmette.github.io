@@ -1,4 +1,4 @@
-package dev.casteels.site;
+package dev.casteels.site.pages;
 
 import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
@@ -43,9 +43,6 @@ final class VisibleChanges {
 
     /** The front matter a reader sees, on the page, on its card or in a search result. */
     static final Set<String> SHOWN = Set.of("title", "date", "lastmod", "description", "summary", "tags", "cover");
-
-    /** Older spellings of shown keys, read as the key they became. */
-    private static final Map<String, String> RENAMED = Map.of();
 
     private static final Pattern IMAGE = Pattern.compile("(?i)\\.(webp|png|jpe?g|gif|svg|avif)$");
     /** Kept in the bundle but never shown on the page. */
@@ -99,7 +96,7 @@ final class VisibleChanges {
             Object parsed = new Yaml(new SafeConstructor(new LoaderOptions())).load(parts.group(1));
             if (parsed instanceof Map<?, ?> frontMatter) {
                 frontMatter.forEach((key, value) -> {
-                    String name = RENAMED.getOrDefault(String.valueOf(key), String.valueOf(key));
+                    String name = String.valueOf(key);
                     if (SHOWN.contains(name) && value != null) {
                         shown.put(name, normalise(name, value));
                     }

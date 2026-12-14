@@ -1,4 +1,4 @@
-package dev.casteels.site;
+package dev.casteels.site.pages;
 
 import java.util.List;
 
@@ -6,11 +6,11 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import io.quarkiverse.roq.data.runtime.annotations.DataMapping;
 
-/** Site-wide settings from {@code data/blog.yml} (was the [params] and [menus] of hugo.toml). */
+/** Site-wide settings from {@code data/blog.yml}. */
 @DataMapping("blog")
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record Settings(String title, String description, String descriptionLong, List<String> keywords,
-        String tagline, String author, String avatar, String image, String locale, String tagsTitle,
+        String author, String avatar, String image, String locale, String tagsTitle,
         String tagsDescription, Person person, Comments comments, List<MenuItem> menu) {
 
     @JsonIgnoreProperties(ignoreUnknown = true)

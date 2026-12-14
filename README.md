@@ -59,6 +59,36 @@ DRY_RUN=true PREVIOUS_SITEMAP=target/live-sitemap.xml bash scripts/submit-indexn
 - `docs/use_cases/`: wat de site doet, als use cases; elke test verwijst naar zijn use case met `@Tag("UC-00x")`
 - `infra/`: Terraform voor S3, CloudFront, certificaten, DNS en de security headers
 
+## Architectuur
+
+De Java-code staat in drie vlakke packages onder `dev.casteels.site`, binnen één Maven-project:
+
+| Package | Verantwoordelijkheid |
+|---|---|
+| `posts` | Leesinformatie en artikelnavigatie (`Posts`), lijstselectie en paginering (`PostLists`), auteursdatums (`PostDates`) en onderwerpen (`Tags`) |
+| `images` | Afbeeldingsvarianten, afmetingen, cache, oude adressen, HTTP-route en Roq-generatorselectie |
+| `pages` | Paginasamenstelling, HTML en iconen, metadata (`PageMetadata`, `JsonLd`) en sitemapgeschiedenis (`LastModified`, `VisibleChanges`) |
+
+`pages` gebruikt `images` en `posts`; `images` gebruikt `posts` voor de gepubliceerde artikels.
+`posts` hangt niet af van de andere packages. Gedrag staat bij zijn eigenaar: `SiteExtensions` stelt alleen
+pagina-uitvoer samen en artikelgedrag heeft rechtstreeks Qute-extensies, zonder doorgeefmethodes.
+Lijstgedrag en datums staan apart zodat `Posts` niet alle verantwoordelijkheden verzamelt.
+
+Implementaties zijn package-private waar mogelijk. Publieke toegang blijft voor samenwerking tussen packages
+en Roq-datamappingrecords die ook templates gebruiken. De bestaande Roq-modellen blijven onderdeel van die
+samenwerking; er zijn geen extra interfaces of DTO's. `pages` omvat het renderen van deze kleine website,
+geen algemene infrastructuur. Splits een package pas verder als concrete verantwoordelijkheden dat vragen.
+
+`ArchitectureTest` gebruikt ArchUnit 1.5.1 om packagecycli te verbieden. De test leest alleen gecompileerde
+applicatiecode uit `target/classes`, zonder testcode en de apart gegenereerde Quarkus-resolvers/proxies.
+Java bewaakt package-private toegang; de bestaande site- en browsertests controleren de dynamische
+Qute/CDI-koppelingen. Er zijn geen contract- of dependencyallowlists. De test draait in de bestaande
+Maven-testfase, dus ook in de gedeelde GitHub Actions-build. Alleen deze controle lokaal draaien:
+
+```sh
+TZ=Europe/Brussels ./mvnw test -Dtest=ArchitectureTest
+```
+
 ## Een post schrijven
 
 - Front matter: `title`, `description`, `summary`, `author`, `date`, `lastmod`, `slug`, `draft`, `tags`, `cover`

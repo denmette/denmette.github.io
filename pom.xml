@@ -24,6 +24,7 @@
         <quarkus-web-bundler.version>3.0.0</quarkus-web-bundler.version>
         <webp-imageio.version>0.11.0</webp-imageio.version>
         <assertj.version>3.27.7</assertj.version>
+        <archunit.version>1.5.1</archunit.version>
         <!-- 2.5.0 is built on Quarkus 3.40; 4.0.0 needs Quarkus 4. -->
         <quarkus-playwright.version>2.5.0</quarkus-playwright.version>
         <!-- The browser tests of the finished site (search, comments and consent under the live security policy) need
@@ -55,7 +56,7 @@
             <artifactId>quarkus-roq-plugin-sitemap</artifactId>
             <version>${quarkus-roq.version}</version>
         </dependency>
-        <!-- One page per tag at /tags/<tag>/, as Hugo's taxonomy made them. -->
+        <!-- Generate one page per tag at /tags/<tag>/. -->
         <dependency>
             <groupId>io.quarkiverse.roq</groupId>
             <artifactId>quarkus-roq-plugin-tagging</artifactId>
@@ -110,6 +111,12 @@
             <groupId>org.assertj</groupId>
             <artifactId>assertj-core</artifactId>
             <version>${assertj.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit</artifactId>
+            <version>${archunit.version}</version>
             <scope>test</scope>
         </dependency>
         <!-- Runs the JavaScript of the pages (search, comments, cookie consent) in a headless Chromium. -->
