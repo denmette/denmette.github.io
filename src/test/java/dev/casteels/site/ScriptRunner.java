@@ -23,13 +23,21 @@ final class ScriptRunner {
     private ScriptRunner() {
     }
 
-    /** Whether a program can be started with the PATH of this JVM. */
+    /** Whether a tool can run successfully, without waiting indefinitely for its version output. */
     static boolean available(String program, String versionFlag) {
         try {
-            Process p = new ProcessBuilder(program, versionFlag).redirectErrorStream(true).start();
-            p.getInputStream().readAllBytes();
-            return p.waitFor(60, TimeUnit.SECONDS);
-        } catch (IOException | InterruptedException e) {
+            Process process = new ProcessBuilder(program, versionFlag)
+                    .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                    .redirectError(ProcessBuilder.Redirect.DISCARD).start();
+            if (!process.waitFor(60, TimeUnit.SECONDS)) {
+                process.destroyForcibly();
+                return false;
+            }
+            return process.exitValue() == 0;
+        } catch (IOException unavailable) {
+            return false;
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
             return false;
         }
     }

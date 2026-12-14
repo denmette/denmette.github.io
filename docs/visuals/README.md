@@ -2,7 +2,7 @@
 
 De covers volgen één beeldstijl: rustige redactionele illustraties in de kleuren van de blog. Maarten heeft de
 drie eerste voorbeelden goedgekeurd en gevraagd die richting op alle 20 bestaande posts toe te passen, inclusief
-het concept. Deze uitrol staat op `feat/consistent-blog-covers` en is nog niet gemerged of gepubliceerd.
+het concept. De twintig covers staan in `content/posts/`; het uitrolmanifest hieronder bewaart hun herkomst.
 
 ![Overzicht van alle 20 covers in de gedeelde beeldstijl](all-covers.png)
 

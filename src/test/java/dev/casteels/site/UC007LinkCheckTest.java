@@ -1,6 +1,5 @@
 package dev.casteels.site;
 
-import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -23,8 +22,8 @@ class UC007LinkCheckTest {
 
     @BeforeAll
     static void needsJbang() {
-        // JUnit assumption: AssertJ cannot skip a test; the check runs with JBang.
-        Assumptions.assumeTrue(ScriptRunner.available("jbang", "--version"), "jbang is needed");
+        assertThat(ScriptRunner.available("jbang", "--version"))
+                .as("JBang is required for validation; see README.md").isTrue();
     }
 
     @BeforeEach

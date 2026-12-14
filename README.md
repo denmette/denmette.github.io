@@ -6,6 +6,7 @@ De broncode en de inhoud van `https://casteels.dev`, de persoonlijke blog van Ma
 ## Wat je nodig hebt
 
 - Temurin zoals vastgelegd in `.sdkmanrc` (Maven zit in de repo: `./mvnw`; bytecode blijft Java 25)
+- Git voor sitemapgeschiedenis en repositorytests
 - [JBang](https://www.jbang.dev) voor de controlescripts
 - Node.js en npm, alleen voor Pagefind (de zoekindex)
 - `bash`, `curl`, `jq` en `python3` voor de publicatiescripts
@@ -62,7 +63,6 @@ DRY_RUN=true PREVIOUS_SITEMAP=target/live-sitemap.xml bash scripts/submit-indexn
 - `templates/`: de layouts en partials (Qute)
 - `web/app/main.css`: Tailwind, gebundeld door de Web Bundler
 - `static/`: bestanden die ongewijzigd in de root van de site komen (favicons, `robots.txt`, IndexNow-sleutel)
-- `old/index.html`: bron van de aparte GitHub Pages-redirect van `denmette.github.io` naar `casteels.dev`; geen onderdeel van de Roq-build
 - `src/main/java/`: wat de templates niet zelf kunnen: JSON-LD, afbeeldingen, leestijd, sitemapdatums
 - `src/test/`: de tests per use case, de vastgelegde live site (`resources/live/`) en een kleine testsite
   (`fixture-site/`) voor de randgevallen
@@ -99,6 +99,20 @@ Maven-testfase, dus ook in de gedeelde GitHub Actions-build. Alleen deze control
 ```sh
 TZ=Europe/Brussels ./mvnw test -Dtest=ArchitectureTest
 ```
+
+## Repository-hygiene
+
+Een nieuwe rootmap moet een eigen verantwoordelijkheid hebben die niet in een bestaande map past.
+`target/` en `node_modules` zijn lokale buildoutput. `RepositoryHygieneTest` voorkomt dat deze output of
+oude Hugo-bronnen opnieuw worden ingecheckt; de controle draait mee met Maven, zonder extra CI-job.
+Verplichte hulpmiddelen ontbreken of falen? Dan falen ook de controles, in plaats van tests over te slaan.
+Git-fixtures maken uitsluitend lokale, ongetekende testcommits; ze gebruiken geen persoonlijke signing-agent.
+
+`scripts/` bevat lokaal uitvoerbare, geteste publicatie- en controlelogica. `.github/workflows/` bepaalt wanneer
+en met welke rechten die logica draait. Houd die workflowbestanden dun.
+
+De redirect van `denmette.github.io` staat uitsluitend op de onafhankelijke `gh-pages`-branch als `index.html`.
+GitHub Pages publiceert de root van die branch. De Roq-build en S3-deploy hebben er geen rol in.
 
 ## Een post schrijven
 
