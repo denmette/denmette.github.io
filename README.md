@@ -69,6 +69,7 @@ DRY_RUN=true PREVIOUS_SITEMAP=target/live-sitemap.xml bash scripts/submit-indexn
   (`fixture-site/`) voor de randgevallen
 - `scripts/`: controles en publicatiescripts
 - `docs/use_cases/`: wat de site doet, als use cases; elke test verwijst naar zijn use case met `@Tag("UC-00x")`
+- `ai/`: herbruikbare instructies en skills; het JSON-LD-instructiebestand is een publieke download vanuit een blogpost
 - `infra/`: Terraform voor S3, CloudFront, certificaten, DNS en de security headers
 
 ## Architectuur
