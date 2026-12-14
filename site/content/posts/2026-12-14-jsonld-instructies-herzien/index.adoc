@@ -18,15 +18,17 @@ Op mijn blog ben ik de auteur van artikelen. Op de website van JCast ben ik een 
 
 Met JSON-LD kan ik expliciet beschrijven over welke persoon het gaat en hoe die verbonden is met een artikel of een podcast. Dat vind ik nog altijd interessant. Het maakt informatie op het web beter bruikbaar buiten de pagina waarop ze staat.
 
-In [mijn eerdere walkthrough over JSON-LD](/posts/202601-jsonld-is-geen-seo-truc/) deelde ik daarom ook een instructiebestand voor een AI-assistent. Dat moest helpen om zulke beschrijvingen op te stellen. Tijdens de cleanup van deze website heb ik dat bestand opnieuw bekeken. Zou ik met die instructies vandaag nog krijgen wat ik bedoelde?
+In link:/posts/202601-jsonld-is-geen-seo-truc/[mijn eerdere walkthrough over JSON-LD] deelde ik daarom ook een instructiebestand voor een AI-assistent. Dat moest helpen om zulke beschrijvingen op te stellen. Tijdens de cleanup van deze website heb ik dat bestand opnieuw bekeken. Zou ik met die instructies vandaag nog krijgen wat ik bedoelde?
 
 Op een paar belangrijke punten was het antwoord nee. Ik had keuzes voor mijn eigen website opgeschreven alsof ze algemene regels waren. Daarom heb ik de instructies herwerkt en er ook een herbruikbare skill van gemaakt: een werkinstructie die een AI-assistent bij dit soort taken kan gebruiken.
 
-{#note title="JSON-LD, kort uitgelegd"}
-[JSON-LD](https://www.w3.org/TR/json-ld11/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien) staat voor JavaScript Object Notation for Linked Data. Het is een tekstformaat waarmee je gegevens en hun relaties voor software beschrijft. Schema.org levert daarvoor gedeelde begrippen, zoals een persoon (`Person`), een blogartikel (`BlogPosting`) en de auteur ervan (`author`).
-{/note}
+[.brief]
+.JSON-LD, kort uitgelegd
+****
+https://www.w3.org/TR/json-ld11/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien[JSON-LD] staat voor JavaScript Object Notation for Linked Data. Het is een tekstformaat waarmee je gegevens en hun relaties voor software beschrijft. Schema.org levert daarvoor gedeelde begrippen, zoals een persoon (`Person`), een blogartikel (`BlogPosting`) en de auteur ervan (`author`).
+****
 
-## Waarom ik die informatie wil verbinden
+== Waarom ik die informatie wil verbinden
 
 Een gewone link brengt je naar een andere pagina. Met Linked Data kan je ook beschrijven wat het verband is: deze persoon schreef dit artikel, of deze aflevering hoort bij deze podcast.
 
@@ -34,33 +36,84 @@ Daarvoor geef je iets een vaste identifier: een herkenningsadres. In mijn geval 
 
 Een toepassing die de gegevens leest, kan zo bijvoorbeeld artikelen en podcastoptredens bij dezelfde persoon samenbrengen. Ze hoeft dat verband dan niet alleen uit namen en lopende tekst af te leiden. Dat is een mogelijke toepassing; ik beweer niet dat iedere zoekmachine die koppeling automatisch maakt.
 
-JSON-LD is een manier om zulke Linked Data te publiceren. Bij [Linked Open Data](https://5stardata.info/en/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien) hoort daar ook een open licentie bij, zodat anderen weten dat ze de gegevens mogen hergebruiken. Publiek leesbaar betekent niet vanzelf vrij herbruikbaar.
+JSON-LD is een manier om zulke Linked Data te publiceren. Bij https://5stardata.info/en/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien[Linked Open Data] hoort daar ook een open licentie bij, zodat anderen weten dat ze de gegevens mogen hergebruiken. Publiek leesbaar betekent niet vanzelf vrij herbruikbaar.
 
 Voor mij zit daar de waarde: informatie krijgt een betekenis die ook buiten mijn eigen website bruikbaar kan zijn. Een bijzondere weergave in Google kan een toepassing zijn, maar is geen voorwaarde om die beschrijving nuttig te vinden.
 
 Juist daarom wil ik de instructies goed krijgen. Te strenge regels kunnen een verkeerde beschrijving opleveren, ook als het resultaat er technisch verzorgd uitziet.
 
-## Mijn basisgraph was een keuze, geen verplicht vertrekpunt
+== Mijn basisgraph was een keuze, geen verplicht vertrekpunt
 
 In de vorige post stelde ik een combinatie van `Organization`, `WebSite` en `WebPage` voor als basis die losse brokken voorkomt. Voor de inrichting van mijn eigen site was dat de gekozen structuur. Daaruit volgt niet dat iedere persoonlijke website een organisatie nodig heeft.
 
 Een persoon kan zelf de uitgever zijn. Als de inhoud geen organisatie onderbouwt, hoort een instructiebestand er ook geen te verzinnen om een voorbeeldgraph compleet te maken.
 
+.Een persoonlijke website met een persoon als uitgever
+[%collapsible]
+====
+Dit is een vereenvoudigd voorbeeld met fictieve adressen, geen vervanging van de huidige sitegraph. De cijfers verwijzen naar de uitleg onder de code en horen niet bij de JSON.
+
+[source,json]
+----
+{
+  "@context": "https://schema.org", <1>
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://voorbeeld.example/#persoon", <2>
+      "name": "Voorbeeldschrijver"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://voorbeeld.example/#website",
+      "url": "https://voorbeeld.example/",
+      "name": "Een persoonlijke blog",
+      "publisher": { "@id": "https://voorbeeld.example/#persoon" } <3>
+    }
+  ]
+}
+----
+<1> Schema.org geeft de gebruikte begrippen hun betekenis.
+<2> Dit vaste adres identificeert de persoon, ook wanneer een andere pagina naar die persoon verwijst.
+<3> De website verwijst naar de persoon als uitgever. Er is hier geen organisatie nodig om het voorbeeld compleet te maken.
+====
+
 Wat ik had moeten vragen, was: welke entiteiten zijn hier werkelijk aanwezig en welke relaties helpen om deze pagina te beschrijven? Dan volgt de structuur uit de inhoud. Mijn oude instructies stuurden te snel naar een vooraf gekozen antwoord.
 
 Dat betekent overigens niet dat ik alle bestaande identifiers van deze site zomaar vervang. Ze worden al gebruikt door de code die de JSON-LD opbouwt — de renderer — en door de tests. Zo'n wijziging verdient een eigen afweging en een controle van de verwijzingen. Een generiek voorbeeld is geen migratieplan.
 
-## Een relatie hoeft niet van twee kanten gepubliceerd te zijn
+== Een relatie hoeft niet van twee kanten gepubliceerd te zijn
 
 De vorige post bevat de tussentitel “Maar een relatie werkt pas als beide kanten ze erkennen”. Die formulering moet ik rechtzetten.
 
 Ik kan op mijn blog vermelden dat ik bij JCast hoor, ook wanneer de podcastwebsite mij niet vermeldt. Met `memberOf` leg ik dat lidmaatschap vast als een verwijzing naar de organisatie. Die verwijzing is niet automatisch ongeldig omdat de andere site geen overeenkomstige `member` publiceert. De organisatie hoeft ook niet volledig in mijn eigen graph uitgeschreven te worden.
 
+.Dezelfde persoon verbinden met een artikel op een andere website
+[%collapsible]
+====
+Stel dat de schrijver uit het vorige voorbeeld een gastartikel publiceert. De andere website kan dezelfde persoonsidentifier gebruiken:
+
+[source,json]
+----
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://ander.example/artikelen/linked-data/#artikel", <1>
+  "headline": "Een gastartikel over Linked Data",
+  "author": { "@id": "https://voorbeeld.example/#persoon" } <2>
+}
+----
+<1> Het artikel heeft een eigen identifier op de website die het publiceert.
+<2> De auteur verwijst naar dezelfde persoon als in het vorige voorbeeld. De naam alleen hoeft die koppeling niet te dragen.
+
+Dit toont alleen de relatie tussen artikel en auteur. Het is geen volledige checklist voor de zoekfuncties van Google. De persoonlijke website hoeft geen terugverwijzing naar dit gastartikel te publiceren om deze relatie te kunnen beschrijven.
+====
+
 Beide sites kunnen dezelfde relatie beschrijven. Dat kan extra context geven, maar het is geen technische voorwaarde voor de eenzijdige verwijzing. En ook met overeenstemmende identifiers kan ik niet beloven hoe een zoekmachine die informatie samenbrengt.
 
 De bruikbare les uit de vorige post blijft dat je zorgvuldig moet omgaan met identiteit en relaties. Mijn fout was om daar een extra geldigheidsvoorwaarde van te maken.
 
-## Ik vermengde drie verschillende controles
+== Ik vermengde drie verschillende controles
 
 Bij het nalezen van de instructies hielp het om drie vragen uit elkaar te halen:
 
@@ -70,19 +123,43 @@ Bij het nalezen van de instructies hielp het om drie vragen uit elkaar te halen:
 
 Een parser, die controleert of de tekst als JSON te lezen is, beantwoordt slechts een deel van de eerste vraag. Die merkt niet dat ik een organisatie heb verzonnen of een verkeerde rol aan iemand geef. Een test in mijn eigen project bewijst evenmin dat Google een bepaald zoekresultaat zal tonen.
 
-Mijn oude bestand noemde bijvoorbeeld een minimumset voor artikelen. Als projectafspraak kan zo'n set nuttig zijn. Het is geen universele Schema.org-regel. De [Article-documentatie van Google](https://developers.google.com/search/docs/appearance/structured-data/article?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien) noemt op het moment van deze review aanbevolen eigenschappen en geen verplichte eigenschappen. Voor andere zoekfuncties gelden andere voorwaarden.
+Mijn oude bestand noemde bijvoorbeeld een minimumset voor artikelen. Als projectafspraak kan zo'n set nuttig zijn. Het is geen universele Schema.org-regel. De https://developers.google.com/search/docs/appearance/structured-data/article?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien[Article-documentatie van Google] noemt op het moment van deze review aanbevolen eigenschappen en geen verplichte eigenschappen. Voor andere zoekfuncties gelden andere voorwaarden.
 
-Ondersteuning kan ook verdwijnen. Google heeft het [sitelinkszoekvak in november 2024 verwijderd](https://developers.google.com/search/blog/2024/10/sitelinks-search-box?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien). Een `SearchAction` kan nog modelinformatie bevatten, maar levert dat zoekvak niet meer op. Dat verschil wil ik in instructies expliciet maken.
+Ondersteuning kan ook verdwijnen. Google heeft het https://developers.google.com/search/blog/2024/10/sitelinks-search-box?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien[sitelinkszoekvak in november 2024 verwijderd]. Een `SearchAction` kan nog modelinformatie bevatten, maar levert dat zoekvak niet meer op. Dat verschil wil ik in instructies expliciet maken.
 
-## Ook een rol moet naar iemand wijzen
+== Ook een rol moet naar iemand wijzen
 
 Een ander aandachtspunt kwam uit de bestaande renderer. Daar bevat een lidmaatschap een `Role` met een `roleName`, maar wijst die rol niet expliciet naar de betreffende persoon.
 
-De [voorbeelden bij Schema.org Role](https://schema.org/Role?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien) laten zien hoe de relatie via de rol naar de deelnemer doorloopt. Bij een gekwalificeerd lidmaatschap is dat bijvoorbeeld `Organization.member → Role.member → Person`. Alleen een rolnaam vertelt nog niet wie de rol vervult.
+De https://schema.org/Role?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien[voorbeelden bij Schema.org Role] laten zien hoe de relatie via de rol naar de deelnemer doorloopt. Bij een gekwalificeerd lidmaatschap is dat bijvoorbeeld `Organization.member → Role.member → Person`. Alleen een rolnaam vertelt nog niet wie de rol vervult.
+
+.Een lidmaatschap met een benoemde rol
+[%collapsible]
+====
+Als de rol belangrijk is, kan je die tussen de organisatie en de persoon plaatsen. Ook dit is een fictief modelvoorbeeld:
+
+[source,json]
+----
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://podcast.example/#organisatie",
+  "name": "Een voorbeeldpodcast",
+  "member": { <1>
+    "@type": "OrganizationRole",
+    "roleName": "Co-host", <2>
+    "member": { "@id": "https://voorbeeld.example/#persoon" } <3>
+  }
+}
+----
+<1> Het lidmaatschap wordt hier beschreven via een rol.
+<2> De rolnaam verduidelijkt de bijdrage binnen de organisatie.
+<3> De tweede `member` wijst aan wie die rol vervult. Alleen “Co-host” zou dat niet vertellen.
+====
 
 Dat is een apart verbeterpunt voor de implementatie. De herwerking van de instructies heeft mijn sitegraph niet automatisch veranderd. Ik wil kunnen beoordelen welke wijziging de uitleg verbetert en welke wijziging de gegenereerde metadata aanpast.
 
-## Waarom er nu ook een skill is
+== Waarom er nu ook een skill is
 
 Het oorspronkelijke bestand werkte als een grote opdracht: volg deze regels en lever een graph op. Maar bij een bestaande website wil ik vaak eerst een beoordeling. Misschien is de beste uitkomst een kleine correctie of helemaal geen nieuwe markup.
 
@@ -96,25 +173,26 @@ Het bestand heet `SKILL.md` en beschrijft die werkwijze. In een omgeving die zul
 
 Voor de vaste afspraken van deze site blijven de bestaande tests nodig. Voor actuele zoekfuncties blijven de primaire documentatie en een passende validatiedienst nodig. En iemand moet nog steeds beoordelen of de inhoud klopt.
 
-## Oud, herzien en herbruikbaar
+== Oud, herzien en herbruikbaar
 
 Ik publiceer de bestanden apart, zodat duidelijk blijft wat je bekijkt:
 
-- [De oorspronkelijke instructies](https://gist.github.com/denmette/b0cbcbbb644332024af8ece08de44663), als historische versie bij de vorige post. Gebruik die niet als actueel advies.
-- [De herziene instructies](https://gist.github.com/denmette/512d901748bd94713f6013f0fbf9b0ba), als vervanger voor wie een zelfstandig instructiebestand gebruikt.
-- [De JSON-LD-reviewskill](https://gist.github.com/denmette/d2de83c5b05f0d45c7d92a597fb9cfac), voor wie deze werkwijze als skill wil gebruiken.
+- https://gist.github.com/denmette/b0cbcbbb644332024af8ece08de44663[De oorspronkelijke instructies], als historische versie bij de vorige post. Gebruik die niet als actueel advies.
+- https://gist.github.com/denmette/512d901748bd94713f6013f0fbf9b0ba[De herziene instructies], als vervanger voor wie een zelfstandig instructiebestand gebruikt.
+- https://gist.github.com/denmette/d2de83c5b05f0d45c7d92a597fb9cfac[De JSON-LD-reviewskill], voor wie deze werkwijze als skill wil gebruiken.
 
 Voor Codex kan je de skillgist bijvoorbeeld klonen naar een eigen skillmap:
 
-```sh
+[source,shell]
+----
 git clone https://gist.github.com/d2de83c5b05f0d45c7d92a597fb9cfac.git ~/.codex/skills/jsonld-review
-```
+----
 
 Doe dat alleen als die map nog niet bestaat en lees de instructies voordat je ze gebruikt. Andere agents kunnen een andere installatieplaats of werkwijze hebben. Het oude downloadpad blijft beschikbaar, maar bevat voortaan de herziene instructies; de historische versie staat in de eerste gist.
 
 Bij deze review zijn de JSON-voorbeelden geparset en is de structuur van de skill gecontroleerd. De werkwijze is ook nagekeken op een persoonlijke site zonder organisatie, bestaande identifiers en een lidmaatschap met een rol. Dat is geen onafhankelijke evaluatie van alle mogelijke agentantwoorden. De externe Schema.org Validator en Google Rich Results Test zijn bij deze review niet uitgevoerd.
 
-## Wat ik nu anders zou doen
+== Wat ik nu anders zou doen
 
 Ik wil nog steeds herkenbaar beschrijven wie een artikel schreef, welke podcast erbij hoort en hoe die informatie samenhangt. Die mogelijkheid om gegevens over websites heen te verbinden blijft de reden om JSON-LD te gebruiken.
 
