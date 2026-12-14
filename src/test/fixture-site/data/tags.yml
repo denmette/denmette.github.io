@@ -3,12 +3,9 @@ tags:
   alpha:
     title: "Alpha"
     description: "Alles over alpha."
-    summary: "Alpha."
   beta:
     title: "Beta"
     description: "Alles over beta."
-    summary: "Beta."
   concept:
     title: "Concept"
     description: "Enkel gebruikt door een draft."
-    summary: "Concept."

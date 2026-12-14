@@ -62,6 +62,7 @@ DRY_RUN=true PREVIOUS_SITEMAP=target/live-sitemap.xml bash scripts/submit-indexn
 - `templates/`: de layouts en partials (Qute)
 - `web/app/main.css`: Tailwind, gebundeld door de Web Bundler
 - `static/`: bestanden die ongewijzigd in de root van de site komen (favicons, `robots.txt`, IndexNow-sleutel)
+- `old/index.html`: bron van de aparte GitHub Pages-redirect van `denmette.github.io` naar `casteels.dev`; geen onderdeel van de Roq-build
 - `src/main/java/`: wat de templates niet zelf kunnen: JSON-LD, afbeeldingen, leestijd, sitemapdatums
 - `src/test/`: de tests per use case, de vastgelegde live site (`resources/live/`) en een kleine testsite
   (`fixture-site/`) voor de randgevallen

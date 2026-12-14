@@ -10,6 +10,7 @@ terraform {
 
   backend "s3" {
     bucket  = "casteels-dev-terraform-state-bucket"
+    # Existing remote state location; renaming this requires a state migration.
     key     = "hugo-site/terraform.tfstate"
     region  = "eu-west-1"
     encrypt = true

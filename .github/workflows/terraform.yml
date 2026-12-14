@@ -1,4 +1,4 @@
-name: Terraform Apply for Hugo Site
+name: Terraform Apply for casteels.dev
 
 on:
   push:

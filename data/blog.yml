@@ -1,9 +1,8 @@
-# Site-wide settings (was the [params] and [menus] of hugo.toml).
+# Site-wide identity, author, comments and navigation settings.
 title: "Maarten's Blog"
 description: "Persoonlijke Nederlandstalige blog over software, samenwerking en dingen die het opschrijven waard zijn."
 descriptionLong: "Persoonlijke Nederlandstalige blog van Maarten Casteels, met verhalen, reflecties en praktische stukken over software, samenwerking, home automation en tools die onderweg blijven hangen."
 keywords: ["Maarten Casteels", "home automation", "domotica", "java", "agile", "software engineering"]
-tagline: "Persoonlijke notities over software en wat blijft hangen"
 author: "Maarten Casteels"
 avatar: "/maarten.webp"
 image: "/maarten.png"

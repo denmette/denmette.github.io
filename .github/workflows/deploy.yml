@@ -50,8 +50,7 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: eu-west-1
 
-      # --delete: a file the build no longer has leaves the bucket too, as
-      # with the Hugo deploy.
+      # --delete removes bucket files that are absent from the generated site.
       - name: Sync to S3
         run: aws s3 sync target/roq/ "s3://${{ secrets.S3_BUCKET_NAME }}/" --delete
 
