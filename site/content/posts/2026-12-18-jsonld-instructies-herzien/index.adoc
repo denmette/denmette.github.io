@@ -145,6 +145,18 @@ ____
 
 De skill neemt de controle niet over. Ik moet de uitkomst nog steeds nakijken. Een bestand dat technisch te lezen is, kan inhoudelijk een verkeerde relatie beschrijven. De bestaande beschrijvingen op mijn site zijn daarom ook niet zomaar vervangen door een nieuw voorbeeld.
 
+== Zelf bekijken en controleren
+
+Je hoeft niet eerst je eigen site aan te passen om hiermee te spelen. Neem bijvoorbeeld het JCast-artikel hierboven en bekijk welke gegevens de pagina publiceert. Deze hulpmiddelen maken dat een stuk makkelijker:
+
+. *Bekijken vanuit je browser.* https://chromewebstore.google.com/detail/openlink-structured-data/egdaiaihbdoiibopledjahjaihbmjhdj?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien[OpenLink Structured Data Sniffer voor Chrome] toont de gestructureerde gegevens van de pagina die je bezoekt. Open na installatie het JCast-artikel, klik op het extensie-icoon en bekijk de JSON-LD. Zoek mijn auteursvermelding en vergelijk de identifier met die op casteels.dev. Op de https://osds.openlinksw.com/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien[OSDS-website] staan ook de andere browseropties.
+. *De markup controleren.* In de https://validator.schema.org/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien[Schema.org Validator] kan je een publieke URL testen of HTML met je JSON-LD-script plakken. Je ziet welke entiteiten en eigenschappen gevonden worden en waar fouten zitten. Voor een lokale preview gebruik je de code-invoer: de dienst kan jouw localhost niet bereiken.
+. *Google apart controleren.* De https://search.google.com/test/rich-results?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien[Rich Results Test] controleert de gestructureerde gegevens voor de zoekfuncties die Google ondersteunt. Dat is een gerichtere controle. Een beschrijving die daar niet als zoekfunctie verschijnt, is daardoor niet automatisch ongeldige Schema.org-markup.
+
+Wil je de verbindingen ook visueel bekijken? Plak dan je JSON-LD in de https://json-ld.org/playground/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien[JSON-LD Playground] en kies *Visualized*. Zo zie je de knopen en relaties uit je invoer bij elkaar.
+
+Kopieer voor zulke tests de werkelijke JSON-LD uit de pagina, bijvoorbeeld via de extensie of het scriptblok met `type="application/ld+json"` in de paginabron. De toelichtingscijfers uit mijn codevoorbeelden horen daar niet bij. En ook een validator kan niet beoordelen of iemand werkelijk de auteur of host is; dat moet met de inhoud kloppen.
+
 == Zelf gebruiken
 
 De drie bestanden staan apart, zodat duidelijk blijft welke versie je bekijkt:
