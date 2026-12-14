@@ -15,3 +15,18 @@ images: ["cover.webp"]
 ---
 
 Deze post werd later nog aangepast.
+
+.Bekijk het JSON-LD-voorbeeld
+[%collapsible]
+====
+[source,json]
+----
+{
+  "@context": "https://schema.org", // <1>
+  "@type": "Person", // <2>
+  "name": "Voorbeeldpersoon"
+}
+----
+<1> De gedeelde woordenschat.
+<2> Dit beschrijft een persoon.
+====

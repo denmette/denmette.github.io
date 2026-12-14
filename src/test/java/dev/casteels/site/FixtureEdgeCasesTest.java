@@ -67,6 +67,20 @@ class FixtureEdgeCasesTest {
     }
 
     @Test
+    @Tag("UC-002")
+    @DisplayName("AsciiDoc keeps its URL and metadata and renders collapsible, annotated code")
+    void asciidocPost() {
+        Post post = post("2026-01-07-bijgewerkt");
+        String html = get(post.path());
+        assertThat(html).contains("<details", "<summary", "Bekijk het JSON-LD-voorbeeld", "<pre tabindex=\"0\"", "<code")
+                .doesNotContain("[%collapsible]", "&lt;1&gt;");
+        assertThat(html).contains("<b class=\"conum\">(1)</b>", "<b class=\"conum\">(2)</b>");
+        assertThat(text(html)).contains("De gedeelde woordenschat.", "Dit beschrijft een persoon.");
+        assertThat(html).contains("rel=\"canonical\" href=\"" + SITE + post.path() + "\"");
+        assertThat(html).contains("BlogPosting");
+    }
+
+    @Test
     @Tag("UC-003")
     @DisplayName("UC-003 Step 4: a tag with more than five posts has a second page")
     void tagWithTwoPages() {

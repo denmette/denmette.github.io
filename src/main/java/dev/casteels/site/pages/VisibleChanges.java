@@ -48,7 +48,7 @@ final class VisibleChanges {
     /** Kept in the bundle but never shown on the page. */
     private static final Pattern NOT_SHOWN = Pattern.compile("^\\..*$");
     private static final Pattern BUNDLE_FILE = Pattern.compile("^(.*/)?(posts)/([^/]+)/(.+)$");
-    private static final Pattern SINGLE_PAGE = Pattern.compile("^(.*/)?(posts)/([^/_][^/]*)\\.md$");
+    private static final Pattern SINGLE_PAGE = Pattern.compile("^(.*/)?(posts)/([^/_][^/]*)\\.(?:md|adoc)$");
     private static final Pattern FRONT_MATTER = Pattern.compile("\\A---\\R(.*?)\\R---\\R?(.*)\\z", Pattern.DOTALL);
     /**
      * An image in the text, written in any of the ways the site has known: a Hugo figure shortcode, the Qute figure
@@ -297,8 +297,15 @@ final class VisibleChanges {
         }
 
         private String mainFile(String folder) {
-            String main = folder.endsWith("/") ? folder + "index.md" : folder;
-            return files.containsKey(main) ? main : null;
+            if (!folder.endsWith("/")) {
+                return files.containsKey(folder) ? folder : null;
+            }
+            for (String name : List.of("index.md", "index.adoc")) {
+                if (files.containsKey(folder + name)) {
+                    return folder + name;
+                }
+            }
+            return null;
         }
 
         /** The folder of a bundle file ('.../posts/x/'), the file of a single-file page, or null. */

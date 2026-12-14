@@ -50,6 +50,20 @@ class GitHistoryTest {
         assertThat(VisibleChanges.read(site).get("content/posts/example/")).isEqualTo(ZonedDateTime.parse(CHANGED));
     }
 
+    @Test
+    void asciidocPostHistoryFollowsRenamesAndLaterEdits() throws Exception {
+        Path markdown = repository.resolve("content/posts/example/index.md");
+        Path asciidoc = markdown.resolveSibling("index.adoc");
+        Files.move(markdown, asciidoc);
+        commit(MOVED);
+        assertThat(VisibleChanges.read(repository).get("content/posts/example/"))
+                .isEqualTo(ZonedDateTime.parse(ORIGINAL));
+        Files.writeString(asciidoc, "---\ntitle: Example\n---\nUpdated text.");
+        commit(CHANGED);
+        assertThat(VisibleChanges.read(repository).get("content/posts/example/"))
+                .isEqualTo(ZonedDateTime.parse(CHANGED));
+    }
+
     private Path moveSite() throws Exception {
         Path site = Files.createDirectory(repository.resolve("site"));
         Files.move(repository.resolve("content"), site.resolve("content"));

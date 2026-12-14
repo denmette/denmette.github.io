@@ -297,7 +297,7 @@ else
     base="$(basename "$file")"
 
     case "$base" in
-      index.md)
+      index.md|index.adoc)
         url_path="$dir"
         [ "$url_path" = "site/content" ] && url_path=""
         url_path="${url_path#site/content/}"
@@ -313,7 +313,7 @@ else
       index.html)
         url_path=""
         ;;
-      *.md|*.html)
+      *.md|*.adoc|*.html)
         slug="${base%.*}"
         url_path="${dir#site/content/}"
         [ "$url_path" = "site/content" ] && url_path=""

@@ -58,7 +58,7 @@ DRY_RUN=true PREVIOUS_SITEMAP=target/live-sitemap.xml bash scripts/submit-indexn
 
 ## Structuur
 
-- `site/content/posts/<datum>-<naam>/index.md`: een post, met `cover.webp` ernaast
+- `site/content/posts/<datum>-<naam>/index.md` of `index.adoc`: een post, met `cover.webp` ernaast
 - `site/content/`: de andere pagina's (home, artikels, onderwerpen, over mij, zoeken, 404, sitemap)
 - `site/data/`: de onderwerpen (`tags.yml`), het menu en de instellingen van de blog
 - `site/templates/`: de layouts en partials (Qute)
@@ -121,6 +121,9 @@ GitHub Pages publiceert de root van die branch. De Roq-build en S3-deploy hebben
 
 - Front matter: `title`, `description`, `summary`, `author`, `date`, `lastmod`, `slug`, `draft`, `tags`, `cover`
   en `images`. `Frontmatter.java` controleert ze allemaal, ook of elk onderwerp in `site/data/tags.yml` staat.
+- Markdown en AsciiDoc kunnen naast elkaar bestaan. Gebruik per post één `index.md` of `index.adoc`, met dezelfde YAML-front matter.
+  Roqs Java AsciiDoc-plugin is vastgepind op de Roq-versie. Gebruik native `[%collapsible]`-blokken voor inklapbare voorbeelden
+  en callouts (`<1>` met toelichting onder het codeblok). De JSON-LD-conceptpost bevat voorbeelden.
 - Het adres komt uit de `slug`: `/posts/<slug>/`. Verander je de slug van een gepubliceerde post, zet dan het oude adres
   in `aliases`, anders faalt de build.
 - Maak bij iedere nieuwe post drie verschillende coveropties in de afgesproken [beeldstijl](docs/visuals/README.md). Laat Maarten kiezen voordat de post publish-ready is.
