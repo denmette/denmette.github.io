@@ -22,6 +22,12 @@ Ik had keuzes voor mijn eigen website opgeschreven alsof ze algemene regels ware
 
 Daarom heb ik het bestand herbekeken en een herbruikbare skill gemaakt. Eerst wil ik uitleggen wat er verkeerd zat. Een nieuwe download alleen corrigeert de oude uitleg niet.
 
+## JSON-LD in het kort
+
+JSON-LD is een manier om gegevens en hun relaties in JSON te beschrijven. Op een website staat die informatie meestal in een `script`-blok naast de zichtbare inhoud. Zo kan een machine bijvoorbeeld herkennen dat een pagina een artikel bevat, wie de auteur is en naar welke persoon een identifier verwijst.
+
+Schema.org levert daarvoor een gedeelde woordenschat, met types zoals `Person` en `BlogPosting` en eigenschappen zoals `author`. JSON-LD is het formaat; Schema.org geeft de gebruikte begrippen hun betekenis. Zoekmachines kunnen die informatie gebruiken, maar geldige markup garandeert geen bijzondere weergave in de zoekresultaten.
+
 ## Mijn basisgraph was een keuze, geen verplicht vertrekpunt
 
 In de vorige post stelde ik een combinatie van `Organization`, `WebSite` en `WebPage` voor als basis die losse brokken voorkomt. Voor de inrichting van mijn eigen site was dat de gekozen structuur. Daaruit volgt niet dat iedere persoonlijke website een organisatie nodig heeft.
