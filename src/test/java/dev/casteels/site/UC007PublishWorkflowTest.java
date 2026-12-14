@@ -50,7 +50,7 @@ class UC007PublishWorkflowTest {
         assertThat(job(build, "build").path("name").asText()).isEqualTo("Build and check");
         assertThat(job(build, "build").path("env").path("TZ").asText()).isEqualTo("Europe/Brussels");
         assertThat(step(build, "Checkout repository").path("with").path("fetch-depth").asInt(-1)).isZero();
-        List<String> order = List.of("Check the front matter", "Install Pagefind", "Test and generate site with Roq",
+        List<String> order = List.of("Check the front matter", "Test and generate site with Roq", "Install Pagefind",
                 "Build the search index", "Test the built site in a browser", "Verify image output",
                 "Keep the live sitemap", "Check the links in the built site", "Hand on the built site");
         List<Integer> positions = new ArrayList<>();
@@ -58,6 +58,8 @@ class UC007PublishWorkflowTest {
         assertThat(positions).isSorted();
         assertThat(step(build, "Test and generate site with Roq").path("run").asText())
                 .contains("verify quarkus:run -Dquarkus.roq.generator.batch=true");
+        assertThat(step(build, "Install Pagefind").path("run").asText()).isEqualTo("npm ci");
+        assertThat(step(build, "Build the search index").path("run").asText()).isEqualTo("npm run pagefind");
         assertThat(step(build, "Test the built site in a browser").path("run").asText())
                 .contains("-Dgroups=built-site");
         assertThat(step(build, "Check the links in the built site").path("run").asText())
