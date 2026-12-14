@@ -20,7 +20,7 @@ Soms werkt een bestaand theme perfect. Tot het dat niet meer doet. Voor mij was 
 
 Wat begon als een paar kleine aanpassingen, groeide uit tot een fundamentele heropbouw. Achteraf bekeken was dat geen rationele beslissing, maar een gevoel dat bleef terugkomen. Ik was meer bezig met het omzeilen van het theme dan met het bouwen van mijn site.
 
-[[wanneer-een-theme-begint-tegen-te-werken]]
+[id="wanneer-een-theme-begint-tegen-te-werken"]
 == Wanneer een theme begint tegen te werken
 
 PaperMod is volwassen, rijk aan features en goed doordacht. Voor veel mensen is het een uitstekende keuze. Na verloop van tijd botste ik echter op grenzen die niet technisch waren, maar conceptueel.
@@ -29,7 +29,7 @@ Ik wilde meer controle over de HTML-structuur, subtielere aanpassingen aan typog
 
 Op een bepaald moment werd het duidelijk. Zolang ik bleef verder bouwen op PaperMod, zou elke verbetering meer energie kosten dan nodig. Dat was het signaal om terug naar de basis te gaan.
 
-[[terug-naar-een-lege-pagina]]
+[id="terug-naar-een-lege-pagina"]
 == Terug naar een lege pagina
 
 De overstap naar een eigen theme begon radicaal. Alles eruit. Geen overgeërfde layouts, geen verborgen logica, geen magie. Enkel Hugo, een leeg theme en een duidelijke intentie.
@@ -38,7 +38,7 @@ Ik vertrok vanuit enkele principes die richting gaven aan elke beslissing. Mobil
 
 Die keuze bracht rust, maar ook verantwoordelijkheid. Plots was er niets meer om achter te schuilen.
 
-[[typografie-en-markdown-zijn-geen-detail]]
+[id="typografie-en-markdown-zijn-geen-detail"]
 == Typografie en markdown zijn geen detail
 
 Een van de eerste verrassingen kwam bij het renderen van markdown. Zonder bewuste keuzes ziet content er vlak uit. Te veel ruimte, te grote koppen en geen duidelijke hiërarchie. Dat werd snel duidelijk toen ik TailwindCSS combineerde met markdown-content.
@@ -47,7 +47,7 @@ De oplossing zat niet in één class of plugin, maar in het scheiden van verantw
 
 Het was een kleine ingreep, maar met een grote impact.
 
-[[accessibility-als-constante-toets]]
+[id="accessibility-als-constante-toets"]
 == Accessibility als constante toets
 
 Toegankelijkheid werd geen aparte fase achteraf, maar een constante vraag tijdens het bouwen. Klopt de heading-structuur nog? Is dit element bereikbaar met het toetsenbord? Is het verschil tussen light en dark mode ook effectief leesbaar?
@@ -56,14 +56,14 @@ Niet alles moest perfect zijn, maar niets mocht toevallig aanvoelen. Kleine keuz
 
 Die bewustwording liep door het hele project heen.
 
-[[seo-als-polish-niet-als-startpunt]]
+[id="seo-als-polish-niet-als-startpunt"]
 == SEO als polish, niet als startpunt
 
 SEO kwam pas echt aan bod toen de structuur stabiel was. Niet als checklist, maar als een reeks verfijningen. Titelstructuren werden consistenter, meta descriptions kregen aandacht en social sharing werd explicieter uitgewerkt.
 
 Ook zaken die vaak vergeten worden, zoals favicons, sitemaps en canonical URLs, kregen hun plaats. Het waren geen spectaculaire wijzigingen, maar samen zorgden ze voor een site die serieuzer aanvoelt, zowel voor bezoekers als voor machines.
 
-[[samenwerken-met-ai-als-gesprek]]
+[id="samenwerken-met-ai-als-gesprek"]
 == Samenwerken met AI als gesprek
 
 Wat dit traject fundamenteel anders maakte dan eerdere herwerkingen, was de rol van AI. Niet als knop die code genereert, maar als een voortdurende gesprekspartner.
@@ -74,7 +74,7 @@ Het proces deed denken aan specification driven development, maar zonder formele
 
 AI hielp daarbij niet door altijd het juiste antwoord te geven, maar door te dwingen tot precisie. Vage vragen leverden vage antwoorden op. Heldere prompts maakten het probleem scherp.
 
-[[microprompts-als-werkritme]]
+[id="microprompts-als-werkritme"]
 == Microprompts als werkritme
 
 In plaats van grote, allesomvattende vragen werkte ik met kleine, afgebakende prompts. Eén component tegelijk. Eén probleem tegelijk. Soms zelfs één regel of één interactie.
@@ -83,7 +83,7 @@ Dat maakte het proces traag, maar beheersbaar. Elke wijziging bleef lokaal en om
 
 Opvallend was hoe vaak we terugkwamen op dingen die al af leken. Een layout die gisteren nog logisch voelde, kon vandaag plots wringen. Dan begon het gesprek opnieuw. Niet omdat AI iets fout had gedaan, maar omdat mijn eigen gevoel scherper werd.
 
-[[flaters-horen-erbij]]
+[id="flaters-horen-erbij"]
 == Flaters horen erbij
 
 Niet alles werkte meteen. Sommige oplossingen waren technisch correct, maar voelden visueel fout. Share buttons die perfect uitgelijnd waren, maar bleven storen. Een mobiele layout die responsive was, maar niet aangenaam om te gebruiken.
@@ -92,7 +92,7 @@ Soms draaide het proces in cirkels. Een wijziging loste één probleem op, maar 
 
 Wat hielp, was dat die flaters benoemd konden worden. Dit is het niet. Dit voelt geforceerd. Dit hebben we al eens geprobeerd. Die zinnen werden deel van het proces. AI onthield context, maar geen gevoel. Dat moest ik blijven expliciteren.
 
-[[geen-autopilot-wel-versnelling]]
+[id="geen-autopilot-wel-versnelling"]
 == Geen autopilot, wel versnelling
 
 De grootste les kwam pas op het einde. AI nam geen beslissingen weg, maar maakte ze zichtbaarder. Elke keuze moest nog altijd door mij gedragen worden. AI stelde voor, ik koos. Of ik koos bewust niet.
@@ -103,7 +103,7 @@ Misschien is dat wel de juiste manier om met AI te werken aan dit soort projecte
 
 En ja, soms ook gewoon mee vastloopt.
 
-[[wat-deze-migratie-mij-vooral-leerde]]
+[id="wat-deze-migratie-mij-vooral-leerde"]
 == Wat deze migratie mij vooral leerde
 
 Achteraf bekeken was de migratie van PaperMod naar een eigen theme geen technische oefening, maar een oefening in eigenaarschap. Het kostte meer tijd, maar leverde rust op.

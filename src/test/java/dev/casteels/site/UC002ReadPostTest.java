@@ -38,7 +38,7 @@ class UC002ReadPostTest {
     void explicitSectionAddresses() {
         for (Post post : POSTS) {
             String html = get(post.path());
-            for (String id : all("(?m)^\\[\\[([^]\\n]+)]]$", post.body())) {
+            for (String id : all("(?m)^\\[id=\"([^\"]+)\"]$", post.body())) {
                 assertThat(html).as(post.path() + "#" + id).contains("id=\"" + id + "\"");
             }
         }

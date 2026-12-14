@@ -20,7 +20,7 @@ In de eerste post van deze reeks ging het over de vorm van mijn homelab. In de t
 
 Dat is voor mij het stuk waar monitoring en alerting hun waarde bewijzen. Niet als verzameling mooie grafieken, maar als operationeel hulpmiddel. Ik wil snel kunnen zien of het systeem gezond is, waar het probleem zit en of ik meteen moet ingrijpen.
 
-[[niet-alles-hoeft-op-dezelfde-plaats-te-draaien]]
+[id="niet-alles-hoeft-op-dezelfde-plaats-te-draaien"]
 == Niet alles hoeft op dezelfde plaats te draaien
 
 De opzet van mijn monitoring volgt dezelfde logica als de rest van mijn homelab: splits verantwoordelijkheden op een manier die leesbaar blijft.
@@ -47,7 +47,7 @@ games   -> monitoring-agent -> Prometheus / Loki / Grafana / Alertmanager
 
 Ik vind die scheiding belangrijk omdat de taken ook echt anders zijn. Dicht bij de workloads wil ik iets klein en voorspelbaar. Op de centrale plek wil ik net query's, dashboards, probe-resultaten en meldingen samenbrengen.
 
-[[de-agentlaag-moet-klein-en-saai-blijven]]
+[id="de-agentlaag-moet-klein-en-saai-blijven"]
 == De agentlaag moet klein en saai blijven
 
 Per host draait die agentlaag met drie bekende bouwstenen:
@@ -66,7 +66,7 @@ Het voordeel daarvan is niet dat het exotisch is. Integendeel. Het is net nuttig
 
 Die keuze helpt ook bij herstel. Als ik een host opnieuw moet opbouwen, hoef ik de monitoringlaag daar niet opnieuw uit te vinden. Die blijft klein, herkenbaar en bijna overal gelijk.
 
-[[grafana-beantwoordt-voor-mij-twee-verschillende-vragen]]
+[id="grafana-beantwoordt-voor-mij-twee-verschillende-vragen"]
 == Grafana beantwoordt voor mij twee verschillende vragen
 
 Een van de nuttigste beslissingen in deze setup is dat ik niet alles in één groot dashboard probeer te proppen. Ik gebruik vooral twee homelab-dashboards in Grafana, en die hebben bewust een ander doel.
@@ -123,7 +123,7 @@ Het overzichtsdashboard helpt mij vooral om te scannen. Het operations-dashboard
 
 Dat klinkt als een klein verschil, maar in de praktijk scheelt het veel. Zeker in een homelab, waar je vaak maar een paar minuten hebt om iets snel te controleren.
 
-[[alerting-is-voor-mij-geen-vervanging-van-dashboards]]
+[id="alerting-is-voor-mij-geen-vervanging-van-dashboards"]
 == Alerting is voor mij geen vervanging van dashboards
 
 Naast Grafana draait er ook een Telegram-stroom via Alertmanager. Dat is voor mij geen tweede dashboard in chatvorm, maar gewoon de kortste weg tussen een afwijking en mijn aandacht.
@@ -150,7 +150,7 @@ Ik kies er ook bewust voor om die berichten na ongeveer een week automatisch te 
 TODO: screenshot toevoegen van Telegram alert; hiervoor waarschijnlijk bewust een alert laten triggeren
 ////
 
-[[probes-zijn-even-belangrijk-als-hostmetrics]]
+[id="probes-zijn-even-belangrijk-als-hostmetrics"]
 == Probes zijn even belangrijk als hostmetrics
 
 Wat ik onderweg ook geleerd heb, is dat alleen naar CPU, geheugen en containermetrics kijken niet genoeg is. Een service kan technisch draaien en toch voor een gebruiker stuk aanvoelen.

@@ -24,7 +24,7 @@ Daar loopt het vaak mis. Veel setups starten netjes met "alles in code", tot de 
 
 Dat is precies wat ik wilde vermijden.
 
-[[git-is-niet-de-plaats-voor-runtime-secrets]]
+[id="git-is-niet-de-plaats-voor-runtime-secrets"]
 == Git is niet de plaats voor runtime secrets
 
 Voor mij is dat ondertussen een vrij harde grens. Mijn repository bevat Compose-bestanden, versiepins, scripts en documentatie. Maar runtime secrets horen daar niet tussen.
@@ -80,7 +80,7 @@ Dat model klinkt misschien zwaarder dan gewoon "een `.env` ergens neerzetten", m
 
 SOPS heeft mij eerst geholpen om discipline op te bouwen. OpenBao past beter bij de richting waarin het systeem evolueert. Die volgorde is voor mij ook belangrijk: niet omdat iedereen exact diezelfde stap moet zetten, maar omdat ze toont dat je niet ineens een perfect secretmodel nodig hebt om al veel beter te doen dan losse plaintext bestanden.
 
-[[versies-in-git-secrets-elders]]
+[id="versies-in-git-secrets-elders"]
 == Versies in Git, secrets elders
 
 De nuttigste keuze in deze setup is waarschijnlijk dat ik versies en secrets echt uit elkaar trek. Welke tool daar precies achter zit, is minder belangrijk dan die grens consequent bewaken.
@@ -131,7 +131,7 @@ services:
 
 Wat je daarin mooi ziet, is dat niet alles dezelfde status heeft. De image en de versiepin mogen gewoon in Git staan. Een default admin user is ook niet zo spannend. Maar wachtwoorden en client secrets zijn duidelijk runtime-invoer. Die wil ik niet in de repo uitleggen als "later nog wel op te lossen", maar expliciet behandelen als iets dat van buiten Git moet komen.
 
-[[deployen-mag-geen-geheugentest-zijn]]
+[id="deployen-mag-geen-geheugentest-zijn"]
 == Deployen mag geen geheugentest zijn
 
 De tweede helft van het probleem is deployment. Secrets beter organiseren is nog geen oplossing als je daarna alleen nog kunt deployen met een reeks handmatige stappen die toevallig in jouw hoofd zitten.
@@ -158,7 +158,7 @@ Dat vermindert de kans dat een rollout afhankelijk wordt van impliciete kennis z
 
 Ook dat sluit weer aan op de eerste post: zodra Git je vertrekpunt is, wil je vermijden dat deployen toch stiekem terug een reeks losse geheugenstappen wordt.
 
-[[een-private-repo-mag-nog-altijd-deelbaar-aanvoelen]]
+[id="een-private-repo-mag-nog-altijd-deelbaar-aanvoelen"]
 == Een private repo mag nog altijd deelbaar aanvoelen
 
 Mijn doel is niet om deze repo publiek te maken. Ze is vandaag privé, en dat blijft ook zo. Wat ik wél belangrijk vind, is dat ik stukken ervan zonder veel stress kan tonen aan anderen. Een mapstructuur, een Compose-bestand, een deploymentscript, een stuk documentatie: dat moet ik kunnen delen of bespreken zonder eerst een halve veiligheidsaudit te doen.
@@ -181,7 +181,7 @@ Ik probeer daarom bewust het verschil te maken tussen:
 
 Dat verschil zit soms in kleine dingen. Een echte hostnaam, intern adres of specifieke token zegt meestal niets extra over het ontwerp, maar wel iets extra over mijn omgeving. Voor een blogpost is dat geen goede ruil.
 
-[[waarom-deze-scheiding-mij-rust-geeft]]
+[id="waarom-deze-scheiding-mij-rust-geeft"]
 == Waarom deze scheiding mij rust geeft
 
 De grootste winst is niet dat dit "veiliger klinkt". De grootste winst is dat mijn homelab consistenter aanvoelt. Als ik iets wil aanpassen, weet ik waar ik moet zijn. Als ik een reviewbare wijziging wil doen, hoort die in Git. Als ik een gevoelige waarde wil wijzigen, hoort die in de secret store. En als iets live moet gaan, loopt dat via een deploypad dat ik bewust kan volgen.

@@ -22,7 +22,7 @@ Toch bots ik telkens weer op dezelfde kern: mensen vooruit helpen zonder hun pla
 
 Dat is misschien wel de grootste overeenkomst tussen een team begeleiden en een groep animatoren opleiden. In beide contexten draait het niet om zelf het meeste te weten of het luidst aanwezig te zijn. Het draait om richting geven, veiligheid creëren en mensen sterker laten vertrekken dan ze binnenkwamen.
 
-[[verantwoordelijkheid-is-iets-anders-dan-controle]]
+[id="verantwoordelijkheid-is-iets-anders-dan-controle"]
 == Verantwoordelijkheid is iets anders dan controle
 
 In jeugdwerk werk je vaak met mensen die nog volop zoeken. Startende animatoren, jonge begeleiders, mensen die veel goesting hebben maar nog niet altijd het overzicht.
@@ -35,7 +35,7 @@ Verantwoordelijkheid geven betekent net dat je ruimte laat. Niet roekeloos, wel 
 
 In softwareteams werkt dat exact hetzelfde. Een tech lead die elk technisch detail zelf beslist, helpt misschien op korte termijn, maar maakt het team op termijn afhankelijk. Richting geven is nodig. Controle over alles willen houden meestal niet.
 
-[[rust-is-besmettelijk]]
+[id="rust-is-besmettelijk"]
 == Rust is besmettelijk
 
 Een groep voelt onmiddellijk aan of iemand nog overzicht heeft.
@@ -48,7 +48,7 @@ Dat herken ik sterk uit projectwerk. Ook daar zijn incidenten zelden het echte p
 
 Rust is geen karaktertrek. Het is een vorm van verantwoordelijkheid.
 
-[[feedback-werkt-alleen-als-er-vertrouwen-onder-zit]]
+[id="feedback-werkt-alleen-als-er-vertrouwen-onder-zit"]
 == Feedback werkt alleen als er vertrouwen onder zit
 
 In jeugdwerk geef je voortdurend feedback. Soms klein en praktisch, soms confronterender. Niet om iemand af te rekenen, wel om groei mogelijk te maken.
@@ -61,7 +61,7 @@ Die les neem ik elke dag mee in mijn werk. Code reviews, architectuurkeuzes, tea
 
 Goede feedback is dus niet alleen een kwestie van gelijk hebben. Het is ook een kwestie van draagvlak.
 
-[[niet-iedereen-moet-op-dezelfde-manier-groeien]]
+[id="niet-iedereen-moet-op-dezelfde-manier-groeien"]
 == Niet iedereen moet op dezelfde manier groeien
 
 Wat mij in jeugdwerk altijd is bijgebleven, is hoe verschillend mensen leren.
@@ -74,7 +74,7 @@ Ook in softwareteams werkt een uniforme stijl zelden goed. Niet elke developer h
 
 Dat is arbeidsintensiever. Maar ook veel effectiever.
 
-[[voorbereiding-geeft-vrijheid]]
+[id="voorbereiding-geeft-vrijheid"]
 == Voorbereiding geeft vrijheid
 
 Een goede cursus lijkt vaak spontaan. Maar meestal zit daar veel voorbereiding achter.
@@ -85,7 +85,7 @@ Dat principe pas ik ook toe in technische context. Architectuur, workshops, migr
 
 Improvisatie zonder fundament is meestal gewoon hopen dat het lukt.
 
-[[waarom-dit-voor-mij-belangrijk-blijft]]
+[id="waarom-dit-voor-mij-belangrijk-blijft"]
 == Waarom dit voor mij belangrijk blijft
 
 Jeugdwerk is voor mij geen los hobbyblok naast de rest van mijn leven. Het is een plek waar veel van mijn overtuigingen scherper worden.
