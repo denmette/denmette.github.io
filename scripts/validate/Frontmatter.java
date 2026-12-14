@@ -246,12 +246,17 @@ public class Frontmatter {
     /** A page outside the posts (Over mij, Privacy, Zoeken) has front matter with a title. */
     private void checkPages() throws IOException {
         List<Path> pages = new ArrayList<>();
-        for (Path file : list(root.resolve("content"), path -> path.toString().endsWith(".md"))) {
+        for (Path file : list(root.resolve("content"), path ->
+                path.toString().endsWith(".md") || path.toString().endsWith(".adoc"))) {
             pages.add(file);
         }
         for (Path folder : list(root.resolve("content"), Files::isDirectory)) {
-            if (!folder.getFileName().toString().equals("posts") && Files.exists(folder.resolve("index.md"))) {
-                pages.add(folder.resolve("index.md"));
+            if (!folder.getFileName().toString().equals("posts")) {
+                for (String name : List.of("index.md", "index.adoc")) {
+                    if (Files.exists(folder.resolve(name))) {
+                        pages.add(folder.resolve(name));
+                    }
+                }
             }
         }
         for (Path page : pages) {
@@ -453,7 +458,8 @@ public class Frontmatter {
             return List.of();
         }
         try (Stream<Path> folders = Files.list(section)) {
-            return folders.filter(Files::isDirectory).map(folder -> folder.resolve("index.md"))
+            return folders.filter(Files::isDirectory)
+                    .flatMap(folder -> Stream.of(folder.resolve("index.md"), folder.resolve("index.adoc")))
                     .filter(Files::exists).sorted().toList();
         }
     }

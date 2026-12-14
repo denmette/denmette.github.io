@@ -73,6 +73,17 @@ class UC007DuePostsTest {
     }
 
     @Test
+    @DisplayName("AsciiDoc posts obey the same draft, future and already-live publication rules")
+    void asciidocDuePosts() throws Exception {
+        try (var files = java.nio.file.Files.walk(site)) {
+            for (Path file : files.filter(p -> p.getFileName().toString().equals("index.md")).toList()) {
+                java.nio.file.Files.move(file, file.resolveSibling("index.adoc"));
+            }
+        }
+        duePosts();
+    }
+
+    @Test
     @DisplayName("A7: a post dated today that is not live is due; a live post, a future post and a draft are not")
     void duePosts() throws Exception {
         ScriptRunner.Result result = due();

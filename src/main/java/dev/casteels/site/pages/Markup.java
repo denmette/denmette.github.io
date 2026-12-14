@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 import io.quarkiverse.roq.frontmatter.runtime.model.Page;
 
 /**
- * Post-processing of a page's rendered Markdown:
+ * Post-processing of a page's rendered content:
  * <ul>
  * <li>a link to another site opens in a new tab and carries the external-link icon (UC-002 BR-006);</li>
  * <li>an image is offered in several widths with its size, lazily loaded (UC-002 BR-008); an image without alt text
@@ -37,7 +37,7 @@ final class Markup {
         }
         String done = typographer(html);
         // A code block can scroll sideways; tabindex lets a keyboard user reach and scroll it (UC-001 BR-006).
-        done = done.replace("<pre>", "<pre tabindex=\"0\">");
+        done = done.replaceAll("<pre(?![^>]*\\btabindex=)(?=[\\s>])", "<pre tabindex=\"0\"");
         done = NOTE.matcher(done).replaceAll(m -> Matcher.quoteReplacement(m.group(1) + m.group(2) + m.group(3)));
         done = LINK.matcher(done).replaceAll(m -> Matcher.quoteReplacement("<a href=\"" + m.group(1) + "\""
                 + m.group(2) + " class=\"inline-flex items-center gap-1\" target=\"_blank\" rel=\"noopener\">"

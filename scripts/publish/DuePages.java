@@ -70,10 +70,12 @@ public class DuePages {
         }
         List<Path> bundles;
         try (Stream<Path> folders = Files.list(section)) {
-            bundles = folders.filter(Files::isDirectory).filter(f -> Files.exists(f.resolve("index.md"))).toList();
+            bundles = folders.filter(Files::isDirectory)
+                    .flatMap(f -> Stream.of(f.resolve("index.md"), f.resolve("index.adoc")))
+                    .filter(Files::isRegularFile).toList();
         }
-        for (Path bundle : bundles) {
-            Path page = bundle.resolve("index.md");
+        for (Path page : bundles) {
+            Path bundle = page.getParent();
             Map<String, Object> fm;
             try {
                 fm = frontMatter(page);

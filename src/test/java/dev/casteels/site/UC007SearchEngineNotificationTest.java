@@ -120,6 +120,23 @@ class UC007SearchEngineNotificationTest {
     }
 
     @Test
+    @DisplayName("The Git fallback notifies a changed AsciiDoc post at its front matter slug")
+    void asciidocGitFallback() throws Exception {
+        Path markdown = repository.resolve(POST);
+        Path asciidoc = markdown.resolveSibling("index.adoc");
+        Files.move(markdown, asciidoc);
+        git("add", ".");
+        git("commit", "-qm", "convert to AsciiDoc");
+        before = git("rev-parse", "HEAD").out().strip();
+        Files.writeString(asciidoc, Files.readString(asciidoc) + "Updated prose.\n");
+        git("add", ".");
+        git("commit", "-qm", "edit AsciiDoc");
+        ScriptRunner.Result result = notify(Map.of());
+        assertThat(result.exitCode()).as(result.out() + result.err()).isZero();
+        assertThat(sent()).contains("https://casteels.dev/posts/202601-artikel/");
+    }
+
+    @Test
     @DisplayName("Step 8, BR-007: a page whose last change date moved, and a new page, are told; an unchanged one not")
     void changedAndNewPages() throws Exception {
         ScriptRunner.Result result = compare(

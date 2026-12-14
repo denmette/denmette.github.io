@@ -75,6 +75,16 @@ class UC007FrontMatterCheckTest {
     }
 
     @Test
+    @DisplayName("AsciiDoc posts receive the same required-field checks as Markdown")
+    void invalidAsciidocIsRejected() throws Exception {
+        Path markdown = site.resolve("content/posts/2026-01-01-eerste/index.md");
+        Files.move(markdown, markdown.resolveSibling("index.adoc"));
+        Path asciidoc = markdown.resolveSibling("index.adoc");
+        Files.writeString(asciidoc, Files.readString(asciidoc).replace("author: \"Maarten\"\n", ""));
+        fails("author");
+    }
+
+    @Test
     @DisplayName("Step 3: the released content passes without errors")
     void releasedContentPasses() throws Exception {
         ScriptRunner.Result result = ScriptRunner.jbang(Path.of("."), "validate/Frontmatter.java", "site");
