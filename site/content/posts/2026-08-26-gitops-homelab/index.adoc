@@ -24,7 +24,7 @@ Met GitOps bedoel ik hier niet een strak afgelijnde enterprise-aanpak, maar iets
 
 Tegelijk zit daar een spanningsveld in. Over een homelab schrijven is leuk en vaak ook nuttig voor anderen, maar je wilt niet per ongeluk je netwerkopzet, toegangsmodel of geheime saus publiceren. Dus ja, ik wil code tonen. Ik wil ook uitleggen hoe dingen in elkaar zitten. Maar niet elk detail hoort publiek op een blog.
 
-[[git-als-bron-van-waarheid-maar-niet-voor-alles]]
+[id="git-als-bron-van-waarheid-maar-niet-voor-alles"]
 == Git als bron van waarheid, maar niet voor alles
 
 Wat ik vooral uit deze aanpak haal, is rust. Mijn repository beschrijft welke hosts er zijn, welke services daarop draaien, hoe die services gegroepeerd zijn en welke versies ik vastpin. Die repository is dus geen kopie van wat er toevallig draait, maar een beschrijving van hoe het systeem bedoeld is.
@@ -57,7 +57,7 @@ Die keuze is misschien minder "slim" dan een grote abstractielaag, maar wel veel
 
 Wat *niet* in Git thuishoort, zijn runtime secrets. Wachtwoorden, tokens, private configuratiebestanden en omgevingsspecifieke waarden horen daar voor mij niet thuis. Git is in deze setup de bron van waarheid voor configuratie en versiebeheer, niet voor gevoelige inhoud.
 
-[[het-interessante-deel-zit-in-de-scheiding]]
+[id="het-interessante-deel-zit-in-de-scheiding"]
 == Het interessante deel zit in de scheiding
 
 Wat voor mij het verschil maakt, is niet dat alles "as code" staat. Dat doen veel setups. Het nuttige zit in de scheiding tussen drie soorten informatie:
@@ -80,7 +80,7 @@ OPENBAO_DIGEST=sha256:...
 
 Dat lijkt banaal, maar het helpt wel. Ik kan versie-updates reviewen zoals gewone codewijzigingen. En omdat die waarden apart staan van secrets, blijft ook duidelijk wat publiek of deelbaar is en wat niet.
 
-[[hergebruik-boven-magie]]
+[id="hergebruik-boven-magie"]
 == Hergebruik boven magie
 
 Een tweede keuze waar ik tevreden over ben, is dat terugkerende bouwstenen ook echt terugkerende bouwstenen zijn. Monitoring is daar een goed voorbeeld van. Elke host draait dezelfde basis voor metrics en logs, in plaats van vier bijna-gelijke varianten die langzaam uit elkaar groeien.
@@ -108,7 +108,7 @@ Hetzelfde geldt voor deployment. Ik probeer wijzigingen niet te behandelen als h
 
 Die woorden gebruik ik ook vrij letterlijk. _Provisionen_ is voor mij het moment waarop een host of dienst opnieuw de juiste configuratie krijgt. _Verifiëren_ is daarna controleren of die wijziging ook effectief gezond draait.
 
-[[privacy-is-ook-een-architectuurkeuze]]
+[id="privacy-is-ook-een-architectuurkeuze"]
 == Privacy is ook een architectuurkeuze
 
 Wanneer mensen een homelab delen, zie je vaak twee uitersten. Ofwel is het zo abstract dat je er niets concreets uit leert. Ofwel staat werkelijk alles online, inclusief domeinen, interne adressen en toegangspatronen.
@@ -131,7 +131,7 @@ Maar sommige details publiceer ik liever niet letterlijk:
 
 Dat betekent niet dat de uitleg minder eerlijk wordt. Het betekent alleen dat een blogpost geen pentest-voorbereiding hoeft te zijn.
 
-[[waarom-dit-voor-mij-werkt]]
+[id="waarom-dit-voor-mij-werkt"]
 == Waarom dit voor mij werkt
 
 De grootste winst zit niet in technologie om de technologie. Die zit in het feit dat mijn homelab leesbaarder geworden is. Ik kan sneller zien wat waar draait. Ik kan wijzigingen bewuster uitvoeren. En ik kan delen van de setup uitleggen zonder eerst heel mijn hoofd te legen over allerlei impliciete afspraken.

@@ -24,7 +24,7 @@ Ik werk als consultant en neem sollicitatiegesprekken af voor mijn werkgever. Da
 
 Door de jaren heen zijn mijn vragen en mijn aanpak veranderd. Wat gebleven is, is dat ik verder wil kijken dan de juiste antwoorden. Technische kennis doet ertoe. Maar aan de andere kant van de tafel zit iemand die ook probeert te begrijpen of dit een goede volgende stap is.
 
-[[wat-weet-iemand-en-wat-kan-die-nog-leren]]
+[id="wat-weet-iemand-en-wat-kan-die-nog-leren"]
 == Wat weet iemand, en wat kan die nog leren?
 
 Bij technische interviews stel ik vandaag nog altijd vragen over de SOLID-principes. Ook AI is erbij gekomen. Niet omdat iedereen op alles meteen een perfect antwoord moet hebben, maar omdat zulke onderwerpen iets kunnen vertellen over iemands kennis en hoe die naar softwareontwikkeling kijkt.
@@ -39,7 +39,7 @@ Een programmeertaal, een tool of een manier van werken kan iemand leren. Dat bet
 
 Voor mij zit daar een belangrijke afweging: niet alleen _kan iemand dit leren?_, maar ook _hoe snel is die groei nodig en welke ondersteuning kunnen wij als werkgever bieden?_ Groeimogelijkheden zien is waardevol, maar dan moeten we ook eerlijk zijn over wat we kunnen waarmaken.
 
-[[samenwerken-is-niet-hetzelfde-als-op-elkaar-lijken]]
+[id="samenwerken-is-niet-hetzelfde-als-op-elkaar-lijken"]
 == Samenwerken is niet hetzelfde als op elkaar lijken
 
 Naast de technische kant probeer ik te begrijpen hoe iemand samenwerkt. Hoe legt die een keuze uit? Wat gebeurt er wanneer we het niet eens zijn? Is er ruimte om vragen te stellen of toe te geven dat iets nog niet duidelijk is? Een gesprek toont daar maar een deel van. Dat blijft dus een inschatting.
@@ -48,7 +48,7 @@ Een goede samenwerking vraagt voor mij niet dat iedereen op elkaar lijkt. Versch
 
 Daarbij wil ik de aanwerving en een mogelijke klantopdracht uit elkaar houden. Bij een klant kunnen specifieke verwachtingen spelen over ervaring, zelfstandigheid of de samenwerking binnen een bestaand team. Dat moet in de context van die opdracht besproken worden. Mijn sollicitatiegesprek geeft geen volledig beeld van hoe iemand in elk mogelijk klantteam zal functioneren.
 
-[[een-inschatting-kan-verkeerd-zijn]]
+[id="een-inschatting-kan-verkeerd-zijn"]
 == Een inschatting kan verkeerd zijn
 
 Ik heb kandidaten verdedigd wanneer anderen twijfelden, en meegemaakt dat dat vertrouwen terecht bleek. Ik heb ook meegemaakt dat mijn inschatting niet klopte. Dan vind ik het belangrijk om dat toe te geven en mij te excuseren wanneer dat nodig is.
@@ -61,7 +61,7 @@ Na de aanwerving ben ik niet vanzelf bij elke volgende stap betrokken. Als ik la
 
 Daarom betekent _fail fast_ voor mij dat je twijfels en problemen vroeg bespreekt. Tijdens het sollicitatieproces wil ik vragen uitklaren die bepalend zijn voor mijn advies. En als later blijkt dat mijn inschatting verkeerd was, wil ik die kunnen herzien. Dat is ongemakkelijk wanneer ik eerder voor iemand gepleit heb, maar mijn eerdere overtuiging mag geen reden zijn om nieuwe signalen weg te duwen.
 
-[[een-afwijzing-zegt-niet-alles-over-jou]]
+[id="een-afwijzing-zegt-niet-alles-over-jou"]
 == Een afwijzing zegt niet alles over jou
 
 Een sollicitatiegesprek kan spannend zijn. Je maakt tijd vrij, bereidt je voor en probeert te tonen wat je kan. Misschien zie je jezelf al in die rol of hoop je dat dit de kans wordt om een volgende stap te zetten. Als interviewer voer ik een gesprek binnen mijn werkdag. Voor de persoon tegenover mij kan er veel meer van afhangen. Dat wil ik niet vergeten wanneer ik mijn beoordeling geef of een afwijzing bespreek.
@@ -72,7 +72,7 @@ Die redenen kunnen begrijpelijk zijn en toch hard aankomen. Iemand kan teleurges
 
 Als kandidaat kun je uit die feedback misschien iets meenemen. Een vaardigheid om verder te ontwikkelen, of een duidelijker beeld van het soort werk en de samenwerking die je zoekt. Maar een tekort voor deze rol op dit moment is geen volledig oordeel over wat je kan worden, laat staan over wie je bent. Als interviewer wil ik helder zijn over mijn beoordeling en tegelijk zorgvuldig blijven omgaan met de persoon die ze ontvangt.
 
-[[wat-ik-wil-meenemen-naar-het-volgende-gesprek]]
+[id="wat-ik-wil-meenemen-naar-het-volgende-gesprek"]
 == Wat ik wil meenemen naar het volgende gesprek
 
 Mijn vragen zullen blijven veranderen. De technologie ook. Maar ik wil blijven kijken naar wat iemand vandaag meebrengt, waar die persoon naartoe kan groeien en wat wij daar als werkgever tegenover kunnen zetten.

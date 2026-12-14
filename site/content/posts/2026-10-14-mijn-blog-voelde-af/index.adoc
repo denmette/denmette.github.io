@@ -42,7 +42,7 @@ image::images/wave-overview-post.png["WAVE-overlay op een blogpost met één err
 <figcaption><strong>Eerste scan</strong><span>De eerste scan gaf geen lange lijst aan fouten, maar wel genoeg signalen om de pagina gerichter te bekijken.</span></figcaption></figure>
 ++++
 
-[[je-merkt-pas-iets-als-je-echt-begint-te-kijken]]
+[id="je-merkt-pas-iets-als-je-echt-begint-te-kijken"]
 == Je merkt pas iets als je echt begint te kijken
 
 Het punt van zo'n audit is voor mij niet dat een tool het oordeel in jouw plaats velt. Het helpt vooral om preciezer te kijken.
@@ -55,7 +55,7 @@ Dat werkte voor mij vooral omdat het over echte pagina's ging, niet over een abs
 
 En net daar kruipen de fouten binnen.
 
-[[de-eerste-fout-was-bijna-gênant-klein]]
+[id="de-eerste-fout-was-bijna-gênant-klein"]
 == De eerste fout was bijna gênant klein
 
 Ze zat in mijn post-template.
@@ -76,7 +76,7 @@ image::images/wave-broken-aria.png["WAVE-paneel met een broken ARIA reference me
 <figcaption><strong>De enige echte fout</strong><span>De melding zelf was generiek, maar bleek te verwijzen naar een ontbrekende koppeling tussen het artikel en de posttitel.</span></figcaption></figure>
 ++++
 
-[[niet-elk-signaal-vraagt-dezelfde-reactie]]
+[id="niet-elk-signaal-vraagt-dezelfde-reactie"]
 == Niet elk signaal vraagt dezelfde reactie
 
 Een tweede les was dat je alerts niet allemaal op dezelfde hoop mag gooien.
@@ -112,7 +112,7 @@ In dezelfde ronde zat trouwens nog een tweede punt dat niet rechtstreeks uit de 
 
 Dat maakte vooral duidelijk dat een accessibility-tool helpt zoeken, maar niet alles zal vinden. Sommige fouten merk je pas wanneer je echt kijkt naar hoe een interface zich gedraagt terwijl iemand erdoor navigeert.
 
-[[headings-zijn-ook-structuur-niet-alleen-opmaak]]
+[id="headings-zijn-ook-structuur-niet-alleen-opmaak"]
 == Headings zijn ook structuur, niet alleen opmaak
 
 Nog zo'n punt dat niet spectaculair oogt, maar wel relevant is: een paar blogposts sprongen van een `h1` meteen naar `h3` of `h4`.
@@ -121,7 +121,7 @@ Visueel lijkt dat vaak geen ramp. De tekst staat er nog, de pagina blijft leesba
 
 Dat hebben we dus ook rechtgetrokken. Niet omdat een tool zegt dat elke pagina perfect hiërarchisch moet aanvoelen, maar omdat https://www.w3.org/WAI/tutorials/page-structure/headings/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202610-mijn-blog-voelde-af-tot-ik-er-op-toegankelijkheid-naar-keek[koppen meer doen dan tekst groter zetten]. Ze bepalen ook hoe een pagina gelezen en geïnterpreteerd wordt.
 
-[[mijn-dark-mode-was-blijkbaar-nog-niet-af]]
+[id="mijn-dark-mode-was-blijkbaar-nog-niet-af"]
 == Mijn dark mode was blijkbaar nog niet af
 
 Een ander punt zat in de comments.
@@ -132,7 +132,7 @@ Dat maakte voor mij nog eens duidelijk dat toegankelijkheid niet stopt aan je ei
 
 In theorie werkte het thema al. In de praktijk bleek de synchronisatie tussen de DOM-state en de iframe niet betrouwbaar genoeg. Ook dat was zo'n fout die je pas echt opmerkt zodra je de pagina als geheel bekijkt.
 
-[[wat-ik-nu-standaard-anders-aanpak]]
+[id="wat-ik-nu-standaard-anders-aanpak"]
 == Wat ik nu standaard anders aanpak
 
 De grootste winst van deze oefening zit voor mij niet in de losse fixes, maar in de regels die eruit zijn gekomen.
@@ -148,7 +148,7 @@ Voor nieuwe blogposts hanteer ik nu een kleine, praktische checklist:
 
 Dat is geen groot accessibility-programma. Gewoon een paar heldere afspraken die ervoor zorgen dat nieuwe content minder snel dezelfde fouten herhaalt.
 
-[[waarom-dit-toch-de-moeite-was]]
+[id="waarom-dit-toch-de-moeite-was"]
 == Waarom dit toch de moeite was
 
 Ik ben niet uit deze oefening gekomen met het gevoel dat https://casteels.dev[casteels.dev] plots "volledig toegankelijk" is. Zo werkt het niet. Toegankelijkheid is geen badge die je één keer haalt en daarna afvinkt.

@@ -16,14 +16,14 @@ cover:
 images: ["cover.webp"]
 ---
 
-[[mijn-zoektocht-naar-een-goede-notitietool]]
+[id="mijn-zoektocht-naar-een-goede-notitietool"]
 == Mijn zoektocht naar een goede notitietool
 
 Als iemand die altijd moeite heeft gehad met het bijhouden van notities en documentatie, heb ik jarenlang gezocht naar de juiste tool. Het begon met papieren notitieboekjes, maar die raakte ik kwijt of vergat ik bij te werken. Vervolgens probeerde ik digitale oplossingen zoals Evernote, Word-documenten, OneNote, en zelfs een Git-repository met Markdown- en tekstbestanden. Maar telkens liep ik tegen dezelfde problemen aan: of het was te omslachtig, te onoverzichtelijk, of het voelde simpelweg niet intuïtief aan.
 
 Geen enkele tool voelde als dé oplossing, tot ik https://obsidian.md/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202502-mijn-ervaring-met-obsidian-een-jaar-later[Obsidian] ontdekte. Een jaar geleden begon ik met het experimenteren en sindsdien is het mijn centrale plek geworden voor al mijn notities, meetings en documentatie. Wat eerst een poging was om eindelijk structuur aan te brengen, is nu een vast onderdeel van mijn workflow en dagelijkse routine.
 
-[[hoe-ik-obsidian-gebruik]]
+[id="hoe-ik-obsidian-gebruik"]
 == Hoe ik Obsidian gebruik
 
 Tegenwoordig gebruik ik Obsidian op verschillende manieren:
@@ -34,7 +34,7 @@ Tegenwoordig gebruik ik Obsidian op verschillende manieren:
 * *Graph view*: Door tags en links tussen pagina's kan ik visueel relaties zien tussen verschillende notities.
 * *Structuur met MOC’s*: Ik gebruik Maps of Content (MOCs) om overzicht te bewaren. Dit concept leerde ik via de video https://www.youtube.com/watch?v=AwRSTH72MYw&utm_source=casteels.dev&utm_medium=referral&utm_campaign=202502-mijn-ervaring-met-obsidian-een-jaar-later[_How I Use Maps Of Content (MOCs) // EP 5 Mastering Obsidian_] van FromSergio.
 
-[[mijn-favoriete-plugins]]
+[id="mijn-favoriete-plugins"]
 == Mijn favoriete plugins
 
 Een groot voordeel van Obsidian is de flexibiliteit door community-plugins. Deze gebruik ik dagelijks:
@@ -47,7 +47,7 @@ Een groot voordeel van Obsidian is de flexibiliteit door community-plugins. Deze
 
 Door de combinatie van deze plugins kan ik knoppen toevoegen aan pagina’s om snel bepaalde acties uit te voeren, zoals het loggen van een gesprek in een specifieke map.
 
-[[waarom-obsidian-voor-mij-werkt]]
+[id="waarom-obsidian-voor-mij-werkt"]
 == Waarom Obsidian voor mij werkt
 
 Wat me over de streep trok, is de eenvoud van Obsidian:
@@ -59,7 +59,7 @@ Wat me over de streep trok, is de eenvoud van Obsidian:
 
 Obsidian is voor mij een tool geworden die ik dagelijks gebruik, zowel professioneel als privé. Zelfs deze blogposts schrijf ik in Obsidian. De Markdown-weergave biedt structuur en context zonder dat het rommelig wordt.
 
-[[nog-ruimte-voor-verbetering]]
+[id="nog-ruimte-voor-verbetering"]
 == Nog ruimte voor verbetering
 
 Hoewel ik erg tevreden ben, zijn er nog dingen die ik wil optimaliseren:
@@ -68,7 +68,7 @@ Hoewel ik erg tevreden ben, zijn er nog dingen die ik wil optimaliseren:
 * *Betere zoek- en filteropties*: Hoewel Obsidian krachtige zoekmogelijkheden heeft, wil ik mijn workflows verbeteren door beter gebruik te maken van query’s en filters binnen Dataview.
 * *Meer automatiseringen*: Ik wil nog verder experimenteren met geautomatiseerde notities en dynamische content binnen mijn notities, bijvoorbeeld door het gebruik van templates en automatische tagging.
 
-[[alternatieve-tools]]
+[id="alternatieve-tools"]
 == Alternatieve tools
 
 Hoewel Obsidian mijn favoriete tool is, zijn er ook andere opties die voor bepaalde gebruikers interessant kunnen zijn:

@@ -36,7 +36,7 @@ Mooie woorden. Maar in de praktijk betekent Agile iets anders voor iedereen. Voo
 
 En toch, als je vandaag de dag vraagt wat Agile betekent, hoor je vaak een lijst https://scrumguides.org/download.html?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202501-agile-terug-naar-kern[Scrum]-terminologieën: sprints, story points, velocity, Scrum Masters en daily stand-ups. Agile is zo ver afgedreven van zijn oorspronkelijke idee dat het in veel organisaties niet meer lijkt op wat het ooit was.
 
-[[waarom-waterfall-heeft-gefaald]]
+[id="waarom-waterfall-heeft-gefaald"]
 == Waarom Waterfall heeft gefaald
 
 Laten we eerlijk zijn: Waterfall faalde grotendeels omdat het *uitgaat van perfecte voorspelbaarheid*. Alles wordt vastgelegd in een strak plan, maar zodra er wijzigingen nodig zijn, raakt het project in de knoop.
@@ -47,7 +47,7 @@ Waterfall zorgde voor lange feedbackloops en grote risico's. Als iets pas aan he
 
 Maar de oplossing die veel bedrijven omarmden – Scrum – heeft in veel gevallen *niet het probleem van Waterfall opgelost, maar het gewoon een nieuwe naam gegeven*.
 
-[[waarom-scrum-vaak-ook-faalt]]
+[id="waarom-scrum-vaak-ook-faalt"]
 == Waarom Scrum vaak ook faalt
 
 Scrum werd gepresenteerd als dé oplossing voor de starheid van Waterfall. Maar wat gebeurde er in de praktijk? Scrum werd een verzameling rigide regels en ceremonies:
@@ -65,12 +65,12 @@ ____
 
 Veel bedrijven hebben Agile omarmd, maar het doel uit het oog verloren. Agile ging niet over een vast proces volgen. Het ging over *leren, aanpassen en samenwerken*.
 
-[[wat-agile-écht-betekent]]
+[id="wat-agile-écht-betekent"]
 == Wat Agile écht betekent
 
 Agile is geen set van meetings en rollen, maar een manier van werken waarin het team centraal staat. Het gaat om *transparantie, samenwerking en continu verbeteren*.
 
-[[de-drie-kernprincipes-van-agile]]
+[id="de-drie-kernprincipes-van-agile"]
 === De drie kernprincipes van Agile:
 
 [arabic]
@@ -81,7 +81,7 @@ De beste software wordt gebouwd door teams die goed samenwerken en elkaar vertro
 . *Flexibiliteit en verantwoordelijkheid* +
 Verandering is de enige constante in softwareontwikkeling. Agile teams *omarmen* verandering in plaats van het te bestrijden.
 
-[[hoe-agile-voor-mij-werkt]]
+[id="hoe-agile-voor-mij-werkt"]
 == Hoe Agile voor mij werkt
 
 Als je Agile loskoppelt van Scrum en het terugbrengt naar de basis, zie je dat het vooral neerkomt op *effectieve samenwerking* en *technisch vakmanschap*.
@@ -93,7 +93,7 @@ Als je Agile loskoppelt van Scrum en het terugbrengt naar de basis, zie je dat h
 
 Een goed team wacht niet op een stand-up om een probleem te melden. Agile gaat over *continu* communiceren en samenwerken.
 
-[[agile-zonder-scrum]]
+[id="agile-zonder-scrum"]
 == Agile zonder Scrum?
 
 Veel bedrijven denken dat Agile en Scrum synoniemen zijn. Maar dat hoeft niet zo te zijn. Er zijn genoeg manieren om Agile te implementeren zonder vast te houden aan het Scrum-proces.
@@ -102,7 +102,7 @@ Alternatieven zoals *Kanban, https://agilealliance.org/glossary/xp/?utm_source=c
 
 Zelf geef ik de voorkeur aan een hybride aanpak, waarin teams zelf bepalen welke methoden voor hen werken. *De beste teams hebben geen Scrum Master nodig om te weten hoe ze moeten samenwerken. Ze nemen zelf verantwoordelijkheid.*
 
-[[inzichten-uit-clean-agile]]
+[id="inzichten-uit-clean-agile"]
 == Inzichten uit _Clean Agile_
 
 Robert C. Martin benadrukt dat Agile niet draait om snelheid, maar om vroegtijdig inzicht in problemen:
@@ -123,7 +123,7 @@ Agile draait niet om alles perfect doen. Het gaat om *balans vinden*: tussen kwa
 
 '''''
 
-[[conclusie-terug-naar-de-kern-van-agile]]
+[id="conclusie-terug-naar-de-kern-van-agile"]
 == Conclusie: Terug naar de kern van Agile
 
 Scrum heeft Agile niet per se verbeterd, maar het in veel gevallen vervangen door een nieuw proces. En zoals bij Waterfall is dat proces heilig geworden in plaats van de principes erachter.
