@@ -36,7 +36,8 @@ Zoeken werkt pas na een volledige build, want Pagefind indexeert de gebouwde sit
 
 ```sh
 ./mvnw verify quarkus:run -Dquarkus.roq.generator.batch=true   # tests, daarna de site in target/roq/
-npx pagefind --site target/roq                                 # de zoekindex
+npm ci                                                        # na Maven: Pagefind uit package-lock
+npm run pagefind                                              # de zoekindex
 ```
 
 Wat de pipeline daarna nog controleert, kan je lokaal ook draaien:

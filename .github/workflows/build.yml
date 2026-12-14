@@ -60,9 +60,6 @@ jobs:
           node-version: "24"
           cache: npm
 
-      - name: Install Pagefind
-        run: npm ci
-
       # Keep the Chromium binaries between runs. System packages are not cached:
       # the install step below must also run when this cache is restored.
       - name: Cache the Playwright browser
@@ -77,8 +74,13 @@ jobs:
       - name: Test and generate site with Roq
         run: ./mvnw -B verify quarkus:run -Dquarkus.roq.generator.batch=true
 
+      # Web Bundler manages node_modules during Maven; install Pagefind afterwards
+      # and invoke the local binary so npm cannot silently download another version.
+      - name: Install Pagefind
+        run: npm ci
+
       - name: Build the search index
-        run: npx pagefind --site target/roq
+        run: npm run pagefind
 
       # Use the Java project's Playwright version and install the Linux packages
       # it requires, rather than relying on whatever ubuntu-latest preinstalls.
