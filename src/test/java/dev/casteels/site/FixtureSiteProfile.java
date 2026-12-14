@@ -2,19 +2,52 @@ package dev.casteels.site;
 
 import io.quarkus.test.junit.QuarkusTestProfile;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.List;
+import java.util.Comparator;
 import java.util.Map;
 
-/**
- * A second site with the real templates: the content and data of src/test/fixture-site/, which hold the cases the
- * released content has no example of (more than one page of posts, a draft, a future post, an alias, a post without
- * summary, a tag without entry in the tag list...).
- */
+/** A complete Roq fixture site, assembled with the production templates and synthetic posts. */
 public class FixtureSiteProfile implements QuarkusTestProfile {
 
     @Override
     public Map<String, String> getConfigOverrides() {
-        return Map.of(
-                "site.content-dir", "src/test/fixture-site/content",
-                "quarkus.roq.data.dir", "src/test/fixture-site/data");
+        Path fixture = Path.of("target/fixture-site");
+        try {
+            if (Files.exists(fixture)) {
+                try (var files = Files.walk(fixture)) {
+                    for (Path file : files.sorted(Comparator.reverseOrder()).toList()) {
+                        Files.delete(file);
+                    }
+                }
+            }
+            for (String folder : List.of("templates", "static", "data")) {
+                copy(Path.of("site", folder), fixture.resolve(folder));
+            }
+            for (String page : List.of("404.html", "artikels.html", "index.html", "sitemap.xml", "tags/index.html")) {
+                copy(Path.of("site/content", page), fixture.resolve("content").resolve(page));
+            }
+            copy(Path.of("src/test/fixture-site"), fixture);
+        } catch (IOException e) {
+            throw new UncheckedIOException("Cannot assemble the fixture site", e);
+        }
+        return Map.of("quarkus.roq.dir", fixture.toString());
+    }
+
+    private static void copy(Path source, Path target) throws IOException {
+        if (Files.isRegularFile(source)) {
+            Files.createDirectories(target.getParent());
+            Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING);
+            return;
+        }
+        try (var files = Files.walk(source)) {
+            for (Path file : files.filter(Files::isRegularFile).toList()) {
+                copy(file, target.resolve(source.relativize(file)));
+            }
+        }
     }
 }

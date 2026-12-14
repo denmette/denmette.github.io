@@ -36,7 +36,7 @@ final class SiteSupport {
     record Root(Path content, Path data) {
     }
 
-    static final Root REAL = new Root(Path.of("content"), Path.of("data"));
+    static final Root REAL = new Root(Path.of("site/content"), Path.of("site/data"));
     /** The small second site of src/test/fixture-site/, see {@link FixtureSiteProfile}. */
     static final Root FIXTURE = new Root(Path.of("src/test/fixture-site/content"),
             Path.of("src/test/fixture-site/data"));

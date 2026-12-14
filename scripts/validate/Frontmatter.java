@@ -74,7 +74,7 @@ public class Frontmatter {
     }
 
     public static void main(String[] args) throws IOException {
-        Frontmatter check = new Frontmatter(Path.of(args.length > 0 ? args[0] : "."));
+        Frontmatter check = new Frontmatter(Path.of(args.length > 0 ? args[0] : "site"));
         check.run();
         System.exit(check.report.print());
     }

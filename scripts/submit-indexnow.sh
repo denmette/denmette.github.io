@@ -15,7 +15,7 @@
 #      sitemap lacks is new (a post whose date came, the content of a deploy
 #      that was skipped). An address that left the sitemap moved, and is now
 #      the redirect of an alias (UC-007 BR-005).
-#   2. Without a usable live sitemap: diffs `content/` between BEFORE_SHA and
+#   2. Without a usable live sitemap: diffs `site/content/` between BEFORE_SHA and
 #      AFTER_SHA (the commit the live site was built from and the current one)
 #      and maps each changed content file to the page Roq rendered for it in
 #      `target/roq/` (a post by its slug). A content file without output
@@ -276,9 +276,12 @@ else
     log "BEFORE_SHA (${BEFORE_SHA}) is not available locally - checkout probably used a shallow clone."
     log "No changed page can be found, rather than guessing what changed."
   else
-    CHANGED_FILES=$(git diff --name-only "$BEFORE_SHA" "$AFTER_SHA" -- content/ || true)
+    # Include the former root for deployments spanning the site/ relocation.
+    # Pure renames do not change what a reader sees at the published URL.
+    CHANGED_FILES=$(git diff --name-status -M "$BEFORE_SHA" "$AFTER_SHA" -- content/ site/content/ \
+      | awk -F '\t' '$1 != "R100" && $1 != "D" { print $NF }' || true)
     if [ -z "$CHANGED_FILES" ]; then
-      log "No changes under content/ since ${BEFORE_SHA:0:7}."
+      log "No changes under site/content/ since ${BEFORE_SHA:0:7}."
       log "(Layout, CSS, and other non-content changes are intentionally ignored.)"
     else
       log "Changed content files (${BEFORE_SHA:0:7}..${AFTER_SHA:0:7}):"
@@ -296,8 +299,8 @@ else
     case "$base" in
       index.md)
         url_path="$dir"
-        [ "$url_path" = "content" ] && url_path=""
-        url_path="${url_path#content/}"
+        [ "$url_path" = "site/content" ] && url_path=""
+        url_path="${url_path#site/content/}"
         case "$url_path" in
           posts/*)
             # A post is served at /posts/{slug}/, whatever its folder is called.
@@ -312,8 +315,8 @@ else
         ;;
       *.md|*.html)
         slug="${base%.*}"
-        url_path="${dir#content/}"
-        [ "$url_path" = "content" ] && url_path=""
+        url_path="${dir#site/content/}"
+        [ "$url_path" = "site/content" ] && url_path=""
         if [ -n "$url_path" ]; then
           url_path="${url_path}/${slug}"
         else

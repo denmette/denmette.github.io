@@ -74,7 +74,8 @@ final class VisibleChanges {
      */
     static Map<String, ZonedDateTime> read(Path siteDir) {
         try {
-            return new Reader(siteDir).run();
+            Path root = GitHistory.root(siteDir);
+            return GitHistory.relativeTo(siteDir, root, new Reader(root).run());
         } catch (IOException | RuntimeException noUsableHistory) {
             return Map.of();
         } catch (InterruptedException e) {

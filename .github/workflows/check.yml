@@ -59,4 +59,4 @@ jobs:
 
       # Editorial suggestions are advisory; front matter and URL checks still gate the build.
       - name: Review Dutch blog prose
-        run: vale --no-global --no-exit content/posts
+        run: vale --no-global --no-exit site/content/posts
