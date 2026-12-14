@@ -181,6 +181,5 @@ Markdown-code en Qute-tags worden overgeslagen; de tekst binnen een note blijft 
 In pull requests draait dit als aparte, adviserende job naast de verplichte build en de IndexNow-preview.
 De bestaande front matter-check blijft verantwoordelijk voor metadata, datums, slugs en adressen.
 
-De uitgebreidere [schrijfstijlgids](docs/blog-schrijfstijl.md) is afgeleid uit alle 20 posts en de pagina ‘Over mij’.
-Ze onderscheidt reflecties van technische uitleg en bewaart onder meer de Vlaamse woordkeuze, concrete afwegingen
-en het wisselende ritme. Vale controleert daarnaast enkele aangetroffen schrijfwijzen en nietszeggende linkteksten.
+De [schrijfstijlgids](docs/blog-schrijfstijl.md) bevat de praktische afspraken voor toon, opbouw, korte uitlegblokken
+en redactie. Bestaande posts en ‘Over mij’ blijven de referentie voor Maartens stem.
