@@ -44,7 +44,7 @@ Behoud titel, slug, cover en de persoonlijke walkthrough. Corrigeer gericht twee
 
 Voeg bij de download een korte gedateerde update toe over de aangescherpte instructies en de skill. Verzin daarbij geen nieuwe praktijkervaring. Werk `lastmod` pas bij wanneer die tekst echt wordt aangepast.
 
-Een eventuele vervolgpost heeft een ander onderwerp: van een groot instruction-bestand naar een herhaalbare review met een skill, bestaande projecttests en expliciete grenzen. Dat kan een praktisch vervolg zijn, maar vervangt bovenstaande correcties in de oorspronkelijke post niet. Er is nog geen nieuwe post geschreven en de bestaande post is inhoudelijk ongewijzigd.
+Een eventuele vervolgpost heeft een ander onderwerp: van een groot instruction-bestand naar een herhaalbare review met een skill, bestaande projecttests en expliciete grenzen. Dat kan een praktisch vervolg zijn, maar vervangt bovenstaande correcties in de oorspronkelijke post niet. Er staat nu een [concept voor de vervolgpost](blogpost-jsonld-herzien.md), met een voorbereide correctienoot voor de oorspronkelijke post. De bestaande post is inhoudelijk ongewijzigd; de noot komt er bij publicatie van het vervolg bij.
 
 ## Controle van de nieuwe werkwijze
 
@@ -61,3 +61,13 @@ Het instructiebestand en de skill zijn op deze beslissingen nagekeken. De JSON-v
 - [Google: algemene structured-dataregels](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
 - [Google: Article](https://developers.google.com/search/docs/appearance/structured-data/article)
 - [Google: afscheid van de sitelinks search box](https://developers.google.com/search/blog/2024/10/sitelinks-search-box)
+
+## Gepubliceerde bestanden
+
+De drie downloads zijn bewust afzonderlijke publieke gists:
+
+- [Oorspronkelijke instructies, historische versie](https://gist.github.com/denmette/b0cbcbbb644332024af8ece08de44663)
+- [Herziene instructies](https://gist.github.com/denmette/512d901748bd94713f6013f0fbf9b0ba)
+- [Herbruikbare skill](https://gist.github.com/denmette/d2de83c5b05f0d45c7d92a597fb9cfac)
+
+De oorspronkelijke gist is een snapshot van het bestand op `main` vóór deze herwerking. De twee nieuwe gists zijn publicatiekopieën van de bestanden onder `ai/`. Werk die bij een inhoudelijke wijziging bewust samen bij; er is geen automatische synchronisatie. Het bestaande raw-pad blijft beschikbaar om eerdere links te behouden.
