@@ -13,7 +13,8 @@ pnpm-debug.log*
 !.idea/runConfigurations
 *.iws
 
-# Local image-editor working files
+# Local cover candidates and image-editor working files
+/docs/visuals/candidates/
 *.pxd
 
 # Operating-system metadata

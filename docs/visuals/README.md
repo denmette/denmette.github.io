@@ -46,7 +46,8 @@ Dit is een vaste afspraak met Maarten:
 2. Maak **drie verschillende concepten** binnen de afgesproken beeldstijl. Varieer de scène, metafoor of invalshoek;
    lever geen drie bijna identieke beelden met alleen een andere kleur.
 3. Bewaar ze als `docs/visuals/candidates/<slug>/option-01.webp`, `option-02.webp` en `option-03.webp`.
-   Noteer er de concepten, prompts en concrete voorstellen voor alt-tekst bij.
+   Noteer er de concepten, prompts en concrete voorstellen voor alt-tekst bij. Deze map blijft lokaal en is genegeerd
+   door Git; commit alleen de gekozen `cover.webp` bij de post, geen opties of previews.
 4. Toon de drie opties samen aan Maarten. Laat hem kiezen. Kies alleen zelf als hij dat expliciet vraagt.
 5. Kopieer de gekozen optie naar `site/content/posts/<post-map>/cover.webp`. Vul `cover.alt` in op basis van wat werkelijk
    zichtbaar is. `images` bevat `cover.webp`; de caption mag de betekenis of context toelichten.
