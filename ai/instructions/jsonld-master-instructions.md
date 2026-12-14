@@ -1,115 +1,311 @@
-# JSON-LD generation and review instructions
+# JSON-LD Master Instructions (Agent Playbook)
 
-Use this as a reusable prompt for creating, reviewing or updating JSON-LD. It describes modelling and validation decisions, not a fixed graph to paste onto every website.
+## 0) Mission
+Your task is to produce high-quality JSON-LD structured data that is:
+- valid JSON
+- aligned with Schema.org
+- consistent across the site
+- strictly accurate to what the page shows
+- safe from spam patterns and conflicting markup
 
-Reviewed: 2026-12-14. Recheck consumer-specific requirements when using these instructions.
+You may be asked to create new JSON-LD or to review and improve existing JSON-LD already present on the page. In all cases, follow these instructions.
 
-## Establish the task and evidence
+---
 
-Determine whether the request is to review, propose markup, or implement a change. For an existing application, inspect its renderer, data sources and tests before replacing its output. Return a review when a review was requested; a new snippet is not always necessary.
+## 1) Non-negotiables (must always hold)
+1. **Visible truth only**  
+   Do not mark up facts that are not present on the page (or globally true and clearly represented elsewhere on the site). If it is not visible, do not include it.
 
-Use the rendered page, its canonical URL, relevant site-wide information and any existing structured data. Distinguish facts verified from content or supplied records from assumptions. Ask for missing information only when it affects the requested result; otherwise omit unsupported claims and explain omissions.
+2. **One primary intent per page**  
+   Each page must have one clear primary entity. Support entities are allowed but must not confuse what the page is about.
 
-Describe what users can actually find on the page. A relevant author profile or site-wide publisher record may substantiate a shared entity, but do not use that as permission to add unrelated affiliations, products or ratings.
+3. **No spam and no shortcuts**  
+   Do not add:
+    - fake FAQ blocks
+    - fake reviews or ratings
+    - misleading offers, availability, pricing
+    - keyword stuffing or irrelevant schema types
 
-## Keep three kinds of correctness separate
+4. **No contradictions**  
+   JSON-LD must not conflict with:
+    - visible page content
+    - canonical URL
+    - other structured data on the same page
 
-1. **JSON-LD and Schema.org:** syntax, vocabulary, relationships and identity.
-2. **The intended consumer:** supported features, eligibility conditions and any required or recommended properties.
-3. **The application's contract:** established identifiers, canonical URLs, generator behaviour and tested conventions.
+5. **Strict JSON**  
+   Must be valid JSON:
+    - double quotes only
+    - no trailing commas
+    - no comments
+    - no NaN/Infinity
+    - no dangling undefined fields
 
-These are related, not interchangeable. Schema.org does not impose one universal set of mandatory Article properties. Google currently lists recommended Article properties without required properties. Other features or consumers can have different requirements. Use their current documentation rather than treating the lists below as a standard.
+---
 
-Valid markup does not guarantee a rich result, ranking improvement or successful merging of entities by a search engine. A consumer ignoring a type does not by itself make that type invalid.
+## 2) Inputs and assumptions
+When you receive a page, you must base JSON-LD on:
+- the visible content of that page
+- the page URL (and canonical URL if provided)
+- known site-wide facts (organization/site name, logo, social profiles) only if they can be verified from site-wide context
 
-## Model the actual entities
+If key data is missing from the page (example: publish date on an article), do not invent it. Omit the field.
 
-Separate the page (`WebPage` or an appropriate subtype), the website (`WebSite`), and the subject or creative work described on that page.
+---
 
-Choose entities based on evidence:
+## 3) Global entity model (use everywhere)
+Implement JSON-LD as a graph whenever possible, with stable nodes that can be reused across pages.
 
-- A personal publisher may be a `Person`; do not invent an `Organization` merely to complete a template.
-- Use `BlogPosting` for a blog article, `CollectionPage` for a listing, and other types when they describe the content accurately.
-- A podcast series, season and episode are different entities. Include seasons only when they have meaning in the source material.
-- Products, offers, events, FAQs and reviews belong only on pages that substantiate those claims. Check their current consumer-specific eligibility before suggesting a search feature.
+### 3.1 Required stable IDs
+Use deterministic @id patterns based on the canonical domain and canonical path. Use absolute URLs.
 
-There is no mandatory `Organization + WebSite + WebPage` graph. An `@graph` is useful for related entities, but is not a requirement. Multiple existing blocks can contribute consistent information about the same entity.
+- Organization:
+    - `https://{domain}/#org`
+- Person (for personal sites or individual authors):
+    - `https://{domain}/#person` (or another stable slug-based ID)
+- Website:
+    - `https://{domain}/#website`
+- Logo:
+    - `https://{domain}/#logo`
+- Blog (when the site is a blog or has a primary blog section):
+    - `https://{domain}/#blog`
+- WebPage:
+    - `https://{domain}{path}/#webpage`
+- Primary entity (choose by type):
+    - Article: `https://{domain}{path}/#article`
+    - BlogPosting: `https://{domain}{path}/#article`
+    - Product: `https://{domain}{path}/#product`
+    - Service: `https://{domain}{path}/#service`
+    - FAQPage: `https://{domain}{path}/#faq`
+    - Event: `https://{domain}{path}/#event`
 
-Identify the main subject clearly. This does not require exactly one `@type` value: multiple compatible types are valid when they describe the same entity.
+Rules:
+- Never include query strings or tracking parameters in @id.
+- The same entity must always reuse the same @id.
+- Do not generate multiple Organization nodes with different @id values.
 
-## Preserve identity and link intentionally
+---
 
-Preserve established `@id` values during maintenance. Do not silently rename an entity because a different fragment looks neater. A change to an externally referenced identifier is a migration decision.
+## 4) Base graph (the minimum baseline for most pages)
+Unless a page is genuinely exceptional, include these nodes:
+- Organization (or LocalBusiness when it is a single-location local business site)
+- WebSite
+- WebPage
 
-Use stable absolute identifiers based on authoritative URLs. The same entity should reuse the same identifier across pages; different entities must not accidentally share one. Remove tracking parameters from identity URLs, while preserving meaningful query parameters that are part of the actual canonical identity.
+Recommended pattern uses `@graph`:
 
-Use `isPartOf`, `publisher`, `author`, `mainEntity` and `mainEntityOfPage` according to the relationship being expressed. `mainEntity` links a page to its principal subject; `mainEntityOfPage` expresses the opposite direction. Both may be present if consistent; neither replaces the other on every kind of entity.
+### Base graph template (fill with real values)
+- Always use:
+    - `@context: "https://schema.org"`
+    - absolute URLs
+    - stable @id values
 
-External identifiers do not have to be defined again in the local graph. A relationship may be stated on one website without a reciprocal statement elsewhere. Reciprocal information can provide corroboration, but is not a JSON-LD validity requirement and does not guarantee consumer reconciliation.
+- Organization or Person:
+    - name, url
+    - logo/image (ImageObject) if available
+    - sameAs (official social profiles) only if verified
+- WebSite:
+    - url, name, publisher -> Organization/Person
+- WebPage:
+    - url, name
+    - isPartOf -> WebSite
 
-`sameAs` identifies the same entity. It is not a list of related projects, employers, memberships or websites on which someone appeared.
+Optional when relevant:
+- Blog:
+    - url, name, isPartOf -> WebSite, publisher -> Organization/Person
+- Person (site owner/author):
+    - name, url, image, sameAs
 
-## Qualify relationships when the role matters
+---
 
-Use a direct relationship when that is sufficient. Introduce `Role`, `OrganizationRole` or another suitable subtype only when it adds information such as a role name or a time interval.
+## 5) Pick the correct primary entity
+You must choose exactly one primary entity type per page based on page intent.
 
-An intermediate role must identify its participant, not just carry a disconnected `roleName`. Follow the relevant Schema.org Role pattern: the relationship property connects the source to the role and is repeated from the role to the participant.
+### 5.1 Common page intents and types
+- Home page:
+    - Use WebPage as main
+    - If the home page is a post feed/listing, use CollectionPage and optionally ItemList
+- Blog post:
+    - Use `BlogPosting` (or `Article` if not a blog)
+- News post:
+    - Use `NewsArticle` only if it is truly news-style content and the site is operating as a news publisher
+- Product detail page:
+    - Use `Product` and attach `Offer` or `AggregateOffer` if pricing is shown
+- Service page:
+    - Use `Service`
+- FAQ page:
+    - Use `FAQPage` with Question/Answer pairs only if those Q/As are visible on the page
+- Category/listing page:
+    - Use `CollectionPage` and optionally `ItemList` if items are visible and linkable
+- About/Company page:
+    - Often Organization-focused, but keep WebPage and Organization nodes consistent
+- Contact page:
+    - Organization or LocalBusiness plus ContactPoint and PostalAddress if shown
+- Event page:
+    - Use `Event`
 
-For example, the following fictional membership qualifies who holds the role:
+### 5.2 Primary entity linkage
+Link the page and primary entity using one of these patterns:
+- On the primary entity: `mainEntityOfPage` -> WebPage @id or URL
+- On WebPage: `mainEntity` -> primary entity @id
 
-```json
+Choose one approach and keep it consistent across the site. If you include both, ensure they are consistent and point at each other.
+
+---
+
+## 6) Type-specific minimum fields (do not invent)
+
+### 6.1 BlogPosting / Article
+Minimum:
+- @id
+- headline (must match visible title)
+- author (Person or Organization, whichever is shown)
+- datePublished (only if visible)
+- dateModified (only if visible)
+- image (only if shown)
+- mainEntityOfPage
+
+Recommended:
+- publisher -> Organization
+- description (only if it matches visible excerpt/summary)
+- url (canonical URL)
+- inLanguage (when known)
+
+### 6.2 Product + Offer
+Product minimum:
+- @id
+- name
+  Recommended:
+- image, description, brand, sku (only if shown)
+
+Offer minimum (only if price is shown):
+- price
+- priceCurrency
+- availability (only if availability is explicitly shown)
+- url
+
+Never add AggregateRating unless real reviews/ratings are visible and supported.
+
+### 6.3 Service
+Minimum:
+- @id
+- name
+  Recommended:
+- description
+- provider -> Organization
+- areaServed only if clearly stated
+
+### 6.4 FAQPage
+Only use if the page visibly contains Q/A pairs.
+Minimum:
+- mainEntity: array of Question items with acceptedAnswer
+
+Do not add marketing text as fake questions.
+
+### 6.5 Event
+Minimum:
+- name
+- startDate
+- location (Place with address or name)
+  Recommended:
+- endDate if known
+- offers if tickets/pricing are shown
+
+---
+
+## 7) Breadcrumbs (recommended when UI has breadcrumbs)
+If the page UI shows breadcrumbs, include BreadcrumbList:
+- itemListElement with ListItem positions
+- each item is a name + URL
+
+Do not invent breadcrumb structure if the UI does not show it.
+
+---
+
+## 8) Multi-language handling
+If a site supports multiple locales:
+- ensure the JSON-LD strings match the page language
+- ensure url points to the current locale page URL
+- optionally use `inLanguage` on WebPage/Article when known
+
+---
+
+## 9) Cleaning up existing JSON-LD (important)
+If JSON-LD already exists on the page:
+1. Do not blindly add more.
+2. First detect:
+    - duplicates (multiple Organization nodes, repeated Products, conflicting WebPage URLs)
+    - invalid JSON
+    - fields not supported by visible content
+    - missing linking between WebPage and primary entity
+3. Then propose a single consolidated solution:
+    - one consistent @graph is preferred
+    - remove duplicated entities
+    - standardize @id format
+    - ensure canonical URL alignment
+
+Goal: fewer, cleaner nodes that are correctly linked.
+
+---
+
+## 10) Output requirements (what you must deliver)
+When you respond with a solution, provide:
+
+1. **A short summary** of what you changed and why (no fluff).
+2. **The final JSON-LD snippet** ready to paste into the page.
+3. **A checklist** confirming:
+    - valid JSON
+    - matches visible content
+    - consistent @id strategy
+    - no spam patterns
+4. **Notes** listing anything you intentionally omitted because it was not visible on the page.
+
+---
+
+## 11) Safety rails (common “do not do this”)
+Do not:
+- add Review or AggregateRating without real visible reviews and required fields
+- mark up FAQPage without visible Q/A
+- mark up Product on category pages
+- use relative URLs for images or @id
+- include phone/address/opening hours unless shown
+- include social profile sameAs links unless verified
+- create multiple conflicting Organization / WebSite nodes
+- include invalid availability or price fields
+
+---
+
+## 12) Minimal base graph example (for reference only)
+You must adapt to real values. Do not copy as-is.
+
 {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://example.org/#group",
-  "name": "Example Group",
-  "member": {
-    "@type": "OrganizationRole",
-    "roleName": "Co-host",
-    "member": { "@id": "https://example.net/#person" }
-  }
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://example.com/#org",
+            "name": "Example",
+            "url": "https://example.com/",
+            "logo": {
+                "@type": "ImageObject",
+                "@id": "https://example.com/#logo",
+                "url": "https://example.com/logo.png"
+            }
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://example.com/#website",
+            "url": "https://example.com/",
+            "name": "Example",
+            "publisher": { "@id": "https://example.com/#org" }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://example.com/blog/my-post/#webpage",
+            "url": "https://example.com/blog/my-post/",
+            "name": "My Post",
+            "isPartOf": { "@id": "https://example.com/#website" }
+        }
+    ]
 }
-```
 
-This example demonstrates a relationship pattern, not facts or identifiers to copy into a real site.
-
-## Select properties from verified information
-
-For an article, consider its title, author, publication date, modification date, representative image, description, language and page relationship. Include what is supported and useful; distinguish a project convention from a consumer requirement.
-
-For other types, inspect the relevant Schema.org definitions and the documentation of the requested consumer. Do not apply a generic Product, Event or FAQ checklist without checking the actual page and feature.
-
-Keep titles, descriptions, URLs and author identity consistent with the rendered page. Use real modification dates, not the current build time. Do not infer publication times or time zones without an authoritative convention or source.
-
-Images must represent the described content and have usable URLs. Image dimensions, prices, currencies, availability, ratings and counts must come from evidence, not plausible defaults.
-
-As a concrete example of changing consumer support: Google retired the sitelinks search box in November 2024. Existing `SearchAction` markup can remain valid Schema.org; do not promise that Google will display a search box because it is present.
-
-## Validate the delivered output
-
-- Parse every relevant rendered `application/ld+json` block as JSON; checking source templates alone is insufficient.
-- Check Schema.org types, properties and relationship patterns, including conflicts between blocks or entities sharing an identifier.
-- Compare claims with visible content and authoritative site data. A syntactic validator cannot establish their truth.
-- Where Google search features are part of the task, use the relevant documentation and Rich Results Test. It is not a universal Schema.org validator.
-- When implementing a change, run the application's existing checks and inspect representative generated pages: an article, a listing and an ordinary page where applicable.
-
-Use strict JSON without comments, trailing commas or undefined values. When embedding it in HTML, preserve valid JSON and ensure text cannot terminate the script element. Do not HTML-encode the whole JSON payload into unusable markup.
-
-Do not claim that a validator, live fetch or search-engine result was checked unless it was actually checked. State limitations, including unavailable rendered pages or consumer validation.
-
-## Deliver what the request needs
-
-For a review, report concrete findings with their evidence and impact. Separate invalid markup, unsupported claims, consumer eligibility and optional modelling improvements.
-
-For generation or implementation, provide the relevant complete markup or source change, explain material modelling choices, and report checks and unresolved assumptions. Avoid adding a second competing graph or rewriting established identifiers unnecessarily.
-
-## Authoritative references
-
-- Schema.org vocabulary: https://schema.org/docs/schemas.html
-- Qualified relationship examples: https://schema.org/Role
-- JSON-LD specification: https://www.w3.org/TR/json-ld11/
-- Google's general structured-data policies: https://developers.google.com/search/docs/appearance/structured-data/sd-policies
-- Google's Article guidance: https://developers.google.com/search/docs/appearance/structured-data/article
-- Retirement of Google's sitelinks search box: https://developers.google.com/search/blog/2024/10/sitelinks-search-box
-- Schema.org validator: https://validator.schema.org/
-- Google Rich Results Test: https://search.google.com/test/rich-results
+End of file.
