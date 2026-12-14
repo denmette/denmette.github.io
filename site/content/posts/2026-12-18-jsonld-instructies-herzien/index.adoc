@@ -1,0 +1,171 @@
+---
+title: "Mijn JSON-LD-instructies waren te stellig"
+description: "Met JSON-LD kan je informatie over mensen, artikelen en websites verbinden. Waarom ik dat nuttig blijf vinden en mijn instructies toch moest herzien."
+summary: "Op JCast ben ik host en auteur; beide beschrijvingen verwijzen naar mijn persoonsidentifier op casteels.dev. Aan die echte koppeling leg ik uit waarom JSON-LD nuttig is en wat ik aan mijn eerdere instructies heb verbeterd."
+author: "Maarten"
+date: 2026-12-18
+lastmod: 2026-12-18
+slug: "202612-jsonld-instructies-herzien"
+draft: false
+tags: ["webontwikkeling"]
+cover:
+  image: "cover.webp"
+  alt: "In een open notitieboek staan twee groene netwerkdiagrammen; een hand tekent rechts met een geel potlood en een vergrootglas ligt bij de vouw."
+images: ["cover.webp"]
+---
+
+Op mijn blog ben ik de auteur van artikelen. Op JCast ben ik een van de hosts, en schrijf ik ook mee aan de blog. Voor wie mij kent, is dat vanzelfsprekend dezelfde persoon. Software moet dat verband ergens uit kunnen halen.
+
+Daarom vind ik JSON-LD interessant. Je kan ermee beschrijven wie iemand is en hoe die persoon verbonden is met een artikel, een podcast of een organisatie. Die informatie hoeft niet binnen één website te blijven.
+
+In link:/posts/202601-jsonld-is-geen-seo-truc/[mijn vorige post] legde ik uit hoe ik dat had aangepakt. Ik deelde ook een instructiebestand waarmee een AI-assistent zulke beschrijvingen kon helpen opstellen. Bij het herbekijken bleek dat ik sommige keuzes voor mijn eigen website als algemene regels had opgeschreven. Dat heb ik nu rechtgezet.
+
+[.brief]
+.JSON-LD, kort uitgelegd
+****
+https://www.w3.org/TR/json-ld11/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien[JSON-LD] is een tekstformaat waarmee je gegevens en hun relaties voor software beschrijft. Schema.org levert daarvoor gedeelde begrippen, zoals een persoon (`Person`), een blogartikel (`BlogPosting`) en de auteur ervan (`author`). De letters LD staan voor Linked Data: gegevens die je met elkaar kan verbinden.
+****
+
+== Eén persoon, verschillende rollen
+
+Mijn site geeft mij als persoon een vaste identifier. Dat is een naam in de vorm van een URL, die andere websites kunnen hergebruiken. Mijn https://casteels.dev/#person-maarten-casteels[persoonsidentifier] verwijst in de data naar mij. Het stukje na `#` hoeft geen zichtbaar anker op de webpagina te zijn.
+
+.Mijn persoonsidentifier in JSON-LD
+[%collapsible]
+====
+Dit is het relevante deel van de persoonsbeschrijving op casteels.dev. De cijfers horen bij de toelichting, niet bij de JSON.
+
+[source,json]
+----
+{
+  "@context": "https://schema.org",
+  "@type": "Person", <1>
+  "@id": "https://casteels.dev/#person-maarten-casteels", <2>
+  "name": "Maarten Casteels"
+}
+----
+<1> Deze beschrijving gaat over een persoon.
+<2> Dit is de vaste identifier. Een andere beschrijving kan naar dezelfde persoon verwijzen door die waarde opnieuw te gebruiken.
+====
+
+Dat gebeurt al op JCast. Bij het artikel https://jcast.dev/blog/2026-01-11-ontstaan-van-jcast-dev/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien[Hoe we jcast.dev bouwden met Hugo, Terraform en AWS] staan Oumaima en ik als auteurs vermeld. In de JSON-LD staat bij mijn naam dezelfde identifier als op mijn eigen site.
+
+.Mijn auteurschap bij een JCast-artikel
+[%collapsible]
+====
+Dit fragment komt uit de JSON-LD van het artikel. Alleen de velden die hier relevant zijn en mijn vermelding in de auteurslijst staan hieronder; de andere auteur en overige velden zijn weggelaten.
+
+[source,json]
+----
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting", <1>
+  "@id": "https://jcast.dev/blog/2026-01-11-ontstaan-van-jcast-dev/#article",
+  "headline": "Hoe we jcast.dev bouwden met Hugo, Terraform en AWS",
+  "author": [ <2>
+    {
+      "@type": "Person",
+      "name": "Maarten Casteels",
+      "@id": "https://casteels.dev/#person-maarten-casteels" <3>
+    }
+  ]
+}
+----
+<1> JCast beschrijft hier een blogartikel, met een eigen identifier.
+<2> De auteurs staan in een lijst. Ik ben een van de auteurs van dit artikel.
+<3> Mijn identifier verwijst naar dezelfde persoon als op casteels.dev. De koppeling hangt dus niet alleen aan een overeenkomstige naam.
+====
+
+Op de https://jcast.dev/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien[JCast-homepage] krijgt diezelfde persoon een andere rol: host van de podcast. De identifier blijft gelijk; de relatie vertelt wat ik in die context doe.
+
+.Mijn hostrol bij JCast
+[%collapsible]
+====
+Dit is een verkort fragment van de podcastbeschrijving op de homepage. De andere hosts en overige velden zijn weggelaten.
+
+[source,json]
+----
+{
+  "@context": "https://schema.org",
+  "@type": "PodcastSeries", <1>
+  "@id": "https://jcast.dev#podcast-series",
+  "name": "JCast",
+  "actor": [
+    {
+      "@type": "Role",
+      "roleName": "host", <2>
+      "actor": {
+        "@type": "Person",
+        "name": "Maarten Casteels",
+        "@id": "https://casteels.dev/#person-maarten-casteels" <3>
+      }
+    }
+  ]
+}
+----
+<1> Dit beschrijft de podcast als geheel.
+<2> De rol geeft aan wat mijn bijdrage is.
+<3> De persoon binnen die rol krijgt opnieuw dezelfde identifier. Alleen een rolnaam zou nog niet vertellen wie de host is.
+====
+
+Een toepassing die deze gegevens leest, kan mijn eigen blog, mijn auteurschap op JCast en mijn rol bij de podcast aan dezelfde persoon verbinden. Ze hoeft dat verband niet alleen uit namen en lopende tekst af te leiden.
+
+Dat is voor mij de waarde van Linked Data: informatie krijgt een betekenis die ook buiten de oorspronkelijke pagina bruikbaar is. JSON-LD is een manier om die informatie te publiceren. Bij https://5stardata.info/en/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien[Linked Open Data] hoort ook een open licentie, zodat anderen weten dat ze de gegevens mogen hergebruiken.
+
+== Wat ik eerder te stellig had uitgelegd
+
+In mijn vorige post stelde ik een vaste combinatie van `Organization`, `WebSite` en `WebPage` voor als vertrekpunt. Die begrippen beschrijven een organisatie, een website en een afzonderlijke pagina. Voor mijn eigen inrichting was dat de gekozen structuur, maar een persoonlijke website heeft niet automatisch een organisatie nodig. Een persoon kan zelf de uitgever zijn.
+
+Mijn instructies hadden eerst moeten laten bekijken wat een website werkelijk beschrijft. Door de structuur vooraf vast te leggen, kon een AI-assistent onderdelen toevoegen waarvoor de inhoud geen aanleiding gaf.
+
+Ook de uitspraak dat een relatie pas werkt wanneer beide websites ze erkennen, klopte zo niet. JCast kan mijn identifier gebruiken om mij als auteur te vermelden, zonder dat mijn persoonlijke site een terugverwijzing naar dat artikel moet publiceren. Beide websites kunnen aanvullende informatie geven, maar wederzijdse publicatie is geen voorwaarde om die relatie te beschrijven.
+
+Dat betekent evenmin dat iedere zoekmachine alle verbanden automatisch samenbrengt. Wat ik kan doen, is ze duidelijk en consistent publiceren. Hoe een toepassing ze gebruikt, bepaalt die toepassing.
+
+== Wat de nieuwe instructies anders doen
+
+Het oorspronkelijke bestand stuurde te snel naar één vaste uitkomst: maak deze structuur en vul ze aan. Bij een bestaande website wil ik eerst weten wat er al staat en of dat klopt.
+
+Daarom heb ik de instructies herwerkt en er ook een skill van gemaakt. Een skill is een herbruikbare werkinstructie voor een AI-assistent. Deze helpt bij het opstellen én beoordelen van JSON-LD, ook voor andere websites.
+
+De nieuwe werkwijze begint bij de inhoud en de bestaande identifiers. Daarna komen drie vragen:
+
+. Kan software de gegevens correct lezen?
+. Kloppen de beschreven personen, rollen en relaties met de inhoud?
+. Zijn er aanvullende voorwaarden voor de toepassing die de gegevens gaat gebruiken?
+
+Die laatste vraag is bijvoorbeeld relevant wanneer je een bepaalde weergave in Google wil. De https://developers.google.com/search/docs/appearance/structured-data/article?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien[voorwaarden voor artikelmarkup] zijn iets anders dan de afspraken die ik voor mijn eigen blog maak. Die mogen niet ongemerkt algemene regels worden.
+
+Een opdracht aan de AI-assistent kan nu zijn:
+
+[quote]
+____
+Beoordeel de JSON-LD van deze pagina. Behoud bestaande identifiers, controleer of de relaties bij de inhoud passen en leg uit welke wijzigingen nodig zijn. Stel die eerst voor.
+____
+
+De skill neemt de controle niet over. Ik moet de uitkomst nog steeds nakijken. Een bestand dat technisch te lezen is, kan inhoudelijk een verkeerde relatie beschrijven. De bestaande beschrijvingen op mijn site zijn daarom ook niet zomaar vervangen door een nieuw voorbeeld.
+
+== Zelf gebruiken
+
+De drie bestanden staan apart, zodat duidelijk blijft welke versie je bekijkt:
+
+* https://gist.github.com/denmette/b0cbcbbb644332024af8ece08de44663[De oorspronkelijke instructies], als historische versie bij de vorige post. Gebruik die niet als actueel advies.
+* https://gist.github.com/denmette/512d901748bd94713f6013f0fbf9b0ba[De herziene instructies], voor wie een zelfstandig instructiebestand gebruikt.
+* https://gist.github.com/denmette/d2de83c5b05f0d45c7d92a597fb9cfac[De JSON-LD-reviewskill], voor een AI-assistent die met skills kan werken.
+
+.De skill installeren in Codex
+[%collapsible]
+====
+Lees eerst het bestand. Als de map nog niet bestaat, kan je de gist zo klonen:
+
+[source,shell]
+----
+git clone https://gist.github.com/d2de83c5b05f0d45c7d92a597fb9cfac.git ~/.codex/skills/jsonld-review
+----
+
+Andere agents kunnen een andere installatieplaats hebben. Het oude downloadpad van het instructiebestand blijft werken en bevat de herziene versie.
+====
+
+De koppeling met JCast laat voor mij goed zien waarom ik dit de moeite waard vind. Mijn naam staat op verschillende plekken, telkens met een andere bijdrage. Met dezelfde identifier kan ik daar een samenhangend verhaal van maken voor software die die informatie leest.
+
+Mijn instructies moeten helpen om dat zorgvuldig te beschrijven. Daarvoor moeten ze beginnen bij de werkelijke inhoud van een website, en ruimte laten voor een andere situatie dan de mijne.
