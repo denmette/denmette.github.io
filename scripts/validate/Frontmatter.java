@@ -80,6 +80,7 @@ public class Frontmatter {
     }
 
     void run() throws IOException {
+        checkContentFormat();
         tags = checkTagList();
         checkPosts();
         checkPages();
@@ -92,6 +93,27 @@ public class Frontmatter {
     // ------------------------------------------------------------------------------------------- data
 
     /** UC-003 BR-002: every tag has a title and a description for its page. */
+    /** UC-009 BR-001: narrative content has one supported authoring format. */
+    private void checkContentFormat() throws IOException {
+        Path content = root.resolve("content");
+        if (!Files.isDirectory(content)) {
+            return;
+        }
+        try (Stream<Path> files = Files.walk(content)) {
+            for (Path file : files.filter(Files::isRegularFile).sorted().toList()) {
+                String name = file.getFileName().toString().toLowerCase(java.util.Locale.ROOT);
+                if (name.matches(".*\\.(md|markdown|mdown|mkd|asciidoc|asc|rst)$")) {
+                    report.error(relative(file), "website text must use AsciiDoc (.adoc)");
+                }
+            }
+        }
+        for (Path folder : list(content.resolve("posts"), Files::isDirectory)) {
+            if (!Files.isRegularFile(folder.resolve("index.adoc"))) {
+                report.error(relative(folder), "a post bundle must contain index.adoc");
+            }
+        }
+    }
+
     private Set<String> checkTagList() throws IOException {
         Path file = root.resolve("data/tags.yml");
         if (!Files.exists(file)) {
@@ -247,16 +269,13 @@ public class Frontmatter {
     private void checkPages() throws IOException {
         List<Path> pages = new ArrayList<>();
         for (Path file : list(root.resolve("content"), path ->
-                path.toString().endsWith(".md") || path.toString().endsWith(".adoc"))) {
+                path.toString().endsWith(".adoc"))) {
             pages.add(file);
         }
         for (Path folder : list(root.resolve("content"), Files::isDirectory)) {
-            if (!folder.getFileName().toString().equals("posts")) {
-                for (String name : List.of("index.md", "index.adoc")) {
-                    if (Files.exists(folder.resolve(name))) {
-                        pages.add(folder.resolve(name));
-                    }
-                }
+            Path page = folder.resolve("index.adoc");
+            if (!folder.getFileName().toString().equals("posts") && Files.exists(page)) {
+                pages.add(page);
             }
         }
         for (Path page : pages) {
@@ -459,7 +478,7 @@ public class Frontmatter {
         }
         try (Stream<Path> folders = Files.list(section)) {
             return folders.filter(Files::isDirectory)
-                    .flatMap(folder -> Stream.of(folder.resolve("index.md"), folder.resolve("index.adoc")))
+                    .map(folder -> folder.resolve("index.adoc"))
                     .filter(Files::exists).sorted().toList();
         }
     }

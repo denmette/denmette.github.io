@@ -33,6 +33,18 @@ class UC002ReadPostTest {
     }
 
     @Test
+    @Tag("UC-009")
+    @DisplayName("UC-009 BR-002: explicit published section addresses survive AsciiDoc rendering")
+    void explicitSectionAddresses() {
+        for (Post post : POSTS) {
+            String html = get(post.path());
+            for (String id : all("(?m)^\\[\\[([^]\\n]+)]]$", post.body())) {
+                assertThat(html).as(post.path() + "#" + id).contains("id=\"" + id + "\"");
+            }
+        }
+    }
+
+    @Test
     @DisplayName("Step 2, BR-001, BR-002, A3: title, publication date, last change only when a day later, reading time from the words shown")
     void header() {
         for (Post post : POSTS) {
@@ -134,6 +146,7 @@ class UC002ReadPostTest {
 
     @Test
     @DisplayName("BR-008 and BR-010: every image of a post has a description, its size, and every width it names is served")
+    @Tag("UC-009")
     void imagesInEveryWidth() {
         int images = 0;
         for (Post post : POSTS) {

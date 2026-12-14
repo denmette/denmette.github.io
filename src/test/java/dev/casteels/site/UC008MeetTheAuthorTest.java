@@ -36,7 +36,7 @@ class UC008MeetTheAuthorTest {
     @DisplayName("Step 4: the privacy page explains what is stored and measured")
     void privacyPage() {
         String html = get("/privacy/");
-        assertThat(text(first("<h1[^>]*>(.*?)</h1>", html))).isEqualTo(frontMatter(REAL, "privacy/index.md")
+        assertThat(text(first("<h1[^>]*>(.*?)</h1>", html))).isEqualTo(frontMatter(REAL, "privacy/index.adoc")
                 .path("title").asText());
         assertThat(text(html)).containsIgnoringCase("cookie");
     }

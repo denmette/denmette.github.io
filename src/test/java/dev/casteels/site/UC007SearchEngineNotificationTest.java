@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DisplayName("UC-007 Publish Post: the notification of the Search Engine")
 class UC007SearchEngineNotificationTest {
 
-    private static final String POST = "site/content/posts/2026-01-02-artikel/index.md";
+    private static final String POST = "site/content/posts/2026-01-02-artikel/index.adoc";
 
     @TempDir
     Path repository;
@@ -121,13 +121,9 @@ class UC007SearchEngineNotificationTest {
 
     @Test
     @DisplayName("The Git fallback notifies a changed AsciiDoc post at its front matter slug")
+    @Tag("UC-009")
     void asciidocGitFallback() throws Exception {
-        Path markdown = repository.resolve(POST);
-        Path asciidoc = markdown.resolveSibling("index.adoc");
-        Files.move(markdown, asciidoc);
-        git("add", ".");
-        git("commit", "-qm", "convert to AsciiDoc");
-        before = git("rev-parse", "HEAD").out().strip();
+        Path asciidoc = repository.resolve(POST);
         Files.writeString(asciidoc, Files.readString(asciidoc) + "Updated prose.\n");
         git("add", ".");
         git("commit", "-qm", "edit AsciiDoc");

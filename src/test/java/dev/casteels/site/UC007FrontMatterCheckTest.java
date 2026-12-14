@@ -59,7 +59,7 @@ class UC007FrontMatterCheckTest {
     }
 
     private void post(String folder, String frontMatter) throws Exception {
-        write(site.resolve("content/posts/" + folder + "/index.md"), "---\n" + frontMatter + "---\n\nTekst.\n");
+        write(site.resolve("content/posts/" + folder + "/index.adoc"), "---\n" + frontMatter + "---\n\nTekst.\n");
         Files.copy(COVER, site.resolve("content/posts/" + folder + "/cover.webp"),
                 java.nio.file.StandardCopyOption.REPLACE_EXISTING);
     }
@@ -75,10 +75,39 @@ class UC007FrontMatterCheckTest {
     }
 
     @Test
-    @DisplayName("AsciiDoc posts receive the same required-field checks as Markdown")
+    @Tag("UC-009")
+    @DisplayName("UC-009 BR-001: AsciiDoc content passes while HTML templates and repository Markdown remain allowed")
+    void templateAndRepositoryDocumentationAreOutsideThePolicy() throws Exception {
+        write(site.resolve("content/dynamic.html"), "---\ntitle: Dynamic\n---\n<p>Template content.</p>");
+        write(site.resolve("README.md"), "# Repository documentation\n");
+        ScriptRunner.Result result = check();
+        assertThat(result.exitCode()).as(result.out()).isZero();
+        assertThat(result.out()).contains("0 error(s)");
+    }
+
+    @Test
+    @Tag("UC-009")
+    @DisplayName("UC-009 A1, BR-001: Markdown content is rejected, including nested draft content")
+    void markdownContentIsRejected() throws Exception {
+        write(site.resolve("content/nested/draft/index.md"), "---\ntitle: Draft\n---\nText.");
+        ScriptRunner.Result result = check();
+        assertThat(result.exitCode()).as(result.out()).isEqualTo(1);
+        assertThat(result.out()).contains("content/nested/draft/index.md", "website text must use AsciiDoc (.adoc)");
+    }
+
+    @Test
+    @Tag("UC-009")
+    @DisplayName("UC-009 A1, BR-001: a post without index.adoc is rejected")
+    void postWithoutAsciidocIsRejected() throws Exception {
+        Files.delete(site.resolve("content/posts/2026-01-01-eerste/index.adoc"));
+        fails("a post bundle must contain index.adoc");
+    }
+
+    @Test
+    @DisplayName("UC-009 BR-006: AsciiDoc posts receive all required-field checks")
+    @Tag("UC-009")
     void invalidAsciidocIsRejected() throws Exception {
-        Path markdown = site.resolve("content/posts/2026-01-01-eerste/index.md");
-        Files.move(markdown, markdown.resolveSibling("index.adoc"));
+        Path markdown = site.resolve("content/posts/2026-01-01-eerste/index.adoc");
         Path asciidoc = markdown.resolveSibling("index.adoc");
         Files.writeString(asciidoc, Files.readString(asciidoc).replace("author: \"Maarten\"\n", ""));
         fails("author");
@@ -180,7 +209,7 @@ class UC007FrontMatterCheckTest {
     @Test
     @DisplayName("A3: a Hugo shortcode left in the text stops the publication")
     void hugoShortcode() throws Exception {
-        write(site.resolve("content/posts/2026-01-01-eerste/index.md"),
+        write(site.resolve("content/posts/2026-01-01-eerste/index.adoc"),
                 "---\n" + frontMatter("202601-eerste") + "---\n\n{{< note title=\"x\" >}}y{{< /note >}}\n");
         fails("holds a Hugo shortcode");
     }

@@ -69,6 +69,7 @@ class FixtureEdgeCasesTest {
     @Test
     @Tag("UC-002")
     @DisplayName("AsciiDoc keeps its URL and metadata and renders collapsible, annotated code")
+    @Tag("UC-009")
     void asciidocPost() {
         Post post = post("2026-01-07-bijgewerkt");
         String html = get(post.path());
@@ -78,6 +79,22 @@ class FixtureEdgeCasesTest {
         assertThat(text(html)).contains("De gedeelde woordenschat.", "Dit beschrijft een persoon.");
         assertThat(html).contains("rel=\"canonical\" href=\"" + SITE + post.path() + "\"");
         assertThat(html).contains("BlogPosting");
+        var rendered = org.jsoup.Jsoup.parse(html);
+        assertThat(rendered.select(".prose script")).isEmpty();
+        assertThat(rendered.select(".prose pre code").last().wholeText().strip())
+                .isEqualTo("<script>alert(\"voorbeeld\")</script>");
+        var json = rendered.select("details pre code").first().clone();
+        json.select(".conum").remove();
+        String literal = json.wholeText().lines().map(String::stripTrailing)
+                .collect(java.util.stream.Collectors.joining("\n")).stripTrailing();
+        assertThat(literal).isEqualTo("""
+                {
+                  "@context": "https://schema.org",
+                  "@type": "Person",
+                  "name": "Voorbeeldpersoon"
+                }
+                """.stripTrailing());
+
     }
 
     @Test

@@ -32,7 +32,7 @@ https://www.w3.org/TR/json-ld11/?utm_source=casteels.dev&utm_medium=referral&utm
 
 Een gewone link brengt je naar een andere pagina. Met Linked Data kan je ook beschrijven wat het verband is: deze persoon schreef dit artikel, of deze aflevering hoort bij deze podcast.
 
-Daarvoor geef je iets een vaste identifier: een herkenningsadres. In mijn geval is `https://casteels.dev/#person-maarten-casteels` de identifier voor mij als persoon. Andere beschrijvingen kunnen naar diezelfde persoon verwijzen, ook vanaf een andere website. Een *graph* is het geheel van die beschreven dingen en hun verbindingen.
+Daarvoor geef je iets een vaste identifier: een herkenningsadres. Mijn site gebruikt https://casteels.dev/#person-maarten-casteels[mijn persoonsidentifier] als de waarde van `@id` bij mijn `Person`-beschrijving. Die identifier duidt mij aan, niet de webpagina waarop je mijn gegevens leest. Het stukje na `#` hoeft daarom geen zichtbaar anker op de pagina te zijn. Andere beschrijvingen kunnen dezelfde identifier gebruiken, ook vanaf een andere website. Een *graph* is het geheel van die beschreven dingen en hun verbindingen.
 
 Een toepassing die de gegevens leest, kan zo bijvoorbeeld artikelen en podcastoptredens bij dezelfde persoon samenbrengen. Ze hoeft dat verband dan niet alleen uit namen en lopende tekst af te leiden. Dat is een mogelijke toepassing; ik beweer niet dat iedere zoekmachine die koppeling automatisch maakt.
 
@@ -80,7 +80,7 @@ Dit is een vereenvoudigd voorbeeld met fictieve adressen, geen vervanging van de
 
 Wat ik had moeten vragen, was: welke entiteiten zijn hier werkelijk aanwezig en welke relaties helpen om deze pagina te beschrijven? Dan volgt de structuur uit de inhoud. Mijn oude instructies stuurden te snel naar een vooraf gekozen antwoord.
 
-Dat betekent overigens niet dat ik alle bestaande identifiers van deze site zomaar vervang. Ze worden al gebruikt door de code die de JSON-LD opbouwt — de renderer — en door de tests. Zo'n wijziging verdient een eigen afweging en een controle van de verwijzingen. Een generiek voorbeeld is geen migratieplan.
+Dat betekent overigens niet dat ik alle bestaande identifiers van deze site zomaar vervang. De code die de JSON-LD opbouwt heet de renderer. Die gebruikt deze identifiers, net als de tests. Zo'n wijziging verdient een eigen afweging en een controle van de verwijzingen. Een generiek voorbeeld is geen migratieplan.
 
 == Een relatie hoeft niet van twee kanten gepubliceerd te zijn
 

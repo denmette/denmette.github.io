@@ -16,14 +16,14 @@ cover:
 images: ["cover.webp"]
 ---
 
-Op papier lijken die werelden ver uit elkaar te liggen.
-Overdag werk ik als tech lead of architect in softwareteams. In mijn vrije tijd engageer ik mij in het jeugdwerk als instructeur bij <a href="https://www.topvakantie.be/vorming?utm_source=casteels.dev&amp;utm_medium=referral&amp;utm_campaign=202608-jeugdwerk-maakt-mij-betere-tech-lead" target="_blank" rel="noopener">Top Vakantie</a>.
+Op papier lijken die werelden ver uit elkaar te liggen. Overdag werk ik als tech lead of architect in softwareteams. In mijn vrije tijd engageer ik mij in het jeugdwerk als instructeur bij https://www.topvakantie.be/vorming?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202608-jeugdwerk-maakt-mij-betere-tech-lead[Top Vakantie].
 
 Toch bots ik telkens weer op dezelfde kern: mensen vooruit helpen zonder hun plaats in te nemen.
 
 Dat is misschien wel de grootste overeenkomst tussen een team begeleiden en een groep animatoren opleiden. In beide contexten draait het niet om zelf het meeste te weten of het luidst aanwezig te zijn. Het draait om richting geven, veiligheid creëren en mensen sterker laten vertrekken dan ze binnenkwamen.
 
-## Verantwoordelijkheid is iets anders dan controle
+[[verantwoordelijkheid-is-iets-anders-dan-controle]]
+== Verantwoordelijkheid is iets anders dan controle
 
 In jeugdwerk werk je vaak met mensen die nog volop zoeken. Startende animatoren, jonge begeleiders, mensen die veel goesting hebben maar nog niet altijd het overzicht.
 
@@ -35,7 +35,8 @@ Verantwoordelijkheid geven betekent net dat je ruimte laat. Niet roekeloos, wel 
 
 In softwareteams werkt dat exact hetzelfde. Een tech lead die elk technisch detail zelf beslist, helpt misschien op korte termijn, maar maakt het team op termijn afhankelijk. Richting geven is nodig. Controle over alles willen houden meestal niet.
 
-## Rust is besmettelijk
+[[rust-is-besmettelijk]]
+== Rust is besmettelijk
 
 Een groep voelt onmiddellijk aan of iemand nog overzicht heeft.
 
@@ -47,7 +48,8 @@ Dat herken ik sterk uit projectwerk. Ook daar zijn incidenten zelden het echte p
 
 Rust is geen karaktertrek. Het is een vorm van verantwoordelijkheid.
 
-## Feedback werkt alleen als er vertrouwen onder zit
+[[feedback-werkt-alleen-als-er-vertrouwen-onder-zit]]
+== Feedback werkt alleen als er vertrouwen onder zit
 
 In jeugdwerk geef je voortdurend feedback. Soms klein en praktisch, soms confronterender. Niet om iemand af te rekenen, wel om groei mogelijk te maken.
 
@@ -59,7 +61,8 @@ Die les neem ik elke dag mee in mijn werk. Code reviews, architectuurkeuzes, tea
 
 Goede feedback is dus niet alleen een kwestie van gelijk hebben. Het is ook een kwestie van draagvlak.
 
-## Niet iedereen moet op dezelfde manier groeien
+[[niet-iedereen-moet-op-dezelfde-manier-groeien]]
+== Niet iedereen moet op dezelfde manier groeien
 
 Wat mij in jeugdwerk altijd is bijgebleven, is hoe verschillend mensen leren.
 
@@ -71,7 +74,8 @@ Ook in softwareteams werkt een uniforme stijl zelden goed. Niet elke developer h
 
 Dat is arbeidsintensiever. Maar ook veel effectiever.
 
-## Voorbereiding geeft vrijheid
+[[voorbereiding-geeft-vrijheid]]
+== Voorbereiding geeft vrijheid
 
 Een goede cursus lijkt vaak spontaan. Maar meestal zit daar veel voorbereiding achter.
 
@@ -81,17 +85,17 @@ Dat principe pas ik ook toe in technische context. Architectuur, workshops, migr
 
 Improvisatie zonder fundament is meestal gewoon hopen dat het lukt.
 
-## Waarom dit voor mij belangrijk blijft
+[[waarom-dit-voor-mij-belangrijk-blijft]]
+== Waarom dit voor mij belangrijk blijft
 
 Jeugdwerk is voor mij geen los hobbyblok naast de rest van mijn leven. Het is een plek waar veel van mijn overtuigingen scherper worden.
 
-Ik leer er opnieuw dat leiderschap zelden spectaculair is.
-Vaak zit het in kleine dingen:
+Ik leer er opnieuw dat leiderschap zelden spectaculair is. Vaak zit het in kleine dingen:
 
-- duidelijk zijn zonder hard te worden
-- ingrijpen zonder over te nemen
-- feedback geven zonder iemand vast te zetten
-- verantwoordelijkheid dragen zonder jezelf centraal te plaatsen
+* duidelijk zijn zonder hard te worden
+* ingrijpen zonder over te nemen
+* feedback geven zonder iemand vast te zetten
+* verantwoordelijkheid dragen zonder jezelf centraal te plaatsen
 
 Dat zijn exact dezelfde dingen die ik in softwareteams probeer waar te maken.
 

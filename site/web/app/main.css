@@ -78,3 +78,24 @@
 .prose .sidebarblock.brief .title {
   @apply font-semibold text-slate-900 dark:text-slate-100;
 }
+
+/* AsciiDoc image macros keep responsive variants inside a semantic figure. */
+.prose .editorial-figure {
+  @apply my-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950/40;
+}
+
+.prose .editorial-figure img {
+  @apply m-0 block w-full rounded-none;
+}
+
+.prose .editorial-figure figcaption {
+  @apply m-0 border-t border-slate-200 bg-slate-50 px-5 py-4 text-sm leading-7 text-slate-600 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300;
+}
+
+.prose .editorial-figure figcaption strong {
+  @apply block font-semibold text-slate-900 dark:text-slate-100;
+}
+
+.prose .editorial-figure figcaption span {
+  @apply mt-1 block;
+}
