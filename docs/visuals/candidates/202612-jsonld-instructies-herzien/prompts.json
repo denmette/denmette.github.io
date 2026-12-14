@@ -1,0 +1,10 @@
+{
+  "purpose": "Editorial cover options for an honest correction of earlier JSON-LD advice",
+  "style": "Wide 1.905:1 quiet editorial illustration. Layered paper cutout shapes, subtle grain, warm eggshell #F0EADC background, moss #576238 and forest #1F2A1A, restrained mustard #FFD95D accents, soft shadows, central composition readable at thumbnail size. No readable text, code, screens, logos, watermarks, photorealism or glossy 3D.",
+  "concepts": [
+    "A person's hands carefully erase one unnecessary connecting line in a small arrangement of green paper entity shapes on a desk; the other useful connections stay intact. One small mustard-yellow eraser.",
+    "A compact reusable stencil lifted above three different green paper website cards; each card has a different simple arrangement of connected shapes, the stencil checks them without forcing identical layouts.",
+    "An open paper notebook with a connected green entity diagram on its left page, a person's hand uses a mustard-yellow pencil to draw a more modest clearer arrangement on the right page; a magnifying glass rests across the centre binding."
+  ],
+  "note": "Normalized descriptions of the generation prompts; no image selected."
+}
