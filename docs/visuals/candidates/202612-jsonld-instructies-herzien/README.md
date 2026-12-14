@@ -1,6 +1,6 @@
 # Coverkeuze — Mijn JSON-LD-instructies waren te stellig
 
-Nog niet gekozen. Gebruik geen van deze beelden als definitieve postcover zonder Maartens keuze.
+Maarten koos optie 3 (het open boek). Die staat als `cover.webp` bij de conceptpost.
 
 | Optie | Concept | Voorstel alt-tekst |
 |---|---|---|

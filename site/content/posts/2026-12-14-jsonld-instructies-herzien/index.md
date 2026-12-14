@@ -1,12 +1,17 @@
-# Concept — Mijn JSON-LD-instructies waren te stellig
-
-Voorgestelde slug: `202612-jsonld-instructies-herzien`  
-Onderwerp: `webontwikkeling`  
-Description: Bij het herbekijken van mijn JSON-LD-instructies bleken eigen keuzes algemene regels geworden. Wat ik corrigeer en hoe een herbruikbare skill daarbij helpt.  
-Summary: Een vaste basisgraph, wederzijdse relaties en verplichte velden: mijn eerdere uitleg was op punten te stellig. Ik leg uit wat verkeerd zat, wat bruikbaar blijft en waarom ik de instructies heb herwerkt tot een gerichte reviewskill.
-
-Dit is een redactioneel concept buiten de sitebuild. Publicatiedatum en cover worden na review gekozen. Verplaats de tekst dan naar `site/content/posts/` met volledige front matter; dit tijdelijke bestand kan daarna weg.
-
+---
+title: "Mijn JSON-LD-instructies waren te stellig"
+description: "Bij het herbekijken van mijn JSON-LD-instructies bleken eigen keuzes algemene regels geworden. Wat ik corrigeer en hoe een herbruikbare skill daarbij helpt."
+summary: "Een vaste basisgraph, wederzijdse relaties en verplichte velden: mijn eerdere uitleg was op punten te stellig. Ik leg uit wat verkeerd zat, wat bruikbaar blijft en waarom ik de instructies heb herwerkt tot een gerichte reviewskill."
+author: "Maarten"
+date: 2026-12-14
+lastmod: 2026-12-14
+slug: "202612-jsonld-instructies-herzien"
+draft: true
+tags: ["webontwikkeling"]
+cover:
+  image: "cover.webp"
+  alt: "In een open notitieboek staan twee groene netwerkdiagrammen; een hand tekent rechts met een geel potlood en een vergrootglas ligt bij de vouw."
+images: ["cover.webp"]
 ---
 
 Tijdens de cleanup van deze website kwam ik opnieuw bij mijn JSON-LD-instructiebestand terecht. Het bestand staat gelinkt in [mijn eerdere walkthrough over JSON-LD](/posts/202601-jsonld-is-geen-seo-truc/). De vraag was eenvoudig: zou ik met die instructies vandaag nog krijgen wat ik bedoelde?
@@ -98,11 +103,3 @@ Ik zou opnieuw beginnen met de entiteiten en hun relaties. Dat deel van de vorig
 Maar ik zou mijn eigen inrichting minder snel tot regel verheffen. Eerst bekijken wat de website werkelijk beschrijft. Dan vaststellen voor wie de data bedoeld is. En pas daarna bepalen welke structuur en controles daarbij passen.
 
 Dat is ook de belangrijkste verandering in de instructies: ze moeten helpen om een keuze te beoordelen, zonder het antwoord vooraf al vast te leggen.
-
----
-
-## Voorbereide correctienoot voor de oorspronkelijke post
-
-Pas bij publicatie van dit vervolg toevoegen, met de werkelijke publicatiedatum; behoud bestaande titel, slug en cover en werk `lastmod` bij:
-
-> **Update:** mijn uitleg over een vaste basisgraph en wederzijds gepubliceerde relaties was te stellig. Een persoonlijke website heeft niet automatisch een Organization nodig en een relatie kan geldig zijn zonder wederzijdse publicatie. In [de terugblik op mijn JSON-LD-instructies](/posts/202612-jsonld-instructies-herzien/) leg ik uit wat ik corrigeer en deel ik de herziene instructies en reviewskill.
