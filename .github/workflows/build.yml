@@ -64,14 +64,14 @@ jobs:
       - name: Install Pagefind
         run: npm ci
 
-      # The browser tests download Chromium on first use; Playwright keeps it here.
-      # Keyed on the Playwright version in pom.xml.
+      # Keep the Chromium binaries between runs. System packages are not cached:
+      # the install step below must also run when this cache is restored.
       - name: Cache the Playwright browser
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('pom.xml') }}
-          restore-keys: playwright-${{ runner.os }}-
+          key: playwright-${{ runner.os }}-chromium-${{ hashFiles('pom.xml') }}
+          restore-keys: playwright-${{ runner.os }}-chromium-
 
       # The tests generate the whole site once (any template error fails here);
       # the run step then writes the static site to target/roq/.
@@ -81,9 +81,22 @@ jobs:
       - name: Build the search index
         run: npx pagefind --site target/roq
 
+      # Use the Java project's Playwright version and install the Linux packages
+      # it requires, rather than relying on whatever ubuntu-latest preinstalls.
+      - name: Install Chromium and its system dependencies
+        run: >-
+          ./mvnw -B exec:java
+          -Dexec.mainClass=com.microsoft.playwright.CLI
+          -Dexec.classpathScope=test
+          -Dexec.args="install --with-deps chromium"
+
       # The finished site in a browser, served with the security policy of the
       # live site: search, comments, cookie consent and keyboard use.
       - name: Test the built site in a browser
+        env:
+          # Already installed above. Playwright.create() otherwise installs and
+          # validates Firefox and WebKit too, although these tests use Chromium.
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
         run: ./mvnw -B surefire:test -Dgroups=built-site -Dtests.excluded=
 
       - name: Verify image output
