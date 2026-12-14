@@ -20,16 +20,16 @@ Schrijf in Maartens stem: persoonlijk, helder, concreet en pragmatisch. Gebruik 
 - Gebruik concrete tussenkoppen. Lijsten helpen bij stappen, voorwaarden en vergelijkingen; doorlopende tekst draagt het verhaal.
 - Leg een onbekend begrip waar nodig uit in een compact uitlegblok, niet in een extra uitweiding:
 
-  In Markdown:
-
-  ```markdown
-  {#note title="Begrip, kort uitgelegd"}
+  ```asciidoc
+  [.brief]
+  .Begrip, kort uitgelegd
+  ****
   Een korte uitleg die nodig is om de rest te volgen, eventueel met een nuttige bronlink.
-  {/note}
+  ****
   ```
 
-- In AsciiDoc kan hetzelfde korte uitlegblok als sidebar met de rol `[.brief]`. Zet lange codevoorbeelden in een
-  benoemd `[%collapsible]`-blok en koppel de uitleg aan callouts (`<1>`, `<2>`). Laat de hoofdtekst zonder openen begrijpelijk blijven.
+- Zet lange codevoorbeelden in een benoemd `[%collapsible]`-blok en koppel de uitleg aan callouts (`<1>`, `<2>`).
+  Laat de hoofdtekst zonder openen begrijpelijk blijven.
 - Gebruik nadruk, vragen, humor en tegenstellingen bewust. Vermijd herhaling van dezelfde boodschap in andere woorden.
 - Eindig bij wat de ervaring verandert: een inzicht, volgende stap of echte vraag. Een vaste ‘Conclusie’ of oproep tot reactie hoeft niet.
 

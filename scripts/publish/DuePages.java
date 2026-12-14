@@ -68,13 +68,13 @@ public class DuePages {
         if (!Files.isDirectory(section)) {
             return due;
         }
-        List<Path> bundles;
+        List<Path> pages;
         try (Stream<Path> folders = Files.list(section)) {
-            bundles = folders.filter(Files::isDirectory)
-                    .flatMap(f -> Stream.of(f.resolve("index.md"), f.resolve("index.adoc")))
+            pages = folders.filter(Files::isDirectory)
+                    .map(f -> f.resolve("index.adoc"))
                     .filter(Files::isRegularFile).toList();
         }
-        for (Path page : bundles) {
+        for (Path page : pages) {
             Path bundle = page.getParent();
             Map<String, Object> fm;
             try {

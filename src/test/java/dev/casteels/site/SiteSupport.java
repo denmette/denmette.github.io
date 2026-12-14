@@ -111,7 +111,7 @@ final class SiteSupport {
 
     static List<Post> all(Root root) {
         try (Stream<Path> dirs = Files.list(root.content().resolve("posts"))) {
-            return dirs.filter(d -> Files.exists(d.resolve("index.md")) || Files.exists(d.resolve("index.adoc"))).sorted().map(d -> read(root, d)).toList();
+            return dirs.filter(d -> Files.exists(d.resolve("index.adoc"))).sorted().map(d -> read(root, d)).toList();
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
@@ -134,7 +134,7 @@ final class SiteSupport {
 
     private static Post read(Root root, Path dir) {
         try {
-            String[] parts = Files.readString(dir.resolve(Files.exists(dir.resolve("index.md")) ? "index.md" : "index.adoc")).split("(?m)^---\\s*$", 3);
+            String[] parts = Files.readString(dir.resolve("index.adoc")).split("(?m)^---\\s*$", 3);
             return new Post(root, dir.getFileName().toString(), yaml(parts[1]), parts[2]);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
@@ -154,7 +154,7 @@ final class SiteSupport {
         }
     }
 
-    /** The front matter of a page of content/, such as over-mij/index.md. */
+    /** The front matter of a page of content/, such as over-mij/index.adoc. */
     static JsonNode frontMatter(Root root, String file) {
         try {
             return yaml(Files.readString(root.content().resolve(file)).split("(?m)^---\\s*$", 3)[1]);

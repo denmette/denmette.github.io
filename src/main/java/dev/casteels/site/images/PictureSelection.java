@@ -34,8 +34,8 @@ class PictureSelection {
     @Inject
     Pictures pictures;
 
-    /** An image in the text of a post: Markdown, or the figure tag. */
-    private static final Pattern IMAGE_IN_TEXT = Pattern.compile("!\\[[^]]*]\\(([^)\\s]+)[^)]*\\)|\\{#figure\\b[^}]*?\\bsrc=\"([^\"]+)\"");
+    /** An image in the text of a post: an AsciiDoc image macro or the Roq figure tag. */
+    private static final Pattern IMAGE_IN_TEXT = Pattern.compile("image::?([^\\s\\[]+)\\[|\\{#figure\\b[^}]*?\\bsrc=\"([^\"]+)\"");
 
     @Produces
     @Singleton

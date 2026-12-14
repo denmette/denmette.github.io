@@ -58,7 +58,7 @@ DRY_RUN=true PREVIOUS_SITEMAP=target/live-sitemap.xml bash scripts/submit-indexn
 
 ## Structuur
 
-- `site/content/posts/<datum>-<naam>/index.md` of `index.adoc`: een post, met `cover.webp` ernaast
+- `site/content/posts/<datum>-<naam>/index.adoc`: een post, met `cover.webp` ernaast
 - `site/content/`: de andere pagina's (home, artikels, onderwerpen, over mij, zoeken, 404, sitemap)
 - `site/data/`: de onderwerpen (`tags.yml`), het menu en de instellingen van de blog
 - `site/templates/`: de layouts en partials (Qute)
@@ -121,8 +121,10 @@ GitHub Pages publiceert de root van die branch. De Roq-build en S3-deploy hebben
 
 - Front matter: `title`, `description`, `summary`, `author`, `date`, `lastmod`, `slug`, `draft`, `tags`, `cover`
   en `images`. `Frontmatter.java` controleert ze allemaal, ook of elk onderwerp in `site/data/tags.yml` staat.
-- Markdown en AsciiDoc kunnen naast elkaar bestaan. Gebruik per post één `index.md` of `index.adoc`, met dezelfde YAML-front matter.
-  Roqs Java AsciiDoc-plugin is vastgepind op de Roq-versie. Gebruik native `[%collapsible]`-blokken voor inklapbare voorbeelden
+- Alle blogposts en gewone tekstpagina’s gebruiken AsciiDoc (`.adoc`) met YAML-front matter. Markdown-site-inhoud wordt
+  door de bestaande front matter-check afgewezen, ook voor concepten. HTML-pagina’s voor Qute blijven templates;
+  repositorydocumentatie blijft Markdown. Dit is vastgelegd in [UC-009](docs/use_cases/UC-009-write-content-in-asciidoc.md).
+- Roqs Java AsciiDoc-plugin is vastgepind op de Roq-versie. Gebruik native `[%collapsible]`-blokken voor inklapbare voorbeelden
   en callouts (`<1>` met toelichting onder het codeblok). De JSON-LD-conceptpost bevat voorbeelden.
 - Het adres komt uit de `slug`: `/posts/<slug>/`. Verander je de slug van een gepubliceerde post, zet dan het oude adres
   in `aliases`, anders faalt de build.
@@ -180,9 +182,16 @@ vale --no-global site/content/posts
 De eigen regels in `.vale/styles/Casteels/` signaleren enkele Nederlandse vulzinnen en superlatieven uit de
 schrijfpersona. Bekijk een melding in haar context: een citaat of een bewuste formulering hoeft niet weg.
 Dit is geen volledige grammatica- of spellingcontrole. Er worden geen Engelse stijlpakketten gebruikt.
-Markdown-code en Qute-tags worden overgeslagen; de tekst binnen een note blijft controleerbaar.
+Codevoorbeelden worden overgeslagen; de tekst binnen een uitlegblok blijft controleerbaar.
 In pull requests draait dit als aparte, adviserende job naast de verplichte build en de IndexNow-preview.
 De bestaande front matter-check blijft verantwoordelijk voor metadata, datums, slugs en adressen.
 
 De [schrijfstijlgids](docs/blog-schrijfstijl.md) bevat de praktische afspraken voor toon, opbouw, korte uitlegblokken
 en redactie. Bestaande posts en ‘Over mij’ blijven de referentie voor Maartens stem.
+
+De usecases volgen het [AI Unified Process-format](https://github.com/AI-Unified-Process/marketplace/tree/main/aiup-core/skills/use-case-spec).
+Tests verwijzen met `@Tag("UC-009")` naar de scenario’s en regels voor AsciiDoc. Alleen die controles draaien:
+
+```sh
+TZ=Europe/Brussels ./mvnw test -Dgroups=UC-009
+```

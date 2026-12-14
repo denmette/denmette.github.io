@@ -22,11 +22,16 @@ Deze post werd later nog aangepast.
 [source,json]
 ----
 {
-  "@context": "https://schema.org", // <1>
-  "@type": "Person", // <2>
+  "@context": "https://schema.org", <1>
+  "@type": "Person", <2>
   "name": "Voorbeeldpersoon"
 }
 ----
 <1> De gedeelde woordenschat.
 <2> Dit beschrijft een persoon.
 ====
+
+[source,html]
+----
+<script>alert("voorbeeld")</script>
+----
