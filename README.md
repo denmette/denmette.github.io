@@ -5,12 +5,22 @@ De broncode en de inhoud van `https://casteels.dev`, de persoonlijke blog van Ma
 
 ## Wat je nodig hebt
 
-- Java 25 (Maven zit in de repo: `./mvnw`)
+- Temurin zoals vastgelegd in `.sdkmanrc` (Maven zit in de repo: `./mvnw`; bytecode blijft Java 25)
 - [JBang](https://www.jbang.dev) voor de controlescripts
 - Node.js en npm, alleen voor Pagefind (de zoekindex)
 - `bash`, `curl`, `jq` en `python3` voor de publicatiescripts
 
 ## Lokaal werken
+
+Met [SDKMAN](https://sdkman.io/usage/#env-command) gebruik je de vastgelegde Temurin-versie:
+
+```sh
+sdk env install
+sdk env
+```
+
+De build- en publicatieworkflows lezen hetzelfde `.sdkmanrc` via
+[`actions/setup-java`](https://github.com/actions/setup-java/blob/d1374f8ac74474200d16ef8ecee22c7ae7a51880/docs/advanced-usage.md#java-version-file).
 
 ```sh
 ./mvnw quarkus:dev

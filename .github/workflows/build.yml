@@ -29,13 +29,12 @@ jobs:
           # would date every such page at its one commit.
           fetch-depth: 0
 
-      # Java 25 for the build; JBang runs on it too. The Maven cache also keeps
+      # The same Temurin pin as local SDKMAN; JBang runs on it too. The Maven cache keeps
       # the dependencies the validation scripts declare in //DEPS.
       - name: Set up Java
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
-          distribution: temurin
-          java-version: "25"
+          java-version-file: .sdkmanrc
           cache: maven
 
       - name: Set up JBang
