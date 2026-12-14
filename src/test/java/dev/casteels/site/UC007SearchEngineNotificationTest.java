@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DisplayName("UC-007 Publish Post: the notification of the Search Engine")
 class UC007SearchEngineNotificationTest {
 
-    private static final String POST = "content/posts/2026-01-02-artikel/index.md";
+    private static final String POST = "site/content/posts/2026-01-02-artikel/index.md";
 
     @TempDir
     Path repository;
@@ -52,7 +52,7 @@ class UC007SearchEngineNotificationTest {
         // Temporary fixture commits must not depend on a personal signing agent.
         git("config", "commit.gpgsign", "false");
         write(repository.resolve(POST), "---\ntitle: a\nslug: \"202601-artikel\"\n---\n");
-        write(repository.resolve("templates/layout.html"), "layout 1");
+        write(repository.resolve("site/templates/layout.html"), "layout 1");
         git("add", ".");
         git("commit", "-q", "-m", "first");
         before = git("rev-parse", "HEAD").out().strip();
@@ -185,12 +185,26 @@ class UC007SearchEngineNotificationTest {
     @DisplayName("Step 8: without the live sitemap, a changed post is told at the address of its slug; a layout change tells nothing")
     void withoutLiveSitemapTheSlugCounts() throws Exception {
         write(repository.resolve(POST), "---\ntitle: a2\nslug: \"202601-artikel\"\n---\n");
-        write(repository.resolve("templates/layout.html"), "layout 2");
+        write(repository.resolve("site/templates/layout.html"), "layout 2");
         git("add", ".");
         git("commit", "-q", "-m", "change");
         ScriptRunner.Result result = notify(Map.of());
         assertThat(result.exitCode()).as(result.out()).isZero();
         assertThat(sent()).contains("https://casteels.dev/posts/202601-artikel/").doesNotContain("2026-01-02-artikel");
+    }
+
+    @Test
+    void pureSiteDirectoryMoveDoesNotNotify() throws Exception {
+        git("mv", "site/content", "content");
+        git("commit", "-q", "-m", "Legacy location");
+        before = git("rev-parse", "HEAD").out().strip();
+        git("mv", "content", "site/content");
+        git("commit", "-q", "-m", "Move site sources");
+
+        ScriptRunner.Result result = notify(Map.of());
+        assertThat(result.exitCode()).as(result.err()).isZero();
+        assertThat(sent()).isEmpty();
+        assertThat(result.out()).contains("No changes under site/content/");
     }
 
     @Test

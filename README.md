@@ -57,12 +57,13 @@ DRY_RUN=true PREVIOUS_SITEMAP=target/live-sitemap.xml bash scripts/submit-indexn
 
 ## Structuur
 
-- `content/posts/<datum>-<naam>/index.md`: een post, met `cover.webp` ernaast
-- `content/`: de andere pagina's (home, artikels, onderwerpen, over mij, zoeken, 404, sitemap)
-- `data/`: de onderwerpen (`tags.yml`), het menu en de instellingen van de blog
-- `templates/`: de layouts en partials (Qute)
-- `web/app/main.css`: Tailwind, gebundeld door de Web Bundler
-- `static/`: bestanden die ongewijzigd in de root van de site komen (favicons, `robots.txt`, IndexNow-sleutel)
+- `site/content/posts/<datum>-<naam>/index.md`: een post, met `cover.webp` ernaast
+- `site/content/`: de andere pagina's (home, artikels, onderwerpen, over mij, zoeken, 404, sitemap)
+- `site/data/`: de onderwerpen (`tags.yml`), het menu en de instellingen van de blog
+- `site/templates/`: de layouts en partials (Qute)
+- `site/web/app/main.css`: Tailwind, gebundeld door de Web Bundler
+- `site/static/`: bestanden die ongewijzigd in de root van de site komen (favicons, `robots.txt`, IndexNow-sleutel)
+- `src/main/resources/application.properties`: Quarkus-configuratie, inclusief de Roq-root `site/`
 - `src/main/java/`: wat de templates niet zelf kunnen: JSON-LD, afbeeldingen, leestijd, sitemapdatums
 - `src/test/`: de tests per use case, de vastgelegde live site (`resources/live/`) en een kleine testsite
   (`fixture-site/`) voor de randgevallen
@@ -104,7 +105,7 @@ TZ=Europe/Brussels ./mvnw test -Dtest=ArchitectureTest
 
 Een nieuwe rootmap moet een eigen verantwoordelijkheid hebben die niet in een bestaande map past.
 `target/` en `node_modules` zijn lokale buildoutput. `RepositoryHygieneTest` voorkomt dat deze output of
-oude Hugo-bronnen opnieuw worden ingecheckt; de controle draait mee met Maven, zonder extra CI-job.
+oude bronmappen buiten `site/` opnieuw worden ingecheckt; de controle draait mee met Maven, zonder extra CI-job.
 Verplichte hulpmiddelen ontbreken of falen? Dan falen ook de controles, in plaats van tests over te slaan.
 Git-fixtures maken uitsluitend lokale, ongetekende testcommits; ze gebruiken geen persoonlijke signing-agent.
 
@@ -117,7 +118,7 @@ GitHub Pages publiceert de root van die branch. De Roq-build en S3-deploy hebben
 ## Een post schrijven
 
 - Front matter: `title`, `description`, `summary`, `author`, `date`, `lastmod`, `slug`, `draft`, `tags`, `cover`
-  en `images`. `Frontmatter.java` controleert ze allemaal, ook of elk onderwerp in `data/tags.yml` staat.
+  en `images`. `Frontmatter.java` controleert ze allemaal, ook of elk onderwerp in `site/data/tags.yml` staat.
 - Het adres komt uit de `slug`: `/posts/<slug>/`. Verander je de slug van een gepubliceerde post, zet dan het oude adres
   in `aliases`, anders faalt de build.
 - Maak bij iedere nieuwe post drie verschillende coveropties in de afgesproken [beeldstijl](docs/visuals/README.md). Laat Maarten kiezen voordat de post publish-ready is.
@@ -168,7 +169,7 @@ issue van een post op zijn `og:title`.
 (bijvoorbeeld met `brew install vale`) en draai vanuit de root:
 
 ```sh
-vale --no-global content/posts
+vale --no-global site/content/posts
 ```
 
 De eigen regels in `.vale/styles/Casteels/` signaleren enkele Nederlandse vulzinnen en superlatieven uit de

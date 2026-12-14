@@ -19,7 +19,7 @@ Onderwerpen die nog openstaan voor latere posts.
 ## Reflectie
 
 - [ ] Sollicitatiegesprekken door de jaren heen: technische kennis, groei en de plaats van iemand in het team
-  Klaar voor publicatie: [Interviews door de jaren heen](../content/posts/2026-12-12-interviews-door-de-jaren-heen/index.md)
+  Klaar voor publicatie: [Interviews door de jaren heen](../site/content/posts/2026-12-12-interviews-door-de-jaren-heen/index.md)
   Onderwerpen: `reflectie`, `java`
 - [ ] Top Vakantie en mijn parcours als instructeur in het jeugdwerk
   Onderwerp: `reflectie`
@@ -35,6 +35,6 @@ Onderwerpen die nog openstaan voor latere posts.
 ## Al uitgewerkt
 
 - [x] Mijn GitOps-homelab: waarom ik mijn thuisomgeving beheer alsof het een echt platform is
-  Gepubliceerd als [Mijn GitOps homelab, zonder mijn hele thuisnetwerk op straat te leggen](/Users/macs/Coding/Personal/denmette.github.io/content/posts/2026-08-26-gitops-homelab/index.md)
+  Gepubliceerd als [Mijn GitOps homelab, zonder mijn hele thuisnetwerk op straat te leggen](/Users/macs/Coding/Personal/denmette.github.io/site/content/posts/2026-08-26-gitops-homelab/index.md)
 - [x] Wat jeugdwerk mij leerde over leiding geven, verantwoordelijkheid en mensen laten groeien
-  Gepubliceerd als [Waarom jeugdwerk mij beter maakt als tech lead](/Users/macs/Coding/Personal/denmette.github.io/content/posts/2026-08-06-jeugdwerk-maakt-mij-betere-tech-lead/index.md)
+  Gepubliceerd als [Waarom jeugdwerk mij beter maakt als tech lead](/Users/macs/Coding/Personal/denmette.github.io/site/content/posts/2026-08-06-jeugdwerk-maakt-mij-betere-tech-lead/index.md)

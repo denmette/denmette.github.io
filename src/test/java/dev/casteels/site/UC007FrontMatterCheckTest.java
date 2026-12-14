@@ -77,7 +77,7 @@ class UC007FrontMatterCheckTest {
     @Test
     @DisplayName("Step 3: the released content passes without errors")
     void releasedContentPasses() throws Exception {
-        ScriptRunner.Result result = ScriptRunner.jbang(Path.of("."), "validate/Frontmatter.java", ".");
+        ScriptRunner.Result result = ScriptRunner.jbang(Path.of("."), "validate/Frontmatter.java", "site");
         assertThat(result.out()).contains("0 error(s)");
         assertThat(result.exitCode()).as(result.out()).isZero();
     }

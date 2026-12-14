@@ -62,7 +62,7 @@ class UC007DuePostsTest {
     }
 
     private void post(String folder, String slug, LocalDate date, boolean draft) throws Exception {
-        write(site.resolve("content/posts/" + folder + "/index.md"),
+        write(site.resolve("site/content/posts/" + folder + "/index.md"),
                 "---\ntitle: x\nslug: \"" + slug + "\"\ndate: " + date + "\ndraft: " + draft + "\n---\n");
     }
 

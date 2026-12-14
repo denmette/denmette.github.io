@@ -13,12 +13,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 class RepositoryHygieneTest {
 
     @Test
-    void generatedOutputAndRetiredHugoSourcesAreNotTracked() throws Exception {
+    void generatedOutputAndRetiredSourceRootsAreNotTracked() throws Exception {
         var result = ScriptRunner.run(Path.of("."), Map.of(), List.of("git", "ls-files", "-z"));
         assertThat(result.exitCode()).as("git ls-files: %s", result.err()).isZero();
 
         var generatedOrRetiredDirectories = List.of("target/", "node_modules/", "public/", "resources/_gen/",
-                "old/", "themes/", "archetypes/", "layouts/");
+                "old/", "themes/", "archetypes/", "layouts/", "content/", "data/", "templates/", "static/", "web/", "config/");
         var retiredFiles = Set.of("hugo.toml", "hugo.yaml", "hugo.yml", "hugo_stats.json", ".hugo_build.lock");
         var unwanted = Arrays.stream(result.out().split("\\x00"))
                 .filter(path -> retiredFiles.contains(path)
@@ -26,7 +26,7 @@ class RepositoryHygieneTest {
                 .toList();
 
         assertThat(unwanted)
-                .as("Do not track generated output or retired Hugo sources; the domain redirect belongs on gh-pages")
+                .as("Website sources belong in site/, configuration in src/main/resources, and the redirect on gh-pages; do not track generated output")
                 .isEmpty();
     }
 }

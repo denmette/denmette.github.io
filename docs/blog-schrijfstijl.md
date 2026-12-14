@@ -96,14 +96,14 @@ geen Engelse stijlgids en geen automatische herschrijving.
 
 ## Referentieposts
 
-- [Herschrijven](../content/posts/2025-04-02-herschrijven-is-geen-oplossing/index.md): herkenbare aanleiding, technische ervaring en een haalbare vervolgstap.
-- [JCast](../content/posts/2025-05-16-the-story-behind-jcast/index.md): gesprek, Vlaamse kleur en relativering.
-- [TDD](../content/posts/2025-02-10-tdd-waarom-is-het-nog-relevant/index.md): overtuiging met zelfkritiek; ook concrete correctiekansen.
-- [Obsidian](../content/posts/2025-02-06-mijn-ervaring-met-obsidian-een-jaar-later/index.md): gereedschap, beperkingen en een uitnodiging aan de lezer.
-- [JSON+LD](../content/posts/2026-01-07-jsonld/index.md): een gewijzigd inzicht uitgewerkt met code en precieze verschillen.
-- [Monitoring](../content/posts/2026-09-23-monitoring-en-alerting-in-mijn-homelab/index.md): technische keuzes gekoppeld aan dagelijks gebruik.
-- [Toegankelijkheid](../content/posts/2026-10-14-mijn-blog-voelde-af/index.md): concrete fouten en bewust verschillende reacties.
-- [Interviews](../content/posts/2026-12-12-interviews-door-de-jaren-heen/index.md): mensgerichte afwegingen, zonder eigen vergissingen weg te poetsen.
+- [Herschrijven](../site/content/posts/2025-04-02-herschrijven-is-geen-oplossing/index.md): herkenbare aanleiding, technische ervaring en een haalbare vervolgstap.
+- [JCast](../site/content/posts/2025-05-16-the-story-behind-jcast/index.md): gesprek, Vlaamse kleur en relativering.
+- [TDD](../site/content/posts/2025-02-10-tdd-waarom-is-het-nog-relevant/index.md): overtuiging met zelfkritiek; ook concrete correctiekansen.
+- [Obsidian](../site/content/posts/2025-02-06-mijn-ervaring-met-obsidian-een-jaar-later/index.md): gereedschap, beperkingen en een uitnodiging aan de lezer.
+- [JSON+LD](../site/content/posts/2026-01-07-jsonld/index.md): een gewijzigd inzicht uitgewerkt met code en precieze verschillen.
+- [Monitoring](../site/content/posts/2026-09-23-monitoring-en-alerting-in-mijn-homelab/index.md): technische keuzes gekoppeld aan dagelijks gebruik.
+- [Toegankelijkheid](../site/content/posts/2026-10-14-mijn-blog-voelde-af/index.md): concrete fouten en bewust verschillende reacties.
+- [Interviews](../site/content/posts/2026-12-12-interviews-door-de-jaren-heen/index.md): mensgerichte afwegingen, zonder eigen vergissingen weg te poetsen.
 
 ## Covers bij nieuwe posts
 

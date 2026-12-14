@@ -2,7 +2,7 @@
 
 De covers volgen één beeldstijl: rustige redactionele illustraties in de kleuren van de blog. Maarten heeft de
 drie eerste voorbeelden goedgekeurd en gevraagd die richting op alle 20 bestaande posts toe te passen, inclusief
-het concept. De twintig covers staan in `content/posts/`; het uitrolmanifest hieronder bewaart hun herkomst.
+het concept. De twintig covers staan in `site/content/posts/`; het uitrolmanifest hieronder bewaart hun herkomst.
 
 ![Overzicht van alle 20 covers in de gedeelde beeldstijl](all-covers.png)
 
@@ -26,7 +26,7 @@ hoeft daarom geen scène met mensen te krijgen. Een persoonlijke reflectie hoeft
 - Mensen mogen menselijk en verschillend zijn. Geen standaardfiguur die in elk verhaal dezelfde auteur moet voorstellen.
 - Decoratie ondersteunt het onderwerp. Planten, koffiekoppen, laptops en achtergrondbogen zijn geen verplichte vaste set.
 
-De richtkleuren komen uit `web/app/main.css`:
+De richtkleuren komen uit `site/web/app/main.css`:
 
 | Rol | Kleur |
 |---|---|
@@ -48,7 +48,7 @@ Dit is een vaste afspraak met Maarten:
 3. Bewaar ze als `docs/visuals/candidates/<slug>/option-01.webp`, `option-02.webp` en `option-03.webp`.
    Noteer er de concepten, prompts en concrete voorstellen voor alt-tekst bij.
 4. Toon de drie opties samen aan Maarten. Laat hem kiezen. Kies alleen zelf als hij dat expliciet vraagt.
-5. Kopieer de gekozen optie naar `content/posts/<post-map>/cover.webp`. Vul `cover.alt` in op basis van wat werkelijk
+5. Kopieer de gekozen optie naar `site/content/posts/<post-map>/cover.webp`. Vul `cover.alt` in op basis van wat werkelijk
    zichtbaar is. `images` bevat `cover.webp`; de caption mag de betekenis of context toelichten.
 6. Controleer formaat, uitsnede, leesbaarheid op klein formaat, visuele fouten en front matter. Een post is pas
    klaar voor publicatie wanneer ook de coverkeuze gemaakt is.

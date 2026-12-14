@@ -4,14 +4,9 @@ import dev.casteels.site.posts.Posts;
 import dev.casteels.site.posts.PostLists;
 import dev.casteels.site.posts.PostDates;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -32,7 +27,7 @@ import io.quarkiverse.roq.frontmatter.runtime.model.SourceFile;
  * {@code dateModified}; without one, the last commit that changed what a reader sees of it ({@link VisibleChanges}),
  * never before its own date; a commit that only touched a key only the build reads does not count;</li>
  * <li>the home page, the post overview, the tag overview and a tag page: the newest post they show;</li>
- * <li>any other page: the last commit of its source file.</li>
+ * <li>any other page: the last source change, ignoring pure renames.</li>
  * </ul>
  * A change of a layout, the CSS or the build moves no date. Without git history (no repository, or a file not
  * committed yet) a page falls back to its own date, or has no {@code lastmod} at all, which the sitemap protocol
@@ -96,9 +91,9 @@ final class LastModified {
                 .max(ZonedDateTime::compareTo).orElse(null);
     }
 
-    /** The last commit touching a file, or anything under a folder when the path ends with a slash. */
+    /** The last file change, ignoring pure renames; include a whole folder when its path ends with a slash. */
     static ZonedDateTime lastCommit(Path siteDir, String path) {
-        Map<String, ZonedDateTime> history = HISTORY.computeIfAbsent(siteDir, LastModified::readHistory);
+        Map<String, ZonedDateTime> history = HISTORY.computeIfAbsent(siteDir, GitHistory::lastChanges);
         if (!path.endsWith("/")) {
             return history.get(path);
         }
@@ -106,32 +101,4 @@ final class LastModified {
                 .max(ZonedDateTime::compareTo).orElse(null);
     }
 
-    /**
-     * One pass over the history: for every file, the date of the newest commit that touched it. The author date, not
-     * the committer date: main only takes rebased commits, and a rebase gives every commit a new committer date.
-     */
-    private static Map<String, ZonedDateTime> readHistory(Path siteDir) {
-        Map<String, ZonedDateTime> history = new HashMap<>();
-        List<String> command = List.of("git", "log", "--relative", "--name-only", "--format=@%aI", "--", ".");
-        try {
-            Process git = new ProcessBuilder(command).directory(siteDir.toFile())
-                    .redirectError(ProcessBuilder.Redirect.DISCARD).start();
-            ZonedDateTime commit = null;
-            for (String line : new String(git.getInputStream().readAllBytes(), StandardCharsets.UTF_8).split("\n")) {
-                if (line.startsWith("@")) {
-                    commit = ZonedDateTime.parse(line.substring(1), DateTimeFormatter.ISO_OFFSET_DATE_TIME);
-                } else if (!line.isBlank() && commit != null) {
-                    // The log runs newest first, so the first date seen for a file is its last change.
-                    history.putIfAbsent(line.strip(), commit);
-                }
-            }
-            git.waitFor();
-        } catch (IOException | DateTimeParseException noUsableHistory) {
-            return Map.of();
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            return Map.of();
-        }
-        return history;
-    }
 }

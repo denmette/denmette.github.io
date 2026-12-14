@@ -58,7 +58,7 @@ public class DuePages {
         Set<String> live = liveAddresses(sitemapUrl);
         ZonedDateTime now = ZonedDateTime.now(BRUSSELS);
         Set<String> due = new TreeSet<>();
-        due.addAll(due(Path.of("content/posts"), now));
+        due.addAll(due(Path.of("site/content/posts"), now));
         due.stream().filter(address -> !live.contains(address)).forEach(System.out::println);
     }
 
