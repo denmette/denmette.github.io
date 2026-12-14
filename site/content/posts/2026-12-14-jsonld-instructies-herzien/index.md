@@ -22,11 +22,9 @@ Ik had keuzes voor mijn eigen website opgeschreven alsof ze algemene regels ware
 
 Daarom heb ik het bestand herbekeken en een herbruikbare skill gemaakt. Eerst wil ik uitleggen wat er verkeerd zat. Een nieuwe download alleen corrigeert de oude uitleg niet.
 
-## JSON-LD in het kort
-
-JSON-LD is een manier om gegevens en hun relaties in JSON te beschrijven. Op een website staat die informatie meestal in een `script`-blok naast de zichtbare inhoud. Zo kan een machine bijvoorbeeld herkennen dat een pagina een artikel bevat, wie de auteur is en naar welke persoon een identifier verwijst.
-
-Schema.org levert daarvoor een gedeelde woordenschat, met types zoals `Person` en `BlogPosting` en eigenschappen zoals `author`. JSON-LD is het formaat; Schema.org geeft de gebruikte begrippen hun betekenis. Zoekmachines kunnen die informatie gebruiken, maar geldige markup garandeert geen bijzondere weergave in de zoekresultaten.
+{#note title="JSON-LD, kort uitgelegd"}
+[JSON-LD](https://www.w3.org/TR/json-ld11/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-jsonld-instructies-herzien) beschrijft gegevens en hun relaties in een formaat dat machines kunnen lezen. Op een website kan je zo aangeven wie een artikel schreef of waarover een pagina gaat. Schema.org levert daarvoor begrippen zoals `Person`, `BlogPosting` en `author`. Zoekmachines kunnen die informatie gebruiken, maar een bijzondere weergave in de zoekresultaten is niet gegarandeerd.
+{/note}
 
 ## Mijn basisgraph was een keuze, geen verplicht vertrekpunt
 
