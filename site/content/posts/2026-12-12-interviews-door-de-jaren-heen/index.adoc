@@ -4,7 +4,7 @@ description: "Hoe ik als consultant sollicitatiegesprekken voor mijn werkgever a
 summary: "Een sollicitatiegesprek gaat voor mij over meer dan de juiste antwoorden. Wat weet iemand vandaag, wat kan die persoon leren en wat kunnen kandidaat en werkgever elkaar bieden? Door de jaren heen zijn mijn vragen veranderd, maar die insteek is gebleven."
 author: "Maarten"
 date: 2026-12-12
-lastmod: 2026-12-13
+lastmod: 2026-12-15
 slug: "202612-interviews-door-de-jaren-heen"
 draft: false
 tags: [reflectie, java]
@@ -66,11 +66,11 @@ Daarom betekent _fail fast_ voor mij dat je twijfels en problemen vroeg bespreek
 
 Een sollicitatiegesprek kan spannend zijn. Je maakt tijd vrij, bereidt je voor en probeert te tonen wat je kan. Misschien zie je jezelf al in die rol of hoop je dat dit de kans wordt om een volgende stap te zetten. Als interviewer voer ik een gesprek binnen mijn werkdag. Voor de persoon tegenover mij kan er veel meer van afhangen. Dat wil ik niet vergeten wanneer ik mijn beoordeling geef of een afwijzing bespreek.
 
-Een neen kan ook echt over je huidige kunnen gaan. Soms ontbreekt er technische kennis of ervaring die voor de rol nodig is. Er kunnen ook concrete twijfels zijn over de manier van samenwerken. Daar wil ik eerlijk over zijn. Zeggen dat het alleen over een match gaat, terwijl er duidelijkere redenen zijn, maakt de feedback weinig bruikbaar.
+Een afwijzing kan ook betekenen dat je tijdens het gesprek niet voldoende hebt kunnen laten zien wat je kan, of ons daar op dat moment niet van hebt kunnen overtuigen. Als interviewer moet ik onderscheid maken tussen wat iemand kan en wat ik in dat gesprek heb kunnen vaststellen. Daar wil ik concreet over zijn in mijn feedback: welke antwoorden of voorbeelden gaven ons nog onvoldoende vertrouwen voor deze rol, en waar bleven vragen open?
 
 Die redenen kunnen begrijpelijk zijn en toch hard aankomen. Iemand kan teleurgesteld zijn, aan zichzelf beginnen twijfelen of de afwijzing veel breder lezen dan bedoeld. Dat los je niet op door snel te zeggen dat die het niet persoonlijk moet nemen. Voor mij hoort bij een neen daarom ook een zorgvuldige uitleg: wat hebben we gezien, wat vraagt deze rol en waar zit voor ons het verschil? Met ruimte voor een reactie of een vraag, zonder te verwachten dat de kandidaat de beslissing meteen begrijpt of er vrede mee heeft.
 
-Als kandidaat kun je uit die feedback misschien iets meenemen. Een vaardigheid om verder te ontwikkelen, of een duidelijker beeld van het soort werk en de samenwerking die je zoekt. Maar een tekort voor deze rol op dit moment is geen volledig oordeel over wat je kan worden, laat staan over wie je bent. Als interviewer wil ik helder zijn over mijn beoordeling en tegelijk zorgvuldig blijven omgaan met de persoon die ze ontvangt.
+Als kandidaat kun je uit die feedback misschien iets meenemen. Een vaardigheid om verder te ontwikkelen, of een duidelijker beeld van het soort werk en de samenwerking die je zoekt. Maar onze inschatting na één gesprek zegt niet alles over wat je kan, laat staan over wie je bent. Als interviewer wil ik helder zijn over mijn beoordeling en tegelijk zorgvuldig blijven omgaan met de persoon die ze ontvangt.
 
 [id="wat-ik-wil-meenemen-naar-het-volgende-gesprek"]
 == Wat ik wil meenemen naar het volgende gesprek
