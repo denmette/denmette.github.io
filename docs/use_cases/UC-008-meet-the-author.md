@@ -8,6 +8,7 @@
 **Goal:** Know who writes the blog and how the site treats the reader's data  
 **Trigger:** Reader opens "Over mij" or "Privacy" from the menu  
 **Status:** Tested  
+**Scenarios:** [`UC-008-meet-the-author.feature`](../../src/test/resources/features/UC-008-meet-the-author.feature)  
 
 ## Preconditions
 

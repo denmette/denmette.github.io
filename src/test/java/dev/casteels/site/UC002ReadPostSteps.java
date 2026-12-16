@@ -1,0 +1,252 @@
+package dev.casteels.site;
+
+import dev.casteels.site.SiteSupport.Post;
+import io.cucumber.java.en.Then;
+import jakarta.inject.Inject;
+
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+
+import static dev.casteels.site.SiteSupport.*;
+import static io.restassured.RestAssured.when;
+import static org.assertj.core.api.Assertions.assertThat;
+
+/** The steps of UC-002 (src/test/resources/features/UC-002-read-post.feature) on the pages of the site. */
+public class UC002ReadPostSteps {
+
+    private static final String RELATED =
+            "<article class=\"rounded-2xl[^\"]*\">\\s*<a\\s+class=\"[^\"]*\"\\s+href=\"([^\"]+)\"";
+
+    @Inject
+    Visit visit;
+
+    /** The text of the post as rendered: from the prose block up to the post footer. */
+    static String prose(String html) {
+        return first("<div class=\"prose [^\"]*\">(.*?)<footer class=\"border-t", html);
+    }
+
+    private static String header(String html) {
+        return text(first("(<header class=\"space-y-2\">.*?</header>)", html));
+    }
+
+    @Then("every published post shows its title and its publication date in Dutch")
+    public void titleAndDate() {
+        for (Post post : released()) {
+            String html = get(post.path());
+            assertThat(text(first("<h1 id=\"post-title\"[^>]*>(.*?)</h1>", html))).isEqualTo(post.title());
+            assertThat(header(html)).as(post.folder()).contains("Gepubliceerd op " + dutchDate(post.date()));
+        }
+    }
+
+    @Then("every published post shows its last change date only when it is more than a day after its publication date")
+    public void lastChange() {
+        for (Post post : released()) {
+            String header = header(get(post.path()));
+            if (post.lastmod().isAfter(post.date().plusDays(1))) {
+                assertThat(header).as(post.folder()).contains("bijgewerkt " + dutchDate(post.lastmod()));
+            } else {
+                assertThat(header).as(post.folder()).doesNotContain("bijgewerkt");
+            }
+        }
+    }
+
+    @Then("every published post shows the number of words of its text, and a reading time of those words divided by {int}, rounded up")
+    public void readingTime(int wordsPerMinute) {
+        for (Post post : released()) {
+            String html = get(post.path());
+            // The external-link icon sits right before the punctuation that follows a link: it is no word break.
+            int words = text(prose(html).replaceAll("(?s)<svg\\b.*?</svg>", "")).split(" ").length;
+            assertThat(Integer.parseInt(first("<p>(\\d+) woorden</p>", html)))
+                    .as("%s: words shown, words of the text", post.folder()).isEqualTo(words);
+            assertThat(Integer.parseInt(first("<p>(\\d+) min leestijd</p>", html))).as(post.folder())
+                    .isEqualTo((words + wordsPerMinute - 1) / wordsPerMinute);
+        }
+    }
+
+    @Then("the post shows that it was published on its date and updated on its last change date")
+    public void bothDates() {
+        Post post = released(FIXTURE).stream().filter(p -> p.path().equals(visit.path())).findFirst().orElseThrow();
+        assertThat(header(visit.html())).contains("Gepubliceerd op " + dutchDate(post.date()))
+                .contains("bijgewerkt " + dutchDate(post.lastmod()));
+    }
+
+    @Then("every published post shows up to two other posts that share the most tags, the newest first among equals")
+    public void related() {
+        List<Post> posts = released();
+        for (Post post : posts) {
+            List<Post> related = new ArrayList<>(posts.stream().filter(o -> o != post)
+                    .filter(o -> shared(o, post) > 0).toList());
+            related.sort(Comparator.comparingLong((Post o) -> shared(o, post)).reversed()
+                    .thenComparing(Post::date, Comparator.reverseOrder()));
+            assertThat(all(RELATED, get(post.path()))).as("%s: related", post.folder())
+                    .isEqualTo(related.stream().limit(2).map(Post::path).toList());
+        }
+    }
+
+    private static long shared(Post a, Post b) {
+        return a.tags().stream().filter(b.tags()::contains).count();
+    }
+
+    @Then("every published post links the newer post, except the newest")
+    public void newer() {
+        List<Post> byDate = released().reversed();
+        for (int i = 0; i < byDate.size(); i++) {
+            String newer = firstMatch(get(byDate.get(i).path()),
+                    "href=\"([^\"]+)\"\\s+rel=\"next\"\\s+aria-label=\"Ga naar de volgende");
+            assertThat(newer).as("%s: newer", byDate.get(i).folder())
+                    .isEqualTo(i + 1 < byDate.size() ? byDate.get(i + 1).path() : null);
+        }
+    }
+
+    @Then("every published post links the older post, except the oldest")
+    public void older() {
+        List<Post> byDate = released().reversed();
+        for (int i = 0; i < byDate.size(); i++) {
+            String older = firstMatch(get(byDate.get(i).path()),
+                    "href=\"([^\"]+)\"\\s+rel=\"prev\"\\s+aria-label=\"Ga naar de vorige");
+            assertThat(older).as("%s: older", byDate.get(i).folder()).isEqualTo(i > 0 ? byDate.get(i - 1).path() : null);
+        }
+    }
+
+    @Then("every post that was live keeps the og:title it had on the live site, character for character")
+    public void ogTitles() {
+        Map<String, String> live = liveOgTitles();
+        int checked = 0;
+        for (Post post : released()) {
+            String expected = live.get(SITE + post.path());
+            if (expected != null) {
+                assertThat(meta(get(post.path()), "og:title")).as(post.path()).isEqualTo(expected);
+                checked++;
+            }
+        }
+        assertThat(checked).as("posts that were live").isGreaterThan(10);
+    }
+
+    @Then("every published post asks utterances for its comments by its og:title")
+    public void utterancesByTitle() {
+        String repo = dataFile(REAL, "blog.yml").at("/comments/repo").asText();
+        for (Post post : released()) {
+            assertThat(get(post.path())).as(post.folder()).contains("script.src = \"https://utteranc.es/client.js\"")
+                    .contains("setAttribute(\"issue-term\", \"og:title\")")
+                    .contains("setAttribute(\"repo\", \"" + repo + "\")");
+        }
+    }
+
+    private static String footer(String html) {
+        return first("(<footer class=\"border-t.*?</footer>)", html);
+    }
+
+    @Then("every published post links each of its tags to the page of that tag")
+    public void tagLinks() {
+        for (Post post : released()) {
+            String footer = footer(get(post.path()));
+            for (String tag : post.tags()) {
+                assertThat(footer).as(post.folder()).contains("href=\"/tags/" + tag + "/\"");
+            }
+        }
+    }
+
+    @Then("every published post offers to share its address on LinkedIn, X and Bluesky")
+    public void shareLinks() {
+        for (Post post : released()) {
+            String address = URLEncoder.encode(SITE + post.path(), StandardCharsets.UTF_8);
+            assertThat(footer(get(post.path()))).as(post.folder())
+                    .contains("https://www.linkedin.com/sharing/share-offsite/?url=" + address)
+                    .contains("https://twitter.com/intent/tweet?url=" + address)
+                    .contains("https://bsky.app/intent/compose?text=" + address);
+        }
+    }
+
+    @Then("every link in the text of a post to another site opens in a new tab")
+    public void externalLinks() {
+        for (Post post : released()) {
+            for (String link : all("(<a href=\"https?://[^\"]*\"[^>]*>)", prose(get(post.path())))) {
+                assertThat(link).as(post.folder()).contains("target=\"_blank\"").contains("rel=\"noopener\"");
+            }
+        }
+    }
+
+    private static Post postContaining(String text) {
+        return released().stream().filter(p -> p.body().contains(text)).findFirst()
+                .orElseThrow(() -> new AssertionError("no published post contains " + text));
+    }
+
+    @Then("the quote {string} in the text of its post is shown with typographic quotes")
+    public void typographicQuote(String quote) {
+        String text = prose(get(postContaining("\"" + quote).path()));
+        assertThat(text).contains("&ldquo;" + quote).doesNotContain("\"" + quote);
+    }
+
+    @Then("the code {string} in the text of its post keeps its straight quotes")
+    public void codeQuotes(String code) {
+        assertThat(prose(get(postContaining(code).path()))).contains(code.replace("\"", "&quot;"));
+    }
+
+    /** Every image in the article of every published post. */
+    private static List<String[]> images() {
+        List<String[]> images = new ArrayList<>();
+        for (Post post : released()) {
+            for (String img : all("(<img\\b[^>]*>)", first("<article[^>]*>(.*)</article>", get(post.path())))) {
+                images.add(new String[] {post.folder(), img});
+            }
+        }
+        assertThat(images.size()).as("images").isGreaterThan(released().size());
+        return images;
+    }
+
+    @Then("every image of every published post has a description")
+    public void imageDescriptions() {
+        for (String[] image : images()) {
+            assertThat(first("alt=\"([^\"]*)\"", image[1])).as("%s: %s", image[0], image[1]).isNotBlank();
+        }
+    }
+
+    @Then("every image of every published post states its width and height")
+    public void imageSizes() {
+        for (String[] image : images()) {
+            assertThat(image[1]).as(image[0]).containsPattern("width=\"\\d+\"").containsPattern("height=\"\\d+\"");
+        }
+    }
+
+    @Then("every width an image offers is served: {int}, {int}, {int}, {int} and {int} pixels as far as the original is wider, then the original")
+    public void imageWidths(int a, int b, int c, int d, int e) {
+        List<Integer> standard = List.of(a, b, c, d, e);
+        for (String[] image : images()) {
+            String img = image[1];
+            String srcset = firstMatch(img, "srcset=\"([^\"]*)\"");
+            if (srcset == null) {
+                continue;
+            }
+            List<Integer> widths = new ArrayList<>();
+            for (String candidate : srcset.split(",")) {
+                String[] parts = candidate.strip().split(" ");
+                widths.add(Integer.parseInt(parts[1].replace("w", "")));
+                when().get(parts[0]).then().statusCode(200);
+            }
+            int original = widths.getLast();
+            assertThat(srcset).as(img).endsWith(first("src=\"([^\"]+)\"", img) + " " + original + "w");
+            assertThat(widths.subList(0, widths.size() - 1)).as(img)
+                    .isEqualTo(standard.stream().filter(w -> w < original).toList());
+        }
+    }
+
+    @Then("every published post serves its cover as WebP")
+    public void coverWebp() {
+        for (Post post : released()) {
+            when().get(post.path() + "cover.webp").then().statusCode(200).contentType("image/webp");
+        }
+    }
+
+    @Then("every image address of the Hugo site is still served")
+    public void hugoImages() {
+        List<String> legacy = liveLines("asset-addresses.txt").stream().filter(a -> a.contains("_hu_")).toList();
+        assertThat(legacy).hasSizeGreaterThan(100);
+        for (String address : legacy) {
+            when().get(address).then().statusCode(200);
+        }
+    }
+}

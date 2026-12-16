@@ -70,7 +70,7 @@ DRY_RUN=true PREVIOUS_SITEMAP=target/live-sitemap.xml bash scripts/submit-indexn
   (`fixture-site/`) voor de randgevallen
 - `scripts/`: controles en publicatiescripts
 - `docs/use_cases/`: wat de site doet, als use cases; elke test verwijst naar zijn use case met `@Tag("UC-0xx")`
-- `src/test/resources/features/`: de scenario’s van een use case in Gherkin (Cucumber)
+- `src/test/resources/features/`: de scenario’s van elke use case in Gherkin (Cucumber)
 - `ai/`: herbruikbare instructies en skills; het JSON-LD-instructiebestand is een publieke download vanuit een blogpost
 - `infra/`: Terraform voor S3, CloudFront, certificaten, DNS en de security headers
 
@@ -191,16 +191,19 @@ De [schrijfstijlgids](docs/blog-schrijfstijl.md) bevat de praktische afspraken v
 en redactie. Bestaande posts en ‘Over mij’ blijven de referentie voor Maartens stem.
 
 De usecases volgen het [AI Unified Process-format](https://github.com/AI-Unified-Process/marketplace/tree/main/aiup-core/skills/use-case-spec).
-Tests verwijzen met `@Tag("UC-009")` naar de scenario’s en regels voor AsciiDoc. Alleen die controles draaien:
+Elke use case heeft zijn scenario’s in Gherkin, leesbaar zonder de code te kennen: één `.feature` per use case
+onder `src/test/resources/features/`, uitgevoerd met [quarkus-cucumber](https://github.com/quarkiverse/quarkus-cucumber).
+De stappen staan in `src/test/java/dev/casteels/site/`, per domein (pagina’s, browser, scripts, workflows), zodat
+elke stapzin maar één keer bestaat. De verwachtingen komen uit de posts en `site/data/`, niet uit de code van de site.
 
-```sh
-TZ=Europe/Brussels ./mvnw test -Dgroups=UC-009
-```
+- Een runner per use case (`UC00x…Test`) draait zijn scenario’s tegen de gegenereerde site of tegen de scripts, met
+  `@Tag("UC-00x")`. Alleen de scenario’s van één use case draaien:
 
-Nieuwe use cases krijgen hun scenario’s in Gherkin, leesbaar zonder de code te kennen: één `.feature` per use case
-onder `src/test/resources/features/`, uitgevoerd met [quarkus-cucumber](https://github.com/quarkiverse/quarkus-cucumber)
-tegen de gegenereerde site. UC-010 (RSS) is de eerste:
+  ```sh
+  TZ=Europe/Brussels ./mvnw test -Dgroups=UC-009
+  ```
 
-```sh
-TZ=Europe/Brussels ./mvnw test -Dgroups=UC-010
-```
+- Scenario’s met `@fixture-site` draaien in `FixtureSiteTest` op de kleine testsite (`src/test/fixture-site/`).
+- Scenario’s met `@built-site` draaien in `BuiltSiteTest` in een browser op `target/roq/`, na de generator en
+  Pagefind: `./mvnw surefire:test -Dgroups=built-site -Dtests.excluded=`. Bij een fout blijven een screenshot en een
+  Playwright-trace per scenario achter in `target/browser-evidence/`.

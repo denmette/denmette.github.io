@@ -1,0 +1,109 @@
+package dev.casteels.site;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import dev.casteels.site.SiteSupport.Post;
+import io.cucumber.java.en.Then;
+import jakarta.inject.Inject;
+
+import java.util.List;
+
+import static dev.casteels.site.SiteSupport.*;
+import static io.restassured.RestAssured.when;
+import static org.assertj.core.api.Assertions.assertThat;
+
+/** The steps of UC-003 (src/test/resources/features/UC-003-explore-tags.feature) on the pages of the site. */
+public class UC003ExploreTagsSteps {
+
+    @Inject
+    Visit visit;
+
+    @Then("the overview lists every tag of a published post, in alphabetical order")
+    public void overviewLists() {
+        assertThat(all("href=\"/tags/([^/\"]+)/\">\\s*<span class=\"space-y-1\">", visit.html()))
+                .isEqualTo(releasedTags(REAL));
+    }
+
+    @Then("every tag in the overview shows its title, its description and its number of published posts")
+    public void overviewCards() {
+        JsonNode tags = tags(REAL);
+        for (String tag : releasedTags(REAL)) {
+            String card = first("href=\"/tags/" + tag + "/\">(.*?)</a>", visit.html());
+            assertThat(text(card)).as(tag).isEqualTo(tags.path(tag).path("title").asText() + " "
+                    + tags.path(tag).path("description").asText() + " " + taggedWith(REAL, tag).size());
+        }
+    }
+
+    @Then("every tag page shows the title and the description of its tag")
+    public void tagPageHeader() {
+        JsonNode tags = tags(REAL);
+        for (String tag : releasedTags(REAL)) {
+            String html = get("/tags/" + tag + "/");
+            assertThat(text(first("<h1[^>]*>(.*?)</h1>", html))).isEqualTo(tags.path(tag).path("title").asText());
+            assertThat(text(first("(<header class=\"space-y-1\">.*?</header>)", html)))
+                    .contains(tags.path(tag).path("description").asText());
+        }
+    }
+
+    @Then("every tag page shows the first five published posts with its tag, newest first")
+    public void tagPagePosts() {
+        for (String tag : releasedTags(REAL)) {
+            assertThat(cardLinks(get("/tags/" + tag + "/"))).as(tag)
+                    .isEqualTo(taggedWith(REAL, tag).stream().limit(5).map(Post::path).toList());
+        }
+    }
+
+    @Then("a tag with five posts or fewer has no second page")
+    public void noSecondPage() {
+        for (String tag : releasedTags(REAL)) {
+            if (taggedWith(REAL, tag).size() <= 5) {
+                when().get("/tags/" + tag + "/page/2/").then().statusCode(404);
+            }
+        }
+    }
+
+    @Then("no tag that only drafts or future posts use has a page or is in the overview")
+    public void unreleasedTags() {
+        List<String> released = releasedTags(REAL);
+        List<String> onlyUnreleased = unreleased(REAL).stream().flatMap(p -> p.tags().stream())
+                .filter(t -> !released.contains(t)).distinct().toList();
+        String overview = get("/tags/");
+        for (String tag : onlyUnreleased) {
+            when().get("/tags/" + tag + "/").then().statusCode(404);
+            assertThat(overview).doesNotContain("href=\"/tags/" + tag + "/\"");
+        }
+    }
+
+    @Then("the tag {string} has {int} published posts on the fixture site")
+    public void fixtureTagSize(String tag, int count) {
+        assertThat(taggedWith(FIXTURE, tag)).hasSize(count);
+    }
+
+    @Then("{string} shows its first five posts and links its second page")
+    public void firstFive(String path) {
+        String tag = path.split("/")[2];
+        String html = get(path);
+        assertThat(cardLinks(html)).isEqualTo(taggedWith(FIXTURE, tag).stream().limit(5).map(Post::path).toList());
+        assertThat(html).contains("href=\"" + path + "page/2/\" rel=\"next\"");
+    }
+
+    @Then("{string} shows its sixth post")
+    public void sixth(String path) {
+        String tag = path.split("/")[2];
+        assertThat(cardLinks(get(path))).isEqualTo(List.of(taggedWith(FIXTURE, tag).get(5).path()));
+    }
+
+    @Then("{string} has no page navigation")
+    public void noNavigation(String path) {
+        assertThat(get(path)).doesNotContain("aria-label=\"Paginering\"");
+    }
+
+    @Then("the overview does not list the tag {string}")
+    public void notInOverview(String tag) {
+        assertThat(get("/tags/")).doesNotContain("href=\"/tags/" + tag + "/\"");
+    }
+
+    @Then("the page is titled {string}")
+    public void titled(String title) {
+        assertThat(text(first("<h1[^>]*>(.*?)</h1>", visit.html()))).isEqualTo(title);
+    }
+}

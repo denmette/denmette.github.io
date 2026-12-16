@@ -9,6 +9,7 @@
 **Goal:** Read a post, see what it is about, and continue with a related post or the comments  
 **Trigger:** Reader opens the address of a post  
 **Status:** Tested  
+**Scenarios:** [`UC-002-read-post.feature`](../../src/test/resources/features/UC-002-read-post.feature)  
 
 ## Preconditions
 

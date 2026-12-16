@@ -8,6 +8,7 @@
 **Goal:** Prepare readable website content with optional annotated examples, using one authoring format  
 **Trigger:** Author submits new or changed website content for validation and preview  
 **Status:** Draft  
+**Scenarios:** [`UC-009-write-content-in-asciidoc.feature`](../../src/test/resources/features/UC-009-write-content-in-asciidoc.feature)  
 
 ## Preconditions
 

@@ -8,6 +8,7 @@
 **Goal:** Find every post about a subject  
 **Trigger:** Reader opens the tag overview, or a tag of a post  
 **Status:** Tested  
+**Scenarios:** [`UC-003-explore-tags.feature`](../../src/test/resources/features/UC-003-explore-tags.feature)  
 
 ## Preconditions
 

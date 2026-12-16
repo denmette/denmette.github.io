@@ -8,6 +8,7 @@
 **Goal:** Know every page of the site, what it is about and how to preview it  
 **Trigger:** Search Engine visits the site, or another site asks for the preview of a page  
 **Status:** Tested  
+**Scenarios:** [`UC-005-index-the-site.feature`](../../src/test/resources/features/UC-005-index-the-site.feature)  
 
 ## Preconditions
 

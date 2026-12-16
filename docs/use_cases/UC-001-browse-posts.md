@@ -8,6 +8,7 @@
 **Goal:** See which posts there are, newest first, and pick one to read  
 **Trigger:** Reader opens the home page or the post overview  
 **Status:** Tested  
+**Scenarios:** [`UC-001-browse-posts.feature`](../../src/test/resources/features/UC-001-browse-posts.feature)  
 
 ## Preconditions
 

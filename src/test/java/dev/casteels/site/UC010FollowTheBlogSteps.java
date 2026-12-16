@@ -1,10 +1,10 @@
 package dev.casteels.site;
 
 import dev.casteels.site.SiteSupport.Post;
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.restassured.response.Response;
+import jakarta.inject.Inject;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -37,8 +37,8 @@ public class UC010FollowTheBlogSteps {
     private static final Pattern FEED_LINK = Pattern.compile("<link rel=\"alternate\" type=\"" + Pattern.quote(RSS)
             + "\" title=\"([^\"]*)\" href=\"([^\"]*)\">");
 
-    /** The page the Reader is on. */
-    private String page;
+    @Inject
+    Visit visit;
     /** The feeds the page names: title to address. */
     private Map<String, String> named;
     /** The feed fetched last, and its answer. */
@@ -46,29 +46,13 @@ public class UC010FollowTheBlogSteps {
     private Document feed;
     /** The feed of every tag of a published post, by tag. */
     private final Map<String, Document> tagFeeds = new LinkedHashMap<>();
-    private String sitemap;
 
     // ------------------------------------------------------------------ pages
-
-    @Given("the Reader gives the Feed Reader the address of the home page")
-    public void homePage() {
-        page = get("/");
-    }
-
-    @Given("the Reader is on {string}")
-    public void readerIsOn(String path) {
-        page = get(path);
-    }
-
-    @Given("the Reader is on the newest post")
-    public void newestPost() {
-        page = get(released().getFirst().path());
-    }
 
     @When("the Feed Reader looks for the feed the page names")
     public void looksForFeed() {
         named = new LinkedHashMap<>();
-        Matcher m = FEED_LINK.matcher(page);
+        Matcher m = FEED_LINK.matcher(visit.html());
         while (m.find()) {
             named.put(unescape(m.group(1)), m.group(2));
         }
@@ -97,11 +81,6 @@ public class UC010FollowTheBlogSteps {
         assertThat(tagFeeds).isNotEmpty();
     }
 
-    @When("the Search Engine reads the sitemap")
-    public void readsSitemap() {
-        sitemap = get("/sitemap.xml");
-    }
-
     // ------------------------------------------------------------------ the feed as a whole
 
     @Then("it gets a valid RSS 2.0 feed")
@@ -119,11 +98,6 @@ public class UC010FollowTheBlogSteps {
     @Then("it gets the same posts as the feed at {string}")
     public void samePosts(String other) {
         assertThat(links(feed)).isEqualTo(links(parse(get(other))));
-    }
-
-    @Then("no feed is listed in it")
-    public void noFeedInSitemap() {
-        assertThat(sitemap).doesNotContain("index.xml");
     }
 
     @Then("the site answers that the address does not exist")
