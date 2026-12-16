@@ -1,9 +1,11 @@
 # Accessibility checklist
 
-Use this list for quick manual checks after template or content changes. The skip link, the focus outline and the
-keyboard shortcut of the search are also tested in a browser: the `@built-site` scenarios of
-`UC-001-browse-posts.feature` and `UC-004-search-posts.feature`. The pop-over of a larger image (focus, Escape, the
-close button, the description) is tested by the `@browser` scenarios of `UC-011-view-a-larger-image.feature`.
+Every built page is checked against WCAG 2.2 A and AA with axe-core, in light and dark mode (UC-001 BR-006, a
+`@built-site` scenario). A tool finds only part of the problems: use this list for what it cannot judge, after
+template or content changes. The skip link, the focus outline and the keyboard shortcut of the search are also tested
+in a browser: the `@built-site` scenarios of `UC-001-browse-posts.feature` and `UC-004-search-posts.feature`. The
+pop-over of a larger image (focus, Escape, the close button, the description) is tested by the `@browser` scenarios of
+`UC-011-view-a-larger-image.feature`.
 
 ## Keyboard-only navigation flow
 - Tab from the top of the page: focus starts on the skip link, then header controls, then nav, then main content.

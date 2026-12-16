@@ -83,4 +83,5 @@ Every page of the site has a skip link as its first focusable element, which lea
 the main menu, the main content and a footer as landmarks; exactly one first-level heading and no skipped heading
 levels; a visible focus mark on every link and button in light and dark mode; no animation when the reader asked
 for reduced motion. The main menu marks the page the reader is on. A code block that scrolls sideways can be reached
-by keyboard.
+by keyboard. Every page meets WCAG 2.2 level A and AA in light and dark mode: no page has a violation that
+axe-core finds. What a tool cannot judge is checked by hand with docs/a11y-checklist.md.

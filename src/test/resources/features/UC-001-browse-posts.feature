@@ -62,6 +62,10 @@ Feature: UC-001 Browse Posts
 
   Rule: BR-006 Every page works by keyboard and screen reader
 
+    @built-site
+    Scenario: Every page of the built site meets WCAG 2.2 A and AA, as far as a tool can check it
+      Then no page of the built site has a WCAG 2.2 A or AA violation that axe-core finds, in light and in dark mode
+
     Scenario Outline: Every page has a skip link first, the landmarks and one first-level heading
       Given the Reader opens "<page>"
       Then the first link of the page skips to the main content

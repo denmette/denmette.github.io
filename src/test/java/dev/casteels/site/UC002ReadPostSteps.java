@@ -96,7 +96,7 @@ public class UC002ReadPostSteps {
         List<Post> byDate = released().reversed();
         for (int i = 0; i < byDate.size(); i++) {
             String newer = firstMatch(get(byDate.get(i).path()),
-                    "href=\"([^\"]+)\"\\s+rel=\"next\"\\s+aria-label=\"Ga naar de volgende");
+                    "href=\"([^\"]+)\"\\s+rel=\"next\"\\s+title=\"");
             assertThat(newer).as("%s: newer", byDate.get(i).folder())
                     .isEqualTo(i + 1 < byDate.size() ? byDate.get(i + 1).path() : null);
         }
@@ -107,7 +107,7 @@ public class UC002ReadPostSteps {
         List<Post> byDate = released().reversed();
         for (int i = 0; i < byDate.size(); i++) {
             String older = firstMatch(get(byDate.get(i).path()),
-                    "href=\"([^\"]+)\"\\s+rel=\"prev\"\\s+aria-label=\"Ga naar de vorige");
+                    "href=\"([^\"]+)\"\\s+rel=\"prev\"\\s+title=\"");
             assertThat(older).as("%s: older", byDate.get(i).folder()).isEqualTo(i > 0 ? byDate.get(i - 1).path() : null);
         }
     }
