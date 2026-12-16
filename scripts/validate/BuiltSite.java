@@ -96,7 +96,7 @@ public class BuiltSite {
                 String name = file.getFileName().toString();
                 if (name.endsWith(".html")) {
                     checkPage(file);
-                } else if (name.equals("sitemap.xml")) {
+                } else if (name.equals("sitemap.xml") || name.equals("index.xml")) {
                     checkFeed(file);
                 }
             }
@@ -152,11 +152,12 @@ public class BuiltSite {
         }
     }
 
-    /** The sitemap names absolute addresses of the site's own pages. */
+    /** The sitemap and the RSS feeds (UC-010 BR-006) name absolute addresses of the site's own pages and images. */
     private void checkFeed(Path file) throws IOException {
         Document feed = Jsoup.parse(Files.readString(file), SITE, Parser.xmlParser());
-        for (Element element : feed.select("loc, link, guid, enclosure[url]")) {
-            String link = element.hasAttr("url") ? element.attr("url") : element.text();
+        for (Element element : feed.select("loc, link, guid, enclosure[url], media|content[url], atom|link[href]")) {
+            String link = element.hasAttr("url") ? element.attr("url")
+                    : element.hasAttr("href") ? element.attr("href") : element.text();
             if (link.startsWith(SITE)) {
                 check(file, link, false);
             }

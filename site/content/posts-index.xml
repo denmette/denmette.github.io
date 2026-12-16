@@ -1,0 +1,5 @@
+---
+link: /posts/index.xml
+sitemap: false
+---
+{#include partials/feed feed=site.blogFeed(page.url.path) /}{! The feed of every post at the address the Hugo site offered (UC-010 BR-001, A1). !}

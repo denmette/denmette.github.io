@@ -1,0 +1,105 @@
+# The scenarios and rules of docs/use_cases/UC-010-follow-the-blog.md.
+# The expected posts are read from the posts under site/content/posts/, not from the site's own code.
+@UC-010
+Feature: UC-010 Follow The Blog
+  As a Reader
+  I want my Feed Reader to tell me about every new post
+  So that I do not have to visit the site to learn what is new
+
+  Scenario: Main success scenario: the Reader follows the blog
+    Given the Reader gives the Feed Reader the address of the home page
+    When the Feed Reader looks for the feed the page names
+    Then it finds the feed "Maarten's Blog" at "https://casteels.dev/index.xml"
+    When the Feed Reader fetches "/index.xml"
+    Then it gets a valid RSS 2.0 feed
+    And the feed lists every published post, newest first
+    And every post in the feed leads to the post on the site
+
+  Rule: BR-001 Feed addresses
+
+    Scenario: A1 Earlier feed address
+      When the Feed Reader fetches "/posts/index.xml"
+      Then it gets a valid RSS 2.0 feed
+      And it gets the same posts as the feed at "/index.xml"
+
+    Scenario: The feeds are no pages for the search engines
+      When the Search Engine reads the sitemap
+      Then no feed is listed in it
+
+  Rule: BR-002 Feed discovery
+
+    Scenario Outline: Every page names the feed of the blog
+      Given the Reader is on "<page>"
+      When the Feed Reader looks for the feed the page names
+      Then it finds the feed "Maarten's Blog" at "https://casteels.dev/index.xml"
+
+      Examples:
+        | page        |
+        | /           |
+        | /posts/     |
+        | /tags/      |
+        | /over-mij/  |
+        | /privacy/   |
+
+    Scenario: A post names the feed of the blog
+      Given the Reader is on the newest post
+      When the Feed Reader looks for the feed the page names
+      Then it finds the feed "Maarten's Blog" at "https://casteels.dev/index.xml"
+
+    Scenario: A3 A topic page names the feed of the blog and the feed of its topic
+      Given the Reader is on "/tags/java/"
+      When the Feed Reader looks for the feed the page names
+      Then it finds the feed "Maarten's Blog" at "https://casteels.dev/index.xml"
+      And it finds the feed "Java | Maarten's Blog" at "https://casteels.dev/tags/java/index.xml"
+
+  Rule: BR-003 Posts in the feed
+
+    Scenario: A draft or a post dated in the future stays out of the feed
+      When the Feed Reader fetches "/index.xml"
+      Then no draft and no post dated in the future is in the feed
+
+    Scenario: Every topic has its own feed with exactly its posts
+      When the Feed Reader fetches the feed of every topic of a published post
+      Then each is a valid RSS 2.0 feed
+      And each lists exactly the published posts with that topic, newest first
+
+    Scenario: A4 A topic that no published post has, has no feed
+      When the Feed Reader fetches "/tags/onbestaand-onderwerp/index.xml"
+      Then the site answers that the address does not exist
+
+  Rule: BR-004 One item per post
+
+    Scenario: Each post shows its title, address, date, topics, author, cover and summary
+      When the Feed Reader fetches "/index.xml"
+      Then every post in the feed has the title, the date, the topics and the summary of its front matter
+      And every post in the feed names "Maarten Casteels" as its author
+      And every post in the feed shows its cover
+
+    Scenario: A5 Post changed: a post keeps its identity
+      When the Feed Reader fetches "/index.xml"
+      Then the identity of every post in the feed is its permanent canonical address
+
+  Rule: BR-005 Feed description
+
+    Scenario: The feed of the blog describes the blog
+      When the Feed Reader fetches "/index.xml"
+      Then the feed is called "Maarten's Blog"
+      And the feed has the description of the site
+      And the feed links to "https://casteels.dev/"
+      And the feed is in Dutch
+      And the feed names "https://casteels.dev/index.xml" as its own address
+      And the feed is dated at the newest post it lists
+
+    Scenario: The feed of a topic describes the topic
+      When the Feed Reader fetches "/tags/java/index.xml"
+      Then the feed is called "Java | Maarten's Blog"
+      And the feed has the description of the topic "java"
+      And the feed links to "https://casteels.dev/tags/java/"
+      And the feed names "https://casteels.dev/tags/java/index.xml" as its own address
+      And the feed is dated at the newest post it lists
+
+  Rule: BR-006 Valid feed
+
+    Scenario: Every address in the feed is an address of the site
+      When the Feed Reader fetches "/index.xml"
+      Then every address in the feed is an absolute address of the site that answers

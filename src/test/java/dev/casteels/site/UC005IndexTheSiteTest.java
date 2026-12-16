@@ -51,7 +51,6 @@ class UC005IndexTheSiteTest {
         }
         assertThat(get("/robots.txt")).isEqualTo("User-agent: *\n");
         assertThat(get("/a9396471fd0ec31f789c1992bb07f313.txt").strip()).isEqualTo("a9396471fd0ec31f789c1992bb07f313");
-        when().get("/index.xml").then().statusCode(404);
     }
 
     @Test

@@ -27,6 +27,8 @@
         <archunit.version>1.5.1</archunit.version>
         <!-- 2.5.0 is built on Quarkus 3.40; 4.0.0 needs Quarkus 4. -->
         <quarkus-playwright.version>2.5.0</quarkus-playwright.version>
+        <!-- 1.5.0 is built on Quarkus 3.40 and JUnit 6; 2.x needs Quarkus 4. -->
+        <quarkus-cucumber.version>1.5.0</quarkus-cucumber.version>
         <!-- The browser tests of the finished site (search, comments and consent under the live security policy) need
              target/roq/ with its search index, which only exists after the generator and Pagefind ran. They are left
              out of `verify` and run on their own afterwards: ./mvnw surefire:test -Dgroups=built-site -Dtests.excluded= -->
@@ -130,6 +132,13 @@
             <groupId>io.quarkiverse.playwright</groupId>
             <artifactId>quarkus-playwright</artifactId>
             <version>${quarkus-playwright.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- The use cases as Gherkin scenarios (src/test/resources/features/), run as Quarkus tests. -->
+        <dependency>
+            <groupId>io.quarkiverse.cucumber</groupId>
+            <artifactId>quarkus-cucumber</artifactId>
+            <version>${quarkus-cucumber.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
