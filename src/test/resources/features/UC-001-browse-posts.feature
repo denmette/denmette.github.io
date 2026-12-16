@@ -49,7 +49,7 @@ Feature: UC-001 Browse Posts
 
     @fixture-site
     Scenario: A draft and a future post of the fixture site are not built, not listed and not in the sitemap
-      Then the fixture site has 8 published posts
+      Then the fixture site has 9 published posts
       And the fixture posts "2026-01-09-concept" and "2099-01-01-toekomst" are not served, not listed and not in the sitemap
 
   Rule: BR-005 Page navigation

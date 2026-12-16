@@ -204,6 +204,8 @@ elke stapzin maar één keer bestaat. De verwachtingen komen uit de posts en `si
   ```
 
 - Scenario’s met `@fixture-site` draaien in `FixtureSiteTest` op de kleine testsite (`src/test/fixture-site/`).
+  Met `@browser` erbij draaien ze in `FixtureSiteBrowserTest` in een browser, onder de CSP van de live site, samen
+  met de `@built-site`-scenario’s hieronder.
 - Scenario’s met `@built-site` draaien in `BuiltSiteTest` in een browser op `target/roq/`, na de generator en
   Pagefind: `./mvnw surefire:test -Dgroups=built-site -Dtests.excluded=`. Bij een fout blijven een screenshot en een
   Playwright-trace per scenario achter in `target/browser-evidence/`.

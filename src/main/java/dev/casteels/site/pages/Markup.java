@@ -4,6 +4,7 @@ import dev.casteels.site.images.Pictures;
 
 import dev.casteels.site.posts.Posts;
 
+import java.util.regex.MatchResult;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -15,6 +16,8 @@ import io.quarkiverse.roq.frontmatter.runtime.model.Page;
  * <li>a link to another site opens in a new tab and carries the external-link icon (UC-002 BR-006);</li>
  * <li>an image is offered in several widths with its size, lazily loaded (UC-002 BR-008); an image without alt text
  * takes the title of the page, so it never reads as an empty image (UC-002 BR-010);</li>
+ * <li>a link to a larger image of the page opens it in a pop-over: it carries the address, the size and the description
+ * of the image, for /js/image-viewer.js (UC-011 BR-001 to BR-003);</li>
  * <li>a note containing a single paragraph is shown without a redundant paragraph wrapper.</li>
  * </ul>
  */
@@ -23,6 +26,10 @@ final class Markup {
     private static final Pattern LINK = Pattern.compile("<a href=\"(https?://[^\"]*)\"((?: title=\"[^\"]*\")?)>(.*?)</a>",
             Pattern.DOTALL);
     private static final Pattern IMAGE = Pattern.compile("<img src=\"([^\"]*)\" alt=\"([^\"]*)\"((?: title=\"[^\"]*\")?) ?/?>");
+    /** A link to an image file next to the page, with its other attributes and its text. */
+    private static final Pattern IMAGE_LINK = Pattern.compile(
+            "<a href=\"((?!/|[a-z]+:)[^\"?#]+\\.(?:webp|png|jpe?g))\"([^>]*)>(.*?)</a>", Pattern.DOTALL);
+    private static final Pattern TITLE = Pattern.compile("\\s*title=\"([^\"]*)\"");
     private static final Pattern NOTE = Pattern.compile(
             "(<div class=\"mt-2 text-sm leading-7\">)\\s*<p>((?:(?!</?p>).)*?)</p>\\s*(</div></aside>)", Pattern.DOTALL);
     static final String IMAGE_CLASS = "my-6 rounded-lg";
@@ -42,6 +49,7 @@ final class Markup {
         done = LINK.matcher(done).replaceAll(m -> Matcher.quoteReplacement("<a href=\"" + m.group(1) + "\""
                 + m.group(2) + " class=\"inline-flex items-center gap-1\" target=\"_blank\" rel=\"noopener\">"
                 + m.group(3) + externalIcon + "</a>"));
+        done = IMAGE_LINK.matcher(done).replaceAll(m -> Matcher.quoteReplacement(imageLink(page, pictures, m)));
         done = IMAGE.matcher(done).replaceAll(m -> {
             String alt = m.group(2).isEmpty() ? escape(page.title()) : m.group(2);
             String src = Pictures.attached(page, Posts.unescape(m.group(1)));
@@ -49,6 +57,28 @@ final class Markup {
             return Matcher.quoteReplacement(img(picture, src, alt, IMAGE_CLASS, CONTENT_SIZES, "lazy", null));
         });
         return done;
+    }
+
+    /**
+     * A link to an image file of the page (UC-011 BR-001). It keeps leading to the image, so it works without JavaScript
+     * and in a new tab; the size lets the pop-over keep its place while the image loads (BR-002), and the description is
+     * the title of the link or else its text (BR-003). A link to a file the page does not have stays as it is, for the
+     * link check to report.
+     */
+    private static String imageLink(Page page, Pictures pictures, MatchResult link) {
+        String src = Pictures.attached(page, Posts.unescape(link.group(1)));
+        Pictures.Size size = pictures.sizeOf(src);
+        if (size == null) {
+            return link.group();
+        }
+        Matcher title = TITLE.matcher(link.group(2));
+        boolean titled = title.find();
+        String alt = titled ? title.group(1) : TAG.matcher(link.group(3)).replaceAll("").replaceAll("\\s+", " ").strip()
+                .replace("\"", "&quot;");
+        String attributes = titled ? title.replaceFirst("") : link.group(2);
+        return "<a href=\"" + escape(src) + "\"" + attributes + " data-image-viewer data-image-alt=\"" + alt
+                + "\" data-image-width=\"" + size.width() + "\" data-image-height=\"" + size.height() + "\">"
+                + link.group(3) + "</a>";
     }
 
     /** Elements whose text the typographer leaves alone: code, and what came from a tag parameter rather than Markdown. */

@@ -79,6 +79,30 @@
   @apply font-semibold text-slate-900 dark:text-slate-100;
 }
 
+/* UC-011: a larger image of a post in a modal dialog (site/static/js/image-viewer.js). The image starts at the top, at
+   its own width or the window's when that is narrower; a taller image scrolls within the pop-over. */
+.image-viewer {
+  @apply m-0 h-full max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-0 bg-transparent p-4;
+}
+
+.image-viewer::backdrop {
+  background-color: rgb(2 6 23 / 0.9);
+}
+
+.image-viewer-image {
+  @apply mx-auto block h-auto w-auto max-w-full rounded-lg bg-white shadow-2xl;
+}
+
+/* At least 44 by 44 pixels, in view while the image scrolls, with a visible edge on a light image. */
+.image-viewer-close {
+  @apply fixed right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-2xl leading-none text-slate-900 shadow-lg ring-1 ring-slate-900/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+}
+
+/* The post behind the open pop-over does not scroll. */
+html:has(.image-viewer[open]) {
+  overflow: hidden;
+}
+
 /* AsciiDoc image macros keep responsive variants inside a semantic figure. */
 .prose .editorial-figure {
   @apply my-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950/40;

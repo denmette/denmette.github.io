@@ -20,8 +20,9 @@ import org.junit.jupiter.api.Tag;
 @Tag("UC-003")
 @Tag("UC-007")
 @Tag("UC-009")
+@Tag("UC-011")
 @DisplayName("Edge cases (fixture site)")
-@CucumberOptions(features = "classpath:features", glue = "dev.casteels.site", tags = "@fixture-site",
-        plugin = "summary")
+@CucumberOptions(features = "classpath:features", glue = "dev.casteels.site",
+        tags = "@fixture-site and not @browser", plugin = "summary")
 class FixtureSiteTest extends CucumberQuarkusTest {
 }
