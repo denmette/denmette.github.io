@@ -1,6 +1,9 @@
 # The title and description of each tag page.
 # A tag without an entry here gets its own name as title (UC-003 BR-004).
 tags:
+  ai:
+    title: "AI"
+    description: "Hoe ik AI gebruik bij het bouwen van software, met aandacht voor structuur, controle en wat mensen blijven beslissen."
   gitops:
     title: "GitOps"
     description: "Over Git als bron van waarheid, deployflows en het veilig beheren van infrastructuur in mijn homelab."

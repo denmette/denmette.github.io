@@ -1,0 +1,153 @@
+---
+title: "Waarom ik telkens over de AI Unified Process begin"
+description: "Met de AI Unified Process staat wat een systeem doet in use cases die ook een analist of product owner kan lezen. Waarom ik er na vier projecten op blijf hameren."
+summary: "Sinds een deep dive van Simon Martinelli op Devoxx bouw ik met de AI Unified Process: eerst use cases, dan code en tests. Ik gebruikte het voor JCast Studio, een JTires-hackathon, jcast.dev en deze blog. Waarom het functionele verhaal mij overtuigt, wat er in het begin misliep en waar ik voorzichtig blijf."
+author: "Maarten"
+date: 2026-12-28
+lastmod: 2026-12-28
+slug: "202612-waarom-ik-over-ai-unified-process-begin"
+draft: true
+tags: [ai, java, reflectie]
+cover:
+  image: "cover.webp"
+  alt: "Een hand plaatst een geel blokje in een groen vertakkend schema op een document, terwijl een robotgrijper rechts een groen blok vasthoudt."
+  caption: "De use case geeft richting aan wat AI bouwt. Ik blijf de keuzes maken."
+images: ["cover.webp"]
+---
+
+Wie de voorbije maanden met mij over AI en softwareontwikkeling praatte, kent het intussen. Collega's, vrienden uit de Java-wereld, iemand die vroeg hoe ik met AI werk. Vroeg of laat open ik een use case en zeg ik: kijk, dit is wat het systeem doet.
+
+Dat is voor mij de kern van de AI Unified Process. Niet dat AI sneller code schrijft. Wel dat wat een systeem moet doen in een bestand staat dat ook iemand zonder technische achtergrond kan lezen. Een functioneel analist, een product owner, een scrum master. Zij kunnen meedenken over hetzelfde document waaruit de code en de tests vertrekken.
+
+Ik gebruik het intussen op vier projecten, en ik raad het aan aan iedereen die het wil horen. Tijd om op te schrijven waarom.
+
+[.brief]
+.AI Unified Process, kort uitgelegd
+****
+De https://unifiedprocess.ai/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-waarom-ik-over-ai-unified-process-begin[AI Unified Process] (AIUP) is een aanpak van https://martinelli.ch/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-waarom-ik-over-ai-unified-process-begin[Simon Martinelli]. Je beschrijft eerst wat een systeem moet doen, in requirements en use cases. Van daaruit laat je AI code, tests en documentatie maken. De beschrijvingen blijven in de repository, naast de code. Ze zijn geen document dat na de analyse in een la verdwijnt.
+****
+
+== Het begon met een deep dive op Devoxx
+
+Op maandag 5 oktober zat ik op Devoxx in https://m.devoxx.com/events/dvbe26/talks/4098/from-developer-to-builder-a-spec-driven-development-deep-dive?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-waarom-ik-over-ai-unified-process-begin[From Developer to Builder: A Spec-Driven Development Deep Dive] van Simon Martinelli. Drie uur lang toonde hij hoe je een toepassing bouwt en laat evolueren met specificaties in plaats van losse prompts.
+
+Kort daarna begon ik het zelf uit te proberen. Sindsdien volg ik zijn blog en de documentatie van de AI Unified Process. Dat is ook nodig, want er is sinds oktober al veel veranderd.
+
+De naam verwijst bewust naar de Unified Process van Jacobson, Booch en Rumbaugh. Wie RUP nog gekend heeft, krijgt misschien een lichte schrik. Simon schrijft daar zelf over in https://martinelli.ch/use-cases-architecture-unified-process-age-of-ai/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-waarom-ik-over-ai-unified-process-begin[Use Cases and Architecture: The Unified Process in the Age of AI]. De use cases, de fasen en de korte iteraties blijven. De tientallen documenttypes, de rolbeschrijvingen en de dure toolsuite niet.
+
+[.brief]
+.Use case, kort uitgelegd
+****
+Een use case beschrijft wat iemand met een systeem wil bereiken, stap voor stap. Het normale verloop, wat er anders kan lopen (alternatieve flows) en de regels die altijd gelden (business rules). Elke stap en regel heeft een nummer, zodat code en tests er later naar kunnen verwijzen.
+****
+
+== Terug naar de jaren negentig
+
+Wat mij het meest overtuigde, staat in https://martinelli.ch/back-to-the-90s-the-software-engineer-has-all-the-roles-again/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-waarom-ik-over-ai-unified-process-begin[Back to the 90s], een blogpost van Simon. Hij begon in de jaren negentig als COBOL-programmeur op een IBM-mainframe. Hij sprak met de klant, verzamelde de requirements, maakte de architectuur en het ontwerp, schreef de code en zorgde dat de toepassing in productie draaide. "Everything from one hand", schrijft hij.
+
+Volgens hem brengt AI ons daar terug. Als het schrijven van code minder tijd kost, heeft één persoon weer tijd voor het hele verhaal: het probleem echt begrijpen, beslissen wat er gebouwd wordt en controleren of het klopt.
+
+Daar word ik enthousiast van. Niet omdat het nostalgisch klinkt, maar omdat je bij Simon een duidelijk spoor ziet. Hij springt niet van de ene hype naar de andere. Hij heeft een vaste route van probleem naar werkende software, en de AI Unified Process is de uitwerking van die route.
+
+Programmeren is altijd technisch. Je krijgt iets functioneels binnen en moet het vertalen naar iets concreets. Met de AI Unified Process staat die vertaling niet meer alleen in je hoofd of in de code. Ze staat in een use case die iedereen rond de tafel kan lezen.
+
+== JCast Studio: drie pogingen
+
+Mijn eerste project was JCast Studio, onze tool voor de postproductie van de podcast. Die wou ik van Bash naar Java brengen. In link:/posts/202504-herschrijven-is-geen-oplossing/[Herschrijven is geen oplossing] schreef ik dat een rewrite zelden de vanzelfsprekende keuze is. Ik wist dus dat ik voorzichtig moest zijn. Dat het toch drie pogingen zou kosten, had ik niet verwacht.
+
+. *Een greenfield die geen greenfield was.* Ik behandelde het project alsof ik van nul begon, terwijl er al een werkende tool stond. Ik liet een `vision.md` opstellen op basis van de bestaande code en begon van daaruit. Zonder helder beeld van wat er al was, werd dat een grote aanpassing.
+. *Wel beschreven, maar zonder de oude code.* De tweede keer gebruikte ik de reverse-engineerskill van de AI Unified Process. Die vertaalt bestaande code terug naar use cases en een entiteitenmodel. Dat bracht vooruitgang. Maar daarna begon ik op een nieuwe branch zonder de Bash-code, en kreeg ik het moeilijk werkend.
+. *De oude code bleef staan.* De derde keer hield ik de Bash-versie naast de nieuwe Java-code. Ik begon met de commando's en voegde pas later de interactieve schermen toe. Dat werkte veel beter.
+
+De les is eenvoudig, maar ik moest ze zelf leren: een bestaand systeem is een bestaand systeem. Je beschrijft eerst wat er is, je houdt het bij de hand, en je bouwt in kleine stappen.
+
+Daarbij hielp ook een verandering in de AI Unified Process zelf. In het begin waren er plugins voor een volledige stack in één pakket. Later kwamen er plugins per laag: één kern die voor elk project hetzelfde is, en daarnaast een plugin voor de laag die je nodig hebt. Wat er niet bestaat, schrijf je zelf, op dezelfde manier. Voor JCast Studio zijn dat eigen skills voor onder meer de use-caseklassen, de picocli-commando's en de schermen in TamboUI. Vanaf dan was ik volledig mee.
+
+[.brief]
+.picocli en TamboUI, kort uitgelegd
+****
+Beide zijn Java-bibliotheken voor toepassingen in de terminal, het venster waarin je commando's typt. https://picocli.info/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-waarom-ik-over-ai-unified-process-begin[picocli] helpt om die commando's te bouwen: welke opties je kunt meegeven, hoe die verwerkt worden en welke hulptekst je te zien krijgt.
+
+Met https://tamboui.dev/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-waarom-ik-over-ai-unified-process-begin[TamboUI] bouw je interactieve schermen in diezelfde terminal. Je bedient de toepassing dan via een scherm, in plaats van telkens een volledig commando te typen. Dat zijn de twee manieren waarop ik JCast Studio bedien: rechtstreeks met commando's of via interactieve schermen.
+****
+
+Voor JCast Studio heb ik intussen vierentwintig use cases uitgeschreven, van een interview voorbereiden tot een aflevering op de website zetten. Ik heb ook architectuurbeslissingen vastgelegd, zoals waarom elke use case één eigen klasse is. En ik werk met acceptatierondes: per use case een checklist die afgewerkt wordt voor iets als klaar geldt.
+
+== Een avond bij Jos en zijn bandenshop
+
+JTires is een afterhours-community waar een aantal collega's samenkomt om nieuwe technologie uit te proberen, meestal rond Java. Alles draait rond Jos en zijn Ti(y)re Shop. Jos bestaat niet. Hij is een fictieve garagist die alles zelf doet: banden wisselen, afspraken plannen, de banden van zijn klanten bewaren in zijn bandenhotel. Jeroen Bastijns heeft JTires opgestart. Hij was er van bij het begin bij, droeg er mee aan bij en gaf de fakkel intussen door aan Oumaima.
+
+Op een van die avonden stond een Frontend Battle op het programma: een website en een planningsscherm voor Jos. Klanten boeken een afspraak, Jos ziet wie er vandaag binnenkomt. We waren met vijf. Iemand koos htmx, iemand anders Thymeleaf. Een derde gaf de bestaande versie een nieuw jasje, een vierde begon van nul.
+
+Ik bouwde mijn versie in Vaadin op Spring Boot, met de plugins van de AI Unified Process voor die twee lagen. Eerst kwamen de requirements, een woordenlijst en acht use cases. Pas daarna kwam de code. Tussen de eerste commit en de laatste zaten ongeveer twee uur. In die tijd stonden alle acht use cases op _Implemented_, en voor drie ervan waren er al tests die naar hun use case verwijzen.
+
+Wat mij daar het meest opviel, was niet de snelheid. Wel dat er een open vraag in een apart bestand belandde, in plaats van dat de AI iets gokte. Is de garage op zaterdag open, en tot hoe laat? Dat staat niet in de code als een toevallige keuze. Dat staat beantwoord in de documentatie: tot 12 uur.
+
+Achteraf legde ik mijn aanpak uit. Op dat moment was dat vooral een zaadje planten.
+
+== jcast.dev en deze blog: een kaart voor de verhuis
+
+Hetzelfde patroon kwam terug bij https://jcast.dev/blog/2026-12-15-jcast-dev-draait-op-quarkus-roq/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-waarom-ik-over-ai-unified-process-begin[de overstap van jcast.dev van Hugo naar Quarkus Roq]. Deze keer begon ik wel bij wat er al was. Voor ik iets herbouwde, liet ik de bestaande site terugvertalen naar use cases, elk met hun business rules. Dat werd mijn checklist tijdens de migratie. Elke regel moest ergens terechtkomen: in Java, in een template of in een test.
+
+Het leukste moment kwam achteraf. Een audit vergeleek de use cases met wat de site echt deed. Op een paar plaatsen klopte de beschrijving niet. Niet omdat de code fout was, maar omdat de use case iets vergeten of verkeerd begrepen had. Dan pas je de use case aan, niet de code. Ook dat is een keuze die je bewust maakt, in plaats van dat ze toevallig gebeurt.
+
+Deze blog volgt dezelfde aanpak. Wat de site doet, staat in negen use cases: posts bekijken, een post lezen, zoeken, publiceren, enzovoort. Elke test draagt een tag met de use case die hij bewaakt.
+
+.Een concreet voorbeeld: deze post
+[%collapsible]
+====
+Deze post staat al een tijdje in de repository, maar verschijnt pas op 28 december. Dat is geen toeval of handwerk. Het staat in de use case voor publiceren, als alternatieve flow:
+
+[source,markdown]
+----
+### A1: Draft Or Future Post
+
+**Trigger:** The post is marked as draft or dated in the future (step 4)  <1>
+**Flow:**
+
+1. System leaves the post, and the tags only it uses, out of the build.
+2. Use case continues at step 5; a post dated in the future goes live on its date (A7).  <2>
+----
+<1> De regel noemt het geval en de stap waarop het speelt.
+<2> Een andere alternatieve flow beschrijft hoe de site op die datum zelf opnieuw gepubliceerd wordt.
+
+De tests die dit gedrag controleren, dragen `@Tag("UC-007")`. Verandert deze regel ooit, dan weet ik meteen welke tests mee moeten.
+====
+
+== Waarom ik er telkens over begin
+
+Als ik het moet samenvatten voor een collega, komt het meestal hierop neer.
+
+*Iedereen kan meelezen.* Dit is voor mij het belangrijkste. Een use case is geschreven in gewone taal, niet in code. Ik kan met een functioneel analist, een business analist, een product owner of een scrum master over hetzelfde bestand praten. Zij begrijpen het, en ik weet dat de code en de tests ervan vertrekken. Dat maakt deze aanpak voor mij anders dan de meeste manieren om met AI te bouwen.
+
+*De beschrijving blijft, ook als de code verandert.* Een prompt is weg zodra het gesprek gesloten is. Een use case staat in de repository en wordt mee aangepast. Daardoor kan ik over drie maanden nog altijd lezen waarom iets zo werkt.
+
+*AI vult in, maar ik beslis.* De aanpak vraagt liever dan te gokken. Wat niet duidelijk is, wordt een open vraag die een mens beantwoordt. Dat past bij hoe ik met AI wil werken.
+
+*Je krijgt de rest erbij.* Een entiteitenmodel, een woordenlijst, architectuurbeslissingen: die ontstaan onderweg, zonder dat je er apart tijd voor moet maken. Vroeger was ik een grote fan van https://github.com/MrLesk/Backlog.md?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-waarom-ik-over-ai-unified-process-begin[Backlog.md] om mijn werk op te volgen. In JCast Studio is dat intussen weg. De status van een use case, van _Draft_ tot _Done_, zegt nu hoe ver iets staat.
+
+*Tests hebben een reden.* Elke test verwijst naar een stap of een regel. Simon noemt dat https://martinelli.ch/specification-coverage-vs-line-coverage/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-waarom-ik-over-ai-unified-process-begin[specification coverage in plaats van line coverage]. Je vraagt dan niet hoeveel regels code geraakt worden, maar of elke afgesproken regel gecontroleerd wordt.
+
+== Anderen beginnen ook
+
+Oumaima, die samen met mij JCast maakt, ging er al mee aan de slag. Nadat ik het haar een paar keer had aangeraden, gebruikte ze de AI Unified Process voor haar eigen blog. In https://www.ozerouali.com/nl/2026/12/14/quarkus-roq-in-het-klein/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-waarom-ik-over-ai-unified-process-begin[Maarten verhuisde jcast.dev. Ik deed het in het klein] schrijft ze hoe dat ging. Voor een blog klinkt het veel, maar het bleven vijf use cases. Eén regel bewaakt dat er niets van de reacties geladen wordt voor een lezer erom vraagt, en een test controleert dat. Haar besluit: de use cases dwingen je om duidelijk te zijn.
+
+Ook een aantal collega's is intussen aan het experimenteren. Ik probeer het hen op dezelfde manier te laten ontdekken: met een eigen project, een handvol use cases en zelf ervaren wat het oplevert.
+
+== Waar ik voorzichtig blijf
+
+Het is geen toverformule. Een paar dingen hou ik in het achterhoofd.
+
+Eerlijk: het is veel lezen. Use cases, alternatieve flows, business rules, open vragen. Wat helpt, is de vaste structuur. Je ziet snel het normale verloop, en de uitzonderingen lees je wanneer je ze nodig hebt.
+
+Een use case kan ook fout zijn. Dat zag ik bij jcast.dev. Je moet de beschrijving dus net zo goed nalezen als de code. Wie alles blind laat genereren, heeft alleen meer tekst om niet te lezen.
+
+Een bestaand systeem vraagt een andere start dan een nieuw. Dat heeft JCast Studio mij drie pogingen gekost. Beschrijf eerst wat er is, en gooi de oude code niet te vroeg weg.
+
+En het is geen waterval. Ik schrijf niet eerst alles uit om dan te bouwen. Ik werk per use case, in korte rondes, en pas aan wat ik bijleer. Simon schreef daar een stuk over met een titel die ik meteen onthouden heb: https://martinelli.ch/spec-driven-development-is-not-waterfall-in-a-hoodie/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-waarom-ik-over-ai-unified-process-begin[Spec-Driven Development is not Waterfall in a Hoodie].
+
+== Wat blijft hangen
+
+Voor mij is de AI Unified Process de manier waarop ik vandaag met AI software wil bouwen. Niet omdat het de nieuwste aanpak is, maar omdat ze iets terugbrengt dat met AI dreigde te verdwijnen: weten wat je systeem doet, en dat kunnen tonen aan wie er geen code voor leest.
+
+Wie wil proberen, kan klein beginnen. Neem een bestaand project, laat het terugvertalen naar use cases en lees wat eruit komt. Grote kans dat je regels tegenkomt die je allang vergeten was. Bij mij was dat elke keer zo.
