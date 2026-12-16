@@ -28,6 +28,7 @@
         <!-- 2.5.0 is built on Quarkus 3.40; 4.0.0 needs Quarkus 4. -->
         <quarkus-playwright.version>2.5.0</quarkus-playwright.version>
         <!-- 1.5.0 is built on Quarkus 3.40 and JUnit 6; 2.x needs Quarkus 4. -->
+        <axe-core-playwright.version>4.14.1</axe-core-playwright.version>
         <quarkus-cucumber.version>1.5.0</quarkus-cucumber.version>
         <!-- The browser tests of the finished site (search, comments and consent under the live security policy) need
              target/roq/ with its search index, which only exists after the generator and Pagefind ran. They are left
@@ -133,6 +134,19 @@
             <artifactId>quarkus-playwright</artifactId>
             <version>${quarkus-playwright.version}</version>
             <scope>test</scope>
+        </dependency>
+        <!-- WCAG 2.2 A and AA checks of every built page in the browser (UC-001 BR-006), with the Playwright above. -->
+        <dependency>
+            <groupId>com.deque.html.axe-core</groupId>
+            <artifactId>playwright</artifactId>
+            <version>${axe-core-playwright.version}</version>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.microsoft.playwright</groupId>
+                    <artifactId>playwright</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <!-- The use cases as Gherkin scenarios (src/test/resources/features/), run as Quarkus tests. -->
         <dependency>
