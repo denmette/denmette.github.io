@@ -83,9 +83,26 @@ final class BuiltSiteServer implements AutoCloseable {
      * host is recorded and aborted, or answered by {@code stubs} when it starts with one of its keys.
      */
     static BrowserContext context(Browser browser, List<String> outside, Map<String, String> stubs) {
-        BrowserContext context = browser.newContext();
+        return context(browser, new Browser.NewContextOptions(), outside, stubs);
+    }
+
+    /**
+     * The same, with options for the context, such as no JavaScript. A page of another local server, such as the
+     * fixture site of a test, gets the security policy of the live site too.
+     */
+    static BrowserContext context(Browser browser, Browser.NewContextOptions options, List<String> outside,
+            Map<String, String> stubs) {
+        BrowserContext context = browser.newContext(options);
         context.route("**/*", route -> {
             String url = route.request().url();
+            if (url.startsWith("http://127.0.0.1:") && "document".equals(route.request().resourceType())) {
+                com.microsoft.playwright.APIResponse response = route.fetch();
+                Map<String, String> headers = new java.util.HashMap<>(response.headers());
+                headers.putIfAbsent("content-security-policy", CSP);
+                route.fulfill(new com.microsoft.playwright.Route.FulfillOptions().setResponse(response)
+                        .setHeaders(headers));
+                return;
+            }
             if (url.startsWith("http://127.0.0.1:") || url.startsWith("data:")) {
                 route.resume();
                 return;

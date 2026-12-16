@@ -20,6 +20,7 @@ rectangle "casteels.dev" {
     usecase "UC-008\nMeet The Author" as UC008
     usecase "UC-009\nWrite Content in AsciiDoc" as UC009
     usecase "UC-010\nFollow The Blog" as UC010
+    usecase "UC-011\nView A Larger Image" as UC011
 }
 
 reader --> UC001
@@ -29,6 +30,7 @@ reader --> UC004
 reader --> UC006
 reader --> UC008
 reader --> UC010
+reader --> UC011
 searchengine --> UC005
 author --> UC007
 author --> UC009

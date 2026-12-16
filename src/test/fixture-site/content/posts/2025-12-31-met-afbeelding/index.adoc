@@ -1,0 +1,33 @@
+---
+title: "Met afbeelding"
+description: "Beschrijving van Met afbeelding."
+summary: "Samenvatting van Met afbeelding."
+author: "Maarten"
+date: 2025-12-31
+lastmod: 2025-12-31
+slug: "202512-met-afbeelding"
+draft: false
+tags: [beta]
+cover:
+  image: "cover.webp"
+  alt: "Een groen vlak"
+images: ["cover.webp"]
+---
+
+Een post met een grotere afbeelding, zoals een volledige schermafdruk naast een detail ervan (UC-011).
+
+++++
+<figure class="editorial-figure">
+++++
+
+image::cover.webp["Een detail van het groene vlak"]
+
+++++
+<figcaption><strong>Het vlak</strong><span>Een detail. <a href="volledig.png" title="Het volledige groene vlak, hoger dan breed">Bekijk het volledige vlak.</a></span></figcaption></figure>
+++++
+
+Zonder titel neemt de pop-over de tekst van de link: link:volledig.png[Het volledige vlak in AsciiDoc].
+
+Een afbeelding op een andere site blijft een gewone link: https://example.org/beeld.png[Een beeld op een andere site].
+
+Het einde van de tekst, onder de afbeelding.

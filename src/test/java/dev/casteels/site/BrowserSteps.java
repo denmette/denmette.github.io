@@ -28,7 +28,8 @@ import static org.assertj.core.api.Assertions.assertThat;
  * The steps of the scenarios tagged {@code @built-site}: the finished site of target/roq/ in a headless Chromium, as
  * CloudFront serves it and under the security policy of the live site (see {@link BuiltSiteServer}). Requests to other
  * hosts are recorded and aborted, or answered by a stand-in, so nothing leaves the machine. Used by UC-001 (keyboard),
- * UC-002 (comments), UC-004 (search) and UC-006 (analytics consent).
+ * UC-002 (comments), UC-004 (search), UC-006 (analytics consent), and by UC-011 (the pop-over of a larger image) with
+ * {@code @browser} on the fixture site, under the same security policy.
  */
 public class BrowserSteps {
 
@@ -55,10 +56,13 @@ public class BrowserSteps {
     private Page page;
     private final List<String> outside = new CopyOnWriteArrayList<>();
     private boolean doNotTrack;
+    private boolean noJavaScript;
+    private Page newTab;
+    private Object scrolledTo;
 
     // ------------------------------------------------------------------ the browser and its evidence
 
-    @Before("@built-site")
+    @Before("@built-site or @browser")
     public void record(Scenario scenario) throws Exception {
         startOnce();
         String uri = URI.create(scenario.getUri().toString()).getSchemeSpecificPart();
@@ -67,7 +71,7 @@ public class BrowserSteps {
         evidence = new BrowserEvidence(feature, name.length() > 80 ? name.substring(0, 80) : name);
     }
 
-    @After("@built-site")
+    @After("@built-site or @browser")
     public void keepOnFailure(Scenario scenario) {
         if (visit != null) {
             visit.close();
@@ -98,7 +102,8 @@ public class BrowserSteps {
     /** The browser context of this scenario: made on first use, so a step before it can change how it is made. */
     private BrowserEvidence.Visit visit() {
         if (visit == null) {
-            BrowserContext context = BuiltSiteServer.context(browser, outside, Map.of());
+            BrowserContext context = BuiltSiteServer.context(browser,
+                    new Browser.NewContextOptions().setJavaScriptEnabled(!noJavaScript), outside, Map.of());
             if (doNotTrack) {
                 context.addInitScript("Object.defineProperty(navigator, 'doNotTrack', { get: () => '1' });");
             }
@@ -111,6 +116,20 @@ public class BrowserSteps {
     public void doNotTrack() {
         assertThat(visit).as("set before the browser opens a page").isNull();
         doNotTrack = true;
+    }
+
+    @Given("the Reader's browser runs no JavaScript")
+    public void noJavaScript() {
+        assertThat(visit).as("set before the browser opens a page").isNull();
+        noJavaScript = true;
+    }
+
+    @Given("the Reader opens the fixture post {string} in a browser")
+    public void opensFixturePost(String folder) {
+        // The fixture site of FixtureSiteBrowserTest, as @RoqAndRoll serves it to the tests.
+        page = visit().newPage();
+        page.navigate("http://127.0.0.1:" + io.restassured.RestAssured.port + SiteSteps.fixturePost(folder).path());
+        page.waitForLoadState(LoadState.NETWORKIDLE);
     }
 
     @When("the Reader opens {string} in a browser")
@@ -273,4 +292,157 @@ public class BrowserSteps {
         assertThat(page.locator("[data-cookie-banner]").isVisible()).isFalse();
     }
 
+
+    // ------------------------------------------------------------------ UC-011 the pop-over of a larger image
+
+    private static final String DIALOG = "dialog.image-viewer";
+    private static final String CLOSE = DIALOG + " [data-image-viewer-close]";
+
+    private Locator link(String text) {
+        return page.locator("main a").filter(new Locator.FilterOptions().setHasText(text)).first();
+    }
+
+    @When("the Reader clicks the link {string}")
+    public void clicksLink(String text) {
+        link(text).click();
+    }
+
+    @When("the Reader clicks the link {string} with Ctrl or Cmd")
+    public void clicksLinkForNewTab(String text) {
+        newTab = page.context().waitForPage(() -> link(text).click(new Locator.ClickOptions()
+                .setModifiers(List.of(com.microsoft.playwright.options.KeyboardModifier.CONTROLORMETA))));
+    }
+
+    @When("the Reader moves the focus to the link {string}")
+    public void focusesLink(String text) {
+        link(text).focus();
+    }
+
+    @When("the Reader clicks the close button of the pop-over")
+    public void clicksClose() {
+        page.locator(CLOSE).click();
+    }
+
+    @When("the Reader clicks next to the image")
+    public void clicksNextToImage() {
+        // The bottom left corner of the window: the margin of the pop-over, outside the image.
+        int height = page.viewportSize().height;
+        page.mouse().click(4, height - 4);
+    }
+
+    @When("the Reader scrolls down with the mouse wheel")
+    public void scrolls() {
+        scrolledTo = page.evaluate("window.scrollY");
+        page.mouse().move(page.viewportSize().width / 2.0, page.viewportSize().height / 2.0);
+        page.mouse().wheel(0, 1500);
+        page.waitForTimeout(400);
+    }
+
+    @Then("the post behind the pop-over has kept its place")
+    public void keptPlace() {
+        assertThat(page.evaluate("window.scrollY")).isEqualTo(scrolledTo);
+        assertThat(page.evaluate("document.documentElement.scrollHeight > window.innerHeight + 200"))
+                .as("the post is long enough to scroll").isEqualTo(true);
+    }
+
+    @Then("the pop-over is open and announced as {string}")
+    public void popOverOpen(String name) {
+        assertThat(page.evaluate("document.querySelector('" + DIALOG + "').matches(':modal')")).isEqualTo(true);
+        assertThat(page.getByRole(com.microsoft.playwright.options.AriaRole.DIALOG,
+                new Page.GetByRoleOptions().setName(name).setExact(true)).count()).isEqualTo(1);
+    }
+
+    @Then("it shows {string} from its top, at its own width, described as {string}")
+    public void showsFromTop(String name, String description) {
+        Locator image = page.locator(DIALOG + " img");
+        image.evaluate("img => img.decode()");
+        @SuppressWarnings("unchecked")
+        Map<String, Object> shown = (Map<String, Object>) image.evaluate("""
+                img => { const r = img.getBoundingClientRect(), d = img.closest('dialog');
+                  const room = d.clientWidth - parseFloat(getComputedStyle(d).paddingLeft)
+                    - parseFloat(getComputedStyle(d).paddingRight);
+                  return { src: img.currentSrc, alt: img.alt, top: r.top, left: r.left, right: r.right,
+                    width: r.width, natural: img.naturalWidth / img.naturalHeight, shown: r.width / r.height,
+                    naturalWidth: img.naturalWidth, stated: Number(img.getAttribute('width')),
+                    expected: Math.min(img.naturalWidth, room), tall: r.bottom > innerHeight }; }""");
+        assertThat((String) shown.get("src")).endsWith("/" + name);
+        assertThat(shown.get("alt")).isEqualTo(description);
+        assertThat(((Number) shown.get("top")).doubleValue()).as("from the top of the pop-over").isBetween(0.0, 24.0);
+        assertThat(((Number) shown.get("left")).doubleValue()).as("within the window").isGreaterThanOrEqualTo(0);
+        assertThat(((Number) shown.get("right")).doubleValue()).as("within the window")
+                .isLessThanOrEqualTo(page.viewportSize().width);
+        assertThat(((Number) shown.get("width")).doubleValue()).as("its own width, or the window's when narrower")
+                .isCloseTo(((Number) shown.get("expected")).doubleValue(), org.assertj.core.data.Offset.offset(1.0));
+        assertThat(((Number) shown.get("shown")).doubleValue()).as("whole, not cropped or stretched")
+                .isCloseTo(((Number) shown.get("natural")).doubleValue(), org.assertj.core.data.Offset.offset(0.02));
+        assertThat(((Number) shown.get("naturalWidth")).intValue()).as("the original, not a smaller variant")
+                .isEqualTo(((Number) shown.get("stated")).intValue());
+        assertThat(shown.get("tall")).as("the fixture image is taller than the window, so the pop-over scrolls")
+                .isEqualTo(true);
+    }
+
+    @Then("the bottom of the image is in view, with the close button")
+    public void bottomInView() {
+        page.waitForTimeout(400);
+        assertThat(page.evaluate("document.querySelector('" + DIALOG + " img').getBoundingClientRect().bottom"
+                + " <= innerHeight")).as("scrolled to the bottom of the image").isEqualTo(true);
+        assertThat(page.locator(CLOSE).isVisible()).isTrue();
+        assertThat(page.evaluate("(() => { const r = document.querySelector('" + CLOSE + "').getBoundingClientRect();"
+                + " return r.top >= 0 && r.bottom <= innerHeight; })()")).as("the close button in view").isEqualTo(true);
+    }
+
+    @Then("the focus is on the close button of the pop-over")
+    public void focusOnClose() {
+        assertThat(page.evaluate("document.activeElement.matches('" + CLOSE + "')")).isEqualTo(true);
+    }
+
+    @Then("the focus is on the close button of the pop-over, which shows where the focus is")
+    public void focusOnCloseVisible() {
+        focusOnClose();
+        assertThat(page.evaluate("(() => { const s = getComputedStyle(document.activeElement);"
+                + " return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; })()")).isEqualTo(true);
+    }
+
+    @Then("the close button is at least 44 by 44 pixels and says what it does")
+    public void closeButton() {
+        var box = page.locator(CLOSE).boundingBox();
+        assertThat(box.width).isGreaterThanOrEqualTo(44);
+        assertThat(box.height).isGreaterThanOrEqualTo(44);
+        assertThat(page.locator(DIALOG).getByRole(com.microsoft.playwright.options.AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName("Sluit de afbeelding").setExact(true)).count()).isEqualTo(1);
+    }
+
+    @Then("the next {int} presses of Tab never reach the post behind the pop-over")
+    public void tabStaysInside(int presses) {
+        for (int i = 1; i <= presses; i++) {
+            page.keyboard().press("Tab");
+            assertThat(page.evaluate("(() => { const a = document.activeElement;"
+                    + " return !a || a === document.body || a.closest('" + DIALOG + "') !== null; })()"))
+                    .as("after Tab " + i).isEqualTo(true);
+            assertThat(page.evaluate("document.querySelector('" + DIALOG + "').open")).as("after Tab " + i)
+                    .isEqualTo(true);
+        }
+    }
+
+    @Then("the pop-over is closed")
+    public void popOverClosed() {
+        assertThat(page.evaluate("!(document.querySelector('" + DIALOG + "') || {}).open")).isEqualTo(true);
+    }
+
+    @Then("the focus is on the link {string}")
+    public void focusOnLink(String text) {
+        assertThat(page.evaluate("document.activeElement.textContent.trim()")).isEqualTo(text);
+    }
+
+    @Then("the image {string} opens in a new tab")
+    public void opensInNewTab(String name) {
+        newTab.waitForLoadState();
+        assertThat(newTab.url()).endsWith("/" + name);
+    }
+
+    @Then("the browser shows the image {string}")
+    public void showsImage(String name) {
+        page.waitForURL("**/" + name);
+        assertThat(page.url()).endsWith("/" + name);
+    }
 }
