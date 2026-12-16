@@ -62,9 +62,27 @@ Feature: UC-001 Browse Posts
 
   Rule: BR-006 Every page works by keyboard and screen reader
 
+    # The checklist of docs/a11y-checklist.md, on every page of the built site, as far as a tool can judge it.
     @built-site
     Scenario: Every page of the built site meets WCAG 2.2 A and AA, as far as a tool can check it
       Then no page of the built site has a WCAG 2.2 A or AA violation that axe-core finds, in light and in dark mode
+      And every page of the built site has one first-level heading, no skipped heading level, and every part of it in a landmark
+
+    @built-site
+    Scenario: Every page can be used with the keyboard alone, and always shows where the focus is
+      Then on every page of the built site, Tab reaches every link, button and field in the order of the page, and Shift+Tab goes back the same way
+      And on every page of the built site, in light and in dark mode, everything Tab reaches shows a focus outline of at least 2 pixels with a contrast of at least 3:1, and nothing covers it
+
+    @built-site
+    Scenario: Every page fits a narrow window, and stands still for a Reader who asks for less motion
+      Then every page of the built site fits a window 320 pixels wide without scrolling sideways; only code blocks scroll
+      And with less motion asked for, nothing on any page of the built site moves or fades
+
+    @built-site
+    Scenario: Every link, button and image says what it is
+      Then no link on any page of the built site says only "hier", "klik hier", "lees meer", "meer" or "link"
+      And every page of the built site does all its clicking with real links and buttons
+      And every image on every page of the built site is described, not by its file name, or hidden as decoration
 
     Scenario Outline: Every page has a skip link first, the landmarks and one first-level heading
       Given the Reader opens "<page>"

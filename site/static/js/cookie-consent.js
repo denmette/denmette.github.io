@@ -238,12 +238,24 @@
     });
   }
 
+  // While the banner is shown it covers the bottom of the window: room below the page, and scrolling that keeps the
+  // element with the focus above it (WCAG 2.4.11).
+  function reserveRoom() {
+    var height = banner.classList.contains("hidden") ? "" : banner.offsetHeight + "px";
+    document.body.style.paddingBottom = height;
+    document.documentElement.style.scrollPaddingBottom = height;
+  }
+
+  window.addEventListener("resize", reserveRoom);
+
   function showBanner() {
     banner.classList.remove("hidden");
+    reserveRoom();
   }
 
   function hideBanner() {
     banner.classList.add("hidden");
+    reserveRoom();
   }
 
   var lastFocused = null;

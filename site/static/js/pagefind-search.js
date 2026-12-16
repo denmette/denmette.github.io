@@ -80,7 +80,7 @@ import * as pagefind from "/pagefind/pagefind.js";
     var titleLink = document.createElement("a");
     titleLink.href = result.url;
     titleLink.className =
-      "text-lg font-semibold text-slate-900 underline-offset-4 hover:text-moss hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 dark:text-slate-100 dark:hover:text-mustard dark:focus-visible:ring-moss/70 dark:focus-visible:ring-offset-slate-950";
+      "text-lg font-semibold text-slate-900 underline-offset-4 hover:text-moss hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 dark:text-slate-100 dark:hover:text-mustard dark:focus-visible:ring-mustard dark:focus-visible:ring-offset-slate-950";
     titleLink.textContent = title;
 
     var metaWrap = document.createElement("div");

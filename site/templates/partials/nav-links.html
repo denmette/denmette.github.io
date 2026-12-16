@@ -7,7 +7,7 @@
   {#for item in cdi:blog.menu}
   {#let current=page.isCurrent(item.url)}
   <li>
-    <a class="rounded px-2 py-1 text-slate-700 hover:text-moss hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss dark:text-slate-300 dark:hover:text-mustard dark:focus-visible:outline-moss {#if current}text-moss dark:text-mustard{/if}" href="{=item.url}"{#if current} aria-current="page"{/if}>{=item.name}</a>
+    <a class="rounded px-2 py-1 text-slate-700 hover:text-moss hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss dark:text-slate-300 dark:hover:text-mustard dark:focus-visible:outline-mustard {#if current}text-moss dark:text-mustard{/if}" href="{=item.url}"{#if current} aria-current="page"{/if}>{=item.name}</a>
   </li>
   {/let}
   {/for}

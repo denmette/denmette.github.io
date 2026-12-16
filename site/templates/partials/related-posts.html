@@ -10,7 +10,7 @@
           {#for match in matches}
             <article class="rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-moss hover:bg-eggshell dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700 dark:hover:bg-slate-900/80">
               <a
-                class="block rounded-2xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-moss/70 dark:focus-visible:ring-offset-slate-950"
+                class="block rounded-2xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-mustard dark:focus-visible:ring-offset-slate-950"
                 href="{=match.url}"
               >
                 <div class="space-y-2">
@@ -29,7 +29,7 @@
             {#if newer}
               <div class="group relative min-w-0 w-full">
                 <a
-                  class="inline-flex w-full min-w-0 max-w-full items-center gap-3 overflow-hidden rounded-full border border-slate-200 bg-white px-4 py-2 text-left text-slate-700 shadow-sm transition hover:border-moss hover:text-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-mustard dark:hover:text-mustard dark:focus-visible:outline-moss"
+                  class="inline-flex w-full min-w-0 max-w-full items-center gap-3 overflow-hidden rounded-full border border-slate-200 bg-white px-4 py-2 text-left text-slate-700 shadow-sm transition hover:border-moss hover:text-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-mustard dark:hover:text-mustard dark:focus-visible:outline-mustard"
                   href="{=newer.url}"
                   rel="next"
                   title="{=newer.title}"
@@ -45,7 +45,7 @@
             {#if older}
               <div class="group relative min-w-0 w-full">
                 <a
-                  class="inline-flex w-full min-w-0 max-w-full items-center gap-3 overflow-hidden rounded-full border border-slate-200 bg-white px-4 py-2 text-right text-slate-700 shadow-sm transition hover:border-moss hover:text-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-mustard dark:hover:text-mustard dark:focus-visible:outline-moss"
+                  class="inline-flex w-full min-w-0 max-w-full items-center gap-3 overflow-hidden rounded-full border border-slate-200 bg-white px-4 py-2 text-right text-slate-700 shadow-sm transition hover:border-moss hover:text-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-mustard dark:hover:text-mustard dark:focus-visible:outline-mustard"
                   href="{=older.url}"
                   rel="prev"
                   title="{=older.title}"
