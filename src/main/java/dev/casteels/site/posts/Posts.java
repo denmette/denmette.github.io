@@ -205,7 +205,7 @@ public final class Posts {
     }
 
     /** Published posts with a tag, newest first (UC-003 Step 2). */
-    static List<DocumentPage> taggedWith(Site site, String key) {
+    public static List<DocumentPage> taggedWith(Site site, String key) {
         return newestFirst(site).stream().filter(post -> tags(post).stream().map(Posts::tagKey).anyMatch(key::equals))
                 .toList();
     }
@@ -222,6 +222,11 @@ public final class Posts {
     }
 
     record TagCount(String key, int count) {
+    }
+
+    /** The key of every tag of a published post, in alphabetical order (UC-003 Step 1). */
+    public static List<String> tagKeysInUse(Site site) {
+        return tagDirectory(site).stream().map(TagCount::key).toList();
     }
 
     // ---------------------------------------------------------------- related posts

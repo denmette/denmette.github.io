@@ -1,0 +1,5 @@
+---
+link: /index.xml
+sitemap: false
+---
+{#include partials/feed feed=site.blogFeed(page.url.path) /}{! The feed of every post (UC-010 BR-001); the same feed is at /posts/index.xml. !}

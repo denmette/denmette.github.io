@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>{! An RSS 2.0 feed (UC-010): the posts of the feed, newest first, each with its summary and cover; the summary,
+   not the whole text, so the reader reads the post on the site (BR-004). Used for the feed of every post and for the
+   feed of each tag. Param: feed, a dev.casteels.site.feeds.Feed. !}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>{=feed.title}</title>
+    <link>{=feed.home}</link>
+    <description>{=feed.description}</description>
+    <language>{=cdi:blog.locale}</language>
+    <atom:link href="{=feed.self}" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>{=feed.date}</lastBuildDate>
+{#for post in feed.posts}
+    <item>
+      <title>{=post.title}</title>
+      <link>{=post.url.absolute}</link>
+      <guid isPermaLink="true">{=post.url.absolute}</guid>
+      <pubDate>{=post.date.rssDate}</pubDate>
+      <dc:creator>{=cdi:blog.author}</dc:creator>
+{#for key in post.tagKeys}
+      <category>{=key.tagTitle}</category>
+{/for}
+      <description>{=post.summary}</description>
+{#if post.data.cover.image}
+      <media:content url="{=post.socialImage}" medium="image" type="image/webp"/>
+{/if}
+    </item>
+{/for}
+  </channel>
+</rss>

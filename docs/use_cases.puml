@@ -7,6 +7,7 @@ actor "Release Scheduler" as scheduler
 actor "Search Engine" as searchengine
 actor "Comment Service" as comments
 actor "Analytics Provider" as analytics
+actor "Feed Reader" as feedreader
 
 rectangle "casteels.dev" {
     usecase "UC-001\nBrowse Posts" as UC001
@@ -18,6 +19,7 @@ rectangle "casteels.dev" {
     usecase "UC-007\nPublish Post" as UC007
     usecase "UC-008\nMeet The Author" as UC008
     usecase "UC-009\nWrite Content in AsciiDoc" as UC009
+    usecase "UC-010\nFollow The Blog" as UC010
 }
 
 reader --> UC001
@@ -26,6 +28,7 @@ reader --> UC003
 reader --> UC004
 reader --> UC006
 reader --> UC008
+reader --> UC010
 searchengine --> UC005
 author --> UC007
 author --> UC009
@@ -34,5 +37,6 @@ scheduler --> UC007
 UC002 --> comments
 UC006 --> analytics
 UC007 --> searchengine
+UC010 --> feedreader
 
 @enduml

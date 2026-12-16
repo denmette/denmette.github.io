@@ -74,7 +74,8 @@ A later page of a list asks not to be indexed, and is not in the sitemap.
 
 ### BR-005: One Address Per Page
 
-Every page names its own address as the canonical one; there is no feed.
+Every page names its own address as the canonical one. The feed of the blog is no page: it is not in the sitemap
+(UC-010 BR-001).
 
 ### BR-006: Preview Image
 

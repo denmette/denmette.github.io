@@ -69,7 +69,8 @@ DRY_RUN=true PREVIOUS_SITEMAP=target/live-sitemap.xml bash scripts/submit-indexn
 - `src/test/`: de tests per use case, de vastgelegde live site (`resources/live/`) en een kleine testsite
   (`fixture-site/`) voor de randgevallen
 - `scripts/`: controles en publicatiescripts
-- `docs/use_cases/`: wat de site doet, als use cases; elke test verwijst naar zijn use case met `@Tag("UC-00x")`
+- `docs/use_cases/`: wat de site doet, als use cases; elke test verwijst naar zijn use case met `@Tag("UC-0xx")`
+- `src/test/resources/features/`: de scenario’s van een use case in Gherkin (Cucumber)
 - `ai/`: herbruikbare instructies en skills; het JSON-LD-instructiebestand is een publieke download vanuit een blogpost
 - `infra/`: Terraform voor S3, CloudFront, certificaten, DNS en de security headers
 
@@ -194,4 +195,12 @@ Tests verwijzen met `@Tag("UC-009")` naar de scenario’s en regels voor AsciiDo
 
 ```sh
 TZ=Europe/Brussels ./mvnw test -Dgroups=UC-009
+```
+
+Nieuwe use cases krijgen hun scenario’s in Gherkin, leesbaar zonder de code te kennen: één `.feature` per use case
+onder `src/test/resources/features/`, uitgevoerd met [quarkus-cucumber](https://github.com/quarkiverse/quarkus-cucumber)
+tegen de gegenereerde site. UC-010 (RSS) is de eerste:
+
+```sh
+TZ=Europe/Brussels ./mvnw test -Dgroups=UC-010
 ```
