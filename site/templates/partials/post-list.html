@@ -1,7 +1,7 @@
 {! The posts of a list page, five per page (UC-001): on the first page the newest post is featured. Params: posts
    (the posts of this page), paginator, intro=true for the introduction of the home page. !}
 <div class="mx-auto flex w-full max-w-3xl flex-col gap-6 text-slate-800 dark:text-slate-100">
-    <h1 class="hidden">Laatste posts</h1>
+    <h1 class="sr-only">Laatste posts</h1>
     <div class="flex flex-col gap-6">
       {#let first=paginator.isFirst}
       {#if first && intro??}

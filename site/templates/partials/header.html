@@ -1,7 +1,7 @@
 <header class="mx-auto max-w-3xl px-6 py-6">
   <div class="flex items-center gap-3">
     <a
-      class="inline-flex min-w-0 items-center gap-3 rounded-full text-slate-900 hover:text-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss dark:text-slate-100 dark:hover:text-mustard dark:focus-visible:outline-moss"
+      class="inline-flex min-w-0 items-center gap-3 rounded-full text-slate-900 hover:text-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss dark:text-slate-100 dark:hover:text-mustard dark:focus-visible:outline-mustard"
       href="/"
     >
       {=page.img(cdi:blog.avatar, "Een foto van Maarten", "h-9 w-9 shrink-0 rounded-full border border-slate-200 object-cover dark:border-slate-800", "36px")}
@@ -10,7 +10,7 @@
     <div class="ml-auto flex items-center gap-3 md:gap-4">
       {#include partials/nav-links navClass="flex items-center gap-3 text-sm font-semibold" navLabel="Hoofdnavigatie" desktop=true /}
       <button
-        class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white p-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 motion-reduce:transition-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:text-white dark:focus-visible:ring-moss/70 dark:focus-visible:ring-offset-slate-950 md:hidden"
+        class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white p-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 motion-reduce:transition-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:text-white dark:focus-visible:ring-mustard dark:focus-visible:ring-offset-slate-950 md:hidden"
         type="button"
         aria-expanded="false"
         aria-controls="mobile-nav"
@@ -20,7 +20,7 @@
         {=cdi:icons.svg("menu-2", "h-5 w-5", 20)}
       </button>
       <button
-        class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white p-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 motion-reduce:transition-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:text-white dark:focus-visible:ring-moss/70 dark:focus-visible:ring-offset-slate-950"
+        class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white p-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 motion-reduce:transition-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:text-white dark:focus-visible:ring-mustard dark:focus-visible:ring-offset-slate-950"
         type="button"
         aria-pressed="false"
         aria-label="Wissel naar donkere modus"

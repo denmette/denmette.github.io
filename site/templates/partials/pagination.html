@@ -3,7 +3,7 @@
   <nav aria-label="Paginering" class="mt-6 flex w-full flex-wrap items-center justify-between gap-4 text-sm text-slate-700 dark:text-slate-200">
     <div class="flex items-center gap-2">
       {#if paginator.previous}
-        <a class="inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-moss hover:text-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss motion-reduce:transition-none dark:border-slate-800 dark:text-slate-200 dark:hover:border-mustard dark:hover:text-mustard dark:focus-visible:outline-moss" href="{=paginator.previous}" rel="prev">
+        <a class="inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-moss hover:text-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss motion-reduce:transition-none dark:border-slate-800 dark:text-slate-200 dark:hover:border-mustard dark:hover:text-mustard dark:focus-visible:outline-mustard" href="{=paginator.previous}" rel="prev">
           <span aria-hidden="true">←</span>
           Vorige
         </a>
@@ -23,7 +23,7 @@
             {=num}
           </span>
         {#else}
-          <a class="inline-flex min-w-10 items-center justify-center rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-moss hover:text-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss motion-reduce:transition-none dark:border-slate-800 dark:text-slate-200 dark:hover:border-mustard dark:hover:text-mustard dark:focus-visible:outline-moss" href="{=paginator.pageUrl(num)}" aria-label="Pagina {=num}">
+          <a class="inline-flex min-w-10 items-center justify-center rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-moss hover:text-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss motion-reduce:transition-none dark:border-slate-800 dark:text-slate-200 dark:hover:border-mustard dark:hover:text-mustard dark:focus-visible:outline-mustard" href="{=paginator.pageUrl(num)}" aria-label="Pagina {=num}">
             {=num}
           </a>
         {/if}
@@ -31,7 +31,7 @@
     </div>
     <div class="flex items-center gap-2">
       {#if paginator.next}
-        <a class="inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-moss hover:text-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss motion-reduce:transition-none dark:border-slate-800 dark:text-slate-200 dark:hover:border-mustard dark:hover:text-mustard dark:focus-visible:outline-moss" href="{=paginator.next}" rel="next">
+        <a class="inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-moss hover:text-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss motion-reduce:transition-none dark:border-slate-800 dark:text-slate-200 dark:hover:border-mustard dark:hover:text-mustard dark:focus-visible:outline-mustard" href="{=paginator.next}" rel="next">
           Volgende
           <span aria-hidden="true">→</span>
         </a>

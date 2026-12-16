@@ -84,4 +84,7 @@ the main menu, the main content and a footer as landmarks; exactly one first-lev
 levels; a visible focus mark on every link and button in light and dark mode; no animation when the reader asked
 for reduced motion. The main menu marks the page the reader is on. A code block that scrolls sideways can be reached
 by keyboard. Every page meets WCAG 2.2 level A and AA in light and dark mode: no page has a violation that
-axe-core finds. What a tool cannot judge is checked by hand with docs/a11y-checklist.md.
+axe-core finds; Tab reaches every control in the order of the page and back; every focused control shows a focus
+outline of at least 2 pixels and 3:1 contrast that nothing covers; every page fits a window 320 pixels wide; nothing
+moves when the reader asks for less motion; links say where they lead, only real links and buttons are clickable and
+images are described. What a tool cannot judge is checked by hand with docs/a11y-checklist.md.

@@ -91,6 +91,16 @@ public class BrowserSteps {
         }
     }
 
+    /** The browser the scenarios share, started by the hook of a {@code @built-site} or {@code @browser} scenario. */
+    static Browser browser() {
+        return browser;
+    }
+
+    /** The finished site of target/roq/, served as CloudFront serves it. */
+    static BuiltSiteServer site() {
+        return site;
+    }
+
     private static synchronized void startOnce() throws Exception {
         if (site == null) {
             site = new BuiltSiteServer();
@@ -147,44 +157,6 @@ public class BrowserSteps {
     @Then("the browser reports no violation of the security policy")
     public void noViolations() {
         assertThat(BuiltSiteServer.violations(page)).as("security policy violations").isEmpty();
-    }
-
-    // ------------------------------------------------------------------ UC-001 WCAG
-
-    @Then("no page of the built site has a WCAG 2.2 A or AA violation that axe-core finds, in light and in dark mode")
-    public void wcag() throws java.io.IOException {
-        List<String> pages;
-        try (var files = java.nio.file.Files.walk(BuiltSiteServer.SITE)) {
-            pages = files.map(BuiltSiteServer.SITE::relativize).map(Path::toString)
-                    .filter(f -> f.endsWith(".html") && !f.startsWith("pagefind/"))
-                    .map(f -> "/" + f.replaceFirst("index\\.html$", "")).sorted().toList();
-        }
-        assertThat(pages).as("the pages of the built site").hasSizeGreaterThan(20);
-        List<String> violations = new java.util.ArrayList<>();
-        for (var scheme : List.of(com.microsoft.playwright.options.ColorScheme.LIGHT,
-                com.microsoft.playwright.options.ColorScheme.DARK)) {
-            BrowserContext context = BuiltSiteServer.context(browser,
-                    new Browser.NewContextOptions().setColorScheme(scheme), outside, Map.of());
-            try {
-                for (String path : pages) {
-                    Page each = context.newPage();
-                    each.navigate(site.url(path));
-                    each.waitForLoadState(LoadState.NETWORKIDLE);
-                    var results = new com.deque.html.axecore.playwright.AxeBuilder(each)
-                            .withTags(List.of("wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa")).analyze();
-                    for (var rule : results.getViolations()) {
-                        for (var node : rule.getNodes()) {
-                            violations.add(path + " (" + scheme.name().toLowerCase() + "): " + rule.getId() + " "
-                                    + node.getTarget() + ": " + rule.getHelp());
-                        }
-                    }
-                    each.close();
-                }
-            } finally {
-                context.close();
-            }
-        }
-        assertThat(violations).as("WCAG violations on %d pages", pages.size()).isEmpty();
     }
 
     // ------------------------------------------------------------------ UC-001 keyboard
