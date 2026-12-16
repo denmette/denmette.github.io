@@ -7,7 +7,7 @@ Feature: UC-010 Follow The Blog
   So that I do not have to visit the site to learn what is new
 
   Scenario: Main success scenario: the Reader follows the blog
-    Given the Reader gives the Feed Reader the address of the home page
+    Given the Reader opens "/"
     When the Feed Reader looks for the feed the page names
     Then it finds the feed "Maarten's Blog" at "https://casteels.dev/index.xml"
     When the Feed Reader fetches "/index.xml"
@@ -24,12 +24,12 @@ Feature: UC-010 Follow The Blog
 
     Scenario: The feeds are no pages for the search engines
       When the Search Engine reads the sitemap
-      Then no feed is listed in it
+      Then the sitemap does not list "index.xml"
 
   Rule: BR-002 Feed discovery
 
     Scenario Outline: Every page names the feed of the blog
-      Given the Reader is on "<page>"
+      Given the Reader opens "<page>"
       When the Feed Reader looks for the feed the page names
       Then it finds the feed "Maarten's Blog" at "https://casteels.dev/index.xml"
 
@@ -42,12 +42,12 @@ Feature: UC-010 Follow The Blog
         | /privacy/   |
 
     Scenario: A post names the feed of the blog
-      Given the Reader is on the newest post
+      Given the Reader opens the newest post
       When the Feed Reader looks for the feed the page names
       Then it finds the feed "Maarten's Blog" at "https://casteels.dev/index.xml"
 
     Scenario: A3 A topic page names the feed of the blog and the feed of its topic
-      Given the Reader is on "/tags/java/"
+      Given the Reader opens "/tags/java/"
       When the Feed Reader looks for the feed the page names
       Then it finds the feed "Maarten's Blog" at "https://casteels.dev/index.xml"
       And it finds the feed "Java | Maarten's Blog" at "https://casteels.dev/tags/java/index.xml"

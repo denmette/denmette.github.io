@@ -1,0 +1,22 @@
+# The scenarios and rules of docs/use_cases/UC-008-meet-the-author.md.
+@UC-008
+Feature: UC-008 Meet The Author
+  As a Reader
+  I want to know who writes the blog and how the site treats my data
+  So that I know whom I am reading and what is measured
+
+  Scenario: Step 2, BR-001: the page about the author shows the portrait and the profiles
+    Given the Reader opens "/over-mij/"
+    Then the page has a first-level heading
+    And the portrait states its width, its height and a description
+    And the page links at least 4 profiles of the author
+    And every profile opens on the other site, in a new tab, with a name a screen reader reads out
+
+  Scenario: Step 4: the privacy page explains what is stored and measured
+    Given the Reader opens "/privacy/"
+    Then the page has the title of its front matter in "privacy/index.adoc"
+    And the page explains the cookies
+
+  Scenario: A1 Unknown address
+    Given the Reader opens "/404.html"
+    Then the main content links the home page and the tag overview

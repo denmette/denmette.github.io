@@ -1,0 +1,182 @@
+package dev.casteels.site;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import io.cucumber.java.en.Then;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+
+import static dev.casteels.site.SiteSupport.*;
+import static org.assertj.core.api.Assertions.assertThat;
+
+/** The workflows of .github/workflows/ that build, check, publish and announce the site, read as data (UC-007). */
+public class WorkflowSteps {
+
+    /** The workflow the scenario is about, as the last step named it. */
+    private JsonNode workflow;
+
+    @Then("the workflows are {string}, {string}, {string} and {string}, and no {string}")
+    public void workflows(String a, String b, String c, String d, String absent) throws Exception {
+        assertThat(files()).contains(a, b, c, d).doesNotContain(absent);
+    }
+
+    private static List<String> files() throws Exception {
+        try (Stream<Path> list = Files.list(Path.of(".github/workflows"))) {
+            return list.map(p -> p.getFileName().toString()).filter(n -> n.endsWith(".yml")).sorted().toList();
+        }
+    }
+
+    @Then("every action a workflow uses is pinned to a commit, with its version as a comment")
+    public void pinned() throws Exception {
+        for (String file : files()) {
+            for (String line : Files.readAllLines(Path.of(".github/workflows", file))) {
+                if (line.strip().startsWith("uses:") || line.strip().startsWith("- uses:")) {
+                    String uses = line.substring(line.indexOf("uses:") + 5).strip();
+                    if (!uses.startsWith("./")) {
+                        assertThat(uses).as("%s: %s", file, uses).matches("[\\w.-]+/[\\w./-]+@[0-9a-f]{40} # v\\d.*");
+                    }
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ build.yml
+
+    @Then("the workflow {string} can be called by other workflows")
+    public void callable(String file) {
+        workflow = workflow(file);
+        assertThat(workflow.path("on").has("workflow_call")).isTrue();
+    }
+
+    @Then("its job {string} is named {string} and runs in the time zone {string} with the whole history")
+    public void buildJob(String id, String name, String zone) {
+        assertThat(job(workflow, id).path("name").asText()).isEqualTo(name);
+        assertThat(job(workflow, id).path("env").path("TZ").asText()).isEqualTo(zone);
+        assertThat(step(workflow, "Checkout repository").path("with").path("fetch-depth").asInt(-1)).isZero();
+    }
+
+    @Then("its steps run in this order:")
+    public void order(List<String> names) {
+        List<Integer> positions = new ArrayList<>();
+        names.forEach(name -> positions.add(stepIndex(workflow, name)));
+        assertThat(positions).isSorted();
+    }
+
+    @Then("its step {string} runs {string}")
+    public void stepRuns(String name, String command) {
+        assertThat(step(workflow, name).path("run").asText()).contains(command);
+    }
+
+    @Then("its step {string} runs exactly {string}")
+    public void stepRunsExactly(String name, String command) {
+        assertThat(step(workflow, name).path("run").asText()).isEqualTo(command);
+    }
+
+    @Then("its step {string} runs only on failure")
+    public void onFailure(String name) {
+        assertThat(step(workflow, name).path("if").asText()).isEqualTo("failure()");
+    }
+
+    // ------------------------------------------------------------------ check.yml
+
+    @Then("the workflow {string} runs for every pull request to {string}")
+    public void pullRequests(String file, String branch) {
+        workflow = workflow(file);
+        assertThat(workflow.path("on").path("pull_request").path("branches").toString())
+                .isEqualTo("[\"" + branch + "\"]");
+    }
+
+    @Then("its job {string} is the build of {string}")
+    public void usesBuild(String id, String file) {
+        assertThat(job(workflow, id).path("uses").asText()).isEqualTo("./.github/workflows/" + file);
+    }
+
+    @Then("its job {string} is named {string} and runs after the build")
+    public void previewJob(String id, String name) {
+        assertThat(job(workflow, id).path("name").asText()).isEqualTo(name);
+        assertThat(job(workflow, id).path("needs").asText()).isEqualTo("build");
+    }
+
+    @Then("its step {string} is a dry run against the live sitemap")
+    public void dryRun(String name) {
+        JsonNode submit = step(job(workflow, "preview"), name);
+        assertThat(submit.path("env").path("DRY_RUN").asText()).isEqualTo("true");
+        assertThat(submit.path("env").path("PREVIOUS_SITEMAP").asText()).isEqualTo("target/live-sitemap.xml");
+    }
+
+    // ------------------------------------------------------------------ deploy.yml
+
+    @Then("the workflow {string} runs for every push to {string}, and by hand")
+    public void pushes(String file, String branch) {
+        workflow = workflow(file);
+        assertThat(workflow.path("on").path("push").path("branches").toString()).isEqualTo("[\"" + branch + "\"]");
+        assertThat(workflow.path("on").has("workflow_dispatch")).isTrue();
+    }
+
+    @Then("a deploy never cancels a running deploy")
+    public void noCancel() {
+        assertThat(workflow.path("concurrency").path("cancel-in-progress").asBoolean(true)).isFalse();
+    }
+
+    @Then("its jobs run in the order build, deploy, verify, notify, each after the one before")
+    public void jobOrder() {
+        assertThat(job(workflow, "deploy").path("needs").asText()).isEqualTo("build");
+        assertThat(job(workflow, "verify").path("needs").asText()).isEqualTo("deploy");
+        assertThat(job(workflow, "notify").path("needs").asText()).isEqualTo("verify");
+    }
+
+    @Then("its job {string} syncs target\\/roq\\/ to S3, deleting what the build no longer has")
+    public void sync(String id) {
+        assertThat(step(job(workflow, id), "Sync to S3").path("run").asText()).contains("aws s3 sync target/roq/")
+                .contains("--delete");
+    }
+
+    @Then("its job {string} checks out the whole history")
+    public void wholeHistory(String id) {
+        assertThat(step(job(workflow, id), "Checkout repository").path("with").path("fetch-depth").asInt(-1)).isZero();
+    }
+
+    @Then("in {string} only the job {string} gets the AWS keys")
+    public void onlyDeployHasKeys(String file, String id) {
+        workflow(file).path("jobs").properties().forEach(job -> assertThat(job.getValue().toString()
+                .contains("AWS_SECRET_ACCESS_KEY")).as(job.getKey()).isEqualTo(job.getKey().equals(id)));
+    }
+
+    @Then("{string}, {string} and {string} get no AWS secret")
+    public void noSecrets(String a, String b, String c) {
+        for (String file : List.of(a, b, c)) {
+            assertThat(workflow(file).toString()).as(file).doesNotContain("secrets.AWS");
+        }
+    }
+
+    // ------------------------------------------------------------------ publish-due.yml
+
+    @Then("the workflow {string} runs every day at {string}")
+    public void schedule(String file, String cron) {
+        workflow = workflow(file);
+        assertThat(workflow.path("on").path("schedule").get(0).path("cron").asText()).isEqualTo(cron);
+    }
+
+    @Then("its job {string} runs in the time zone {string} on the whole history of {string}")
+    public void publishJob(String id, String zone, String branch) {
+        JsonNode job = job(workflow, id);
+        assertThat(job.path("env").path("TZ").asText()).isEqualTo(zone);
+        assertThat(step(job, "Checkout repository").path("with").path("ref").asText()).isEqualTo(branch);
+        assertThat(step(job, "Checkout repository").path("with").path("fetch-depth").asInt(-1)).isZero();
+    }
+
+    @Then("its job {string} looks for due posts with {string}")
+    public void findsDue(String id, String command) {
+        assertThat(step(job(workflow, id), "Find due posts that are not live").path("run").asText()).contains(command);
+    }
+
+    @Then("its job {string} starts {string} only when a post is due")
+    public void startsDeploy(String id, String command) {
+        JsonNode start = step(job(workflow, id), "Start the deploy");
+        assertThat(start.path("if").asText()).isEqualTo("steps.due.outputs.deploy == 'true'");
+        assertThat(start.path("run").asText()).isEqualTo(command);
+    }
+}

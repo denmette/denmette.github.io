@@ -9,6 +9,7 @@
 **Goal:** Put a new or changed post or page live on casteels.dev, and tell the search engines what changed  
 **Trigger:** Author delivers a change to the main line of the site, or the Release Scheduler finds a post whose date has come  
 **Status:** Tested  
+**Scenarios:** [`UC-007-publish-post.feature`](../../src/test/resources/features/UC-007-publish-post.feature)  
 
 ## Preconditions
 
