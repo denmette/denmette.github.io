@@ -11,6 +11,7 @@ tags: ["webontwikkeling"]
 cover:
   image: "cover.webp"
   alt: "In een open notitieboek staan twee groene netwerkdiagrammen; een hand tekent rechts met een geel potlood en een vergrootglas ligt bij de vouw."
+  caption: "Op mijn blog ben ik auteur, op JCast ook host. Dezelfde identifier verbindt die rollen."
 images: ["cover.webp"]
 ---
 
