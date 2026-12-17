@@ -61,6 +61,11 @@ Feature: UC-005 Index The Site
         | /over-mij/    | Over mij \| Maarten's Blog                |
         | /privacy/     | Privacy & cookies \| Maarten's Blog       |
 
+    @fixture-site
+    Scenario: A later page of any other list is named after the list's own title
+      Given the Reader opens "/lijst/page/2/"
+      Then the page title is "Lijst - Pagina 2 | Maarten's Blog"
+
     Scenario: A post has its own title, its description and its own canonical address
       Then every published post has its title as page title
       And every published post has its description, at most 220 characters, as description

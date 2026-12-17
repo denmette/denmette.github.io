@@ -1,0 +1,11 @@
+---
+title: "Lijst"
+layout: default
+link: /lijst/
+paginate:
+  collection: posts
+  size: 2
+  link: /lijst/page/:page/
+---
+{! UC-005 BR-001: a list of the fixture site that is not the home page, the post overview or a tag page. !}
+{#include partials/post-list posts=page.shownPosts paginator=page.paginator /}
