@@ -63,6 +63,47 @@ public class UC010FollowTheBlogSteps {
         assertThat(named).containsEntry(title, address);
     }
 
+    @Then("the topic overview offers a visible RSS link for every topic with published posts")
+    public void visibleTopicSubscriptions() {
+        Matcher links = Pattern.compile("<a\\b[^>]*href=\"(/tags/[^\"]+/index.xml)\"[^>]*"
+                + "type=\"application/rss\\+xml\"[^>]*>(.*?)</a>", Pattern.DOTALL).matcher(visit.html());
+        Map<String, String> actual = new LinkedHashMap<>();
+        while (links.find()) {
+            actual.put(links.group(1), unescape(links.group(2)).strip());
+        }
+        Map<String, String> expected = new LinkedHashMap<>();
+        for (String tag : releasedTags(SiteSupport.REAL)) {
+            expected.put("/tags/" + tag + "/index.xml", "Volg " + tagTitle(tag) + " via RSS");
+            assertThat(get("/tags/" + tag + "/"))
+                    .contains("href=\"" + SITE + "/tags/" + tag + "/index.xml\" type=\"application/rss+xml\"");
+        }
+        assertThat(actual).containsExactlyInAnyOrderEntriesOf(expected);
+    }
+
+    @Then("the feed explains that topics can be followed separately")
+    public void topicSubscriptionHint() {
+        assertThat(child(channel(feed), "description"))
+                .contains("onderwerpen apart volgen via RSS", SITE + "/tags/");
+    }
+
+    @Then("the feed names exactly the feeds of topics with published posts as related feeds")
+    public void relatedTopicFeeds() {
+        Map<String, String> actual = new LinkedHashMap<>();
+        NodeList links = channel(feed).getElementsByTagNameNS("http://www.w3.org/2005/Atom", "link");
+        for (int i = 0; i < links.getLength(); i++) {
+            Element link = (Element) links.item(i);
+            if (link.getAttribute("rel").equals("related")) {
+                assertThat(link.getAttribute("type")).isEqualTo(RSS);
+                actual.put(link.getAttribute("title"), link.getAttribute("href"));
+            }
+        }
+        Map<String, String> expected = new LinkedHashMap<>();
+        for (String tag : releasedTags(SiteSupport.REAL)) {
+            expected.put(tagTitle(tag), SITE + "/tags/" + tag + "/index.xml");
+        }
+        assertThat(actual).containsExactlyInAnyOrderEntriesOf(expected);
+    }
+
     // ------------------------------------------------------------------ fetching feeds
 
     @When("the Feed Reader fetches {string}")
@@ -189,7 +230,7 @@ public class UC010FollowTheBlogSteps {
     @Then("the feed has the description of the site")
     public void siteDescription() {
         assertThat(child(channel(feed), "description"))
-                .isEqualTo(dataFile(SiteSupport.REAL, "blog.yml").get("description").asText());
+                .startsWith(dataFile(SiteSupport.REAL, "blog.yml").get("description").asText());
     }
 
     @Then("the feed has the description of the topic {string}")
