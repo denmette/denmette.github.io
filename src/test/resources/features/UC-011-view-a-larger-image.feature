@@ -23,6 +23,12 @@ Feature: UC-011 View A Larger Image
       And the link "Een beeld op een andere site" is an ordinary link that opens in a new tab
       And the page loads the script of the pop-over
 
+    @fixture-site
+    Scenario: A link to a page and a link to a file that is not an image stay ordinary links
+      Given the Reader opens the fixture post "2025-12-31-met-afbeelding"
+      Then the link "Het onderwerp beta" is an ordinary link without the pop-over
+      And the link "De bijlage" is an ordinary link without the pop-over
+
   Rule: BR-002 and BR-004 The pop-over in a browser
 
     @fixture-site @browser

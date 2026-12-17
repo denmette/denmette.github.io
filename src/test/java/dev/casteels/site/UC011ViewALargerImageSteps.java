@@ -83,6 +83,14 @@ public class UC011ViewALargerImageSteps {
         assertThat(link.attr("target")).isEqualTo("_blank");
     }
 
+    @Then("the link {string} is an ordinary link without the pop-over")
+    public void noViewer(String text) {
+        Element link = Jsoup.parse(visit.html()).select("main a").stream().filter(a -> a.text().equals(text))
+                .findFirst().orElseThrow(() -> new AssertionError("no link " + text));
+        assertThat(link.hasAttr("data-image-viewer")).isFalse();
+        assertThat(link.hasAttr("data-image-alt")).isFalse();
+    }
+
     @Then("the page loads the script of the pop-over")
     public void loadsScript() {
         assertThat(visit.html()).contains(SCRIPT);
