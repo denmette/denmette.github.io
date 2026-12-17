@@ -19,7 +19,8 @@
 
 1. Author writes or changes a post in its own folder, with its text, cover, tags and front matter.
 2. Author delivers the change to the main line.
-3. System checks the front matter of every post and page, and the tag list (BR-001 to BR-004).
+3. System checks the front matter of every post and page, and the tag list (BR-001 to BR-004), and runs the Content
+   Check of UC-009 (UC-009 BR-007).
 4. System builds the whole site without drafts and future posts, checks that every page renders, and checks that every
    image a page shows is there in every width and that every earlier image address still answers (UC-002 BR-009).
 5. System builds the search index, and checks that every link, image, script and stylesheet of the built pages and
