@@ -318,6 +318,92 @@ public class BrowserSteps {
         assertThat(page.locator("#search-results li").count()).isZero();
     }
 
+    @Then("every result shows the title, the date in Dutch, the tags and a summary of at most 240 characters of the post it leads to")
+    public void resultsShowDetails() {
+        Locator results = page.locator("#search-results li");
+        results.first().waitFor();
+        int checked = 0;
+        for (Locator result : results.all()) {
+            String href = result.locator("a").first().getAttribute("href");
+            var post = released().stream().filter(p -> p.path().equals(href)).findFirst();
+            if (post.isEmpty()) {
+                continue; // a page that is not a post has no tags or date to compare with
+            }
+            String shown = result.innerText();
+            assertThat(result.locator("a").first().innerText().strip()).as(href).isEqualTo(post.get().title());
+            assertThat(shown).as(href).contains(dutchDate(post.get().date()));
+            for (String tag : post.get().tags()) {
+                assertThat(shown).as("%s: tag", href).contains(tag);
+            }
+            String summary = result.locator("p").last().innerText().strip();
+            String description = post.get().text("description").strip();
+            assertThat(summary.length()).as("%s: summary length", href).isLessThanOrEqualTo(240);
+            if (description.length() <= 240) {
+                assertThat(summary).as(href).isEqualTo(description);
+            }
+            checked++;
+        }
+        assertThat(checked).as("results that are posts").isPositive();
+    }
+
+    @Given("the word {string} is written in {string} and in no post")
+    public void wordOnlyOnPage(String word, String file) throws Exception {
+        assertThat(java.nio.file.Files.readString(REAL.content().resolve(file)).toLowerCase()).contains(word);
+        for (var post : all(REAL)) {
+            assertThat(post.body().toLowerCase()).as(post.folder()).doesNotContain(word);
+        }
+    }
+
+    @Then("a result leads to {string}")
+    public void resultLeadsTo(String path) {
+        page.locator("#search-results li").first().waitFor();
+        assertThat(page.locator("#search-results li a").evaluateAll("els => els.map(e => e.getAttribute('href'))"))
+                .asList().contains(path);
+    }
+
+    @Then("no result leads to {string}")
+    public void noResultLeadsTo(String path) {
+        page.waitForCondition(() -> {
+            String status = page.locator("#search-status").innerText();
+            return !status.isBlank() && !status.startsWith("Zoeken");
+        });
+        assertThat(page.locator("#search-results li a").evaluateAll("els => els.map(e => e.getAttribute('href'))"))
+                .asList().doesNotContain(path);
+    }
+
+    private String openedResult;
+
+    @When("the Reader opens the first result")
+    public void opensFirstResult() {
+        Locator first = page.locator("#search-results li a").first();
+        first.waitFor();
+        openedResult = first.getAttribute("href");
+        first.click();
+        page.waitForURL("**" + openedResult);
+        page.waitForLoadState(LoadState.NETWORKIDLE);
+    }
+
+    @Then("the post of that result is open")
+    public void resultPostOpen() {
+        var post = released().stream().filter(p -> p.path().equals(openedResult)).findFirst().orElseThrow();
+        assertThat(page.locator("article h1").innerText().strip()).isEqualTo(post.title());
+    }
+
+    @When("the Reader puts the focus in a field of the page")
+    public void focusInField() {
+        page.evaluate("() => { const f = document.createElement('input'); f.id = 'test-field'; f.type = 'text';"
+                + " document.body.appendChild(f); f.focus();"
+                + " window.__prevented = null;"
+                + " window.addEventListener('keydown', e => { if (e.key.toLowerCase() === 'k') { window.__prevented = e.defaultPrevented; } }); }");
+    }
+
+    @Then("the page is still {string} and the shortcut was left to the field")
+    public void shortcutLeftToField(String path) {
+        page.waitForCondition(() -> page.evaluate("window.__prevented") != null);
+        assertThat(page.evaluate("window.__prevented")).isEqualTo(false);
+        assertThat(java.net.URI.create(page.url()).getPath()).isEqualTo(path);
+    }
+
     @When("the Reader presses the search shortcut")
     public void searchShortcut() {
         boolean mac = (Boolean) page.evaluate("/Mac/.test(navigator.platform || '')");
@@ -328,6 +414,30 @@ public class BrowserSteps {
     public void searchPageOpens() {
         page.waitForURL("**/zoeken/**");
         assertThat(page.url()).contains("/zoeken/");
+    }
+
+    // ------------------------------------------------------------------ UC-009 the collapsible example
+
+    @When("the Reader moves the focus to the example {string}")
+    public void focusExample(String title) {
+        page.locator("details > summary").filter(new Locator.FilterOptions().setHasText(title)).first().focus();
+    }
+
+    @Then("the example is open")
+    public void exampleOpen() {
+        assertThat(page.locator("details").first().evaluate("d => d.open")).isEqualTo(true);
+    }
+
+    @Then("the example is closed")
+    public void exampleClosed() {
+        assertThat(page.locator("details").first().evaluate("d => d.open")).isEqualTo(false);
+    }
+
+    @Then("the code of the example can take the focus")
+    public void codeFocusable() {
+        Locator pre = page.locator("details pre").first();
+        pre.focus();
+        assertThat(pre.evaluate("p => document.activeElement === p")).isEqualTo(true);
     }
 
     // ------------------------------------------------------------------ UC-008 the author and the privacy page
@@ -408,6 +518,43 @@ public class BrowserSteps {
         assertThat(page.locator("[data-cookie-banner]").isVisible()).isFalse();
     }
 
+
+    @When("the measuring cookie {string} is on the device and the requests so far are forgotten")
+    public void measuringCookie(String name) {
+        // Google itself is never reached from the test, so the cookie it would set is put there by hand.
+        page.evaluate("name => { document.cookie = name + '=GA1.1.1.1; Path=/'; }", name);
+        assertThat((String) page.evaluate("document.cookie")).contains(name + "=");
+        outside.clear();
+    }
+
+    @When("the Reader opens the cookie preferences from the footer")
+    public void opensPreferences() {
+        page.locator("footer [data-cookie-open-preferences]").click();
+        page.locator("[data-cookie-modal]").waitFor();
+    }
+
+    @Then("the preferences show that analytics is on")
+    public void analyticsOn() {
+        assertThat(page.locator("[data-cookie-analytics]").isChecked()).isTrue();
+    }
+
+    @When("the Reader switches analytics off and saves")
+    public void switchOff() {
+        page.locator("[data-cookie-analytics]").uncheck();
+        page.locator("[data-cookie-save]").click();
+        page.locator("[data-cookie-modal]").waitFor(new Locator.WaitForOptions()
+                .setState(com.microsoft.playwright.options.WaitForSelectorState.HIDDEN));
+    }
+
+    @Then("the measuring cookie {string} is gone")
+    public void measuringCookieGone(String name) {
+        assertThat((String) page.evaluate("document.cookie")).doesNotContain(name + "=");
+    }
+
+    @Then("the preferences remember that analytics is off")
+    public void analyticsOffRemembered() {
+        assertThat((String) page.evaluate("localStorage.getItem('cookie-consent')")).contains("\"analytics\":false");
+    }
 
     // ------------------------------------------------------------------ UC-011 the pop-over of a larger image
 
