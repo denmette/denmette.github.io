@@ -178,6 +178,16 @@ public class UC005IndexTheSiteSteps {
         assertThat(allMatches(visit.html(), "<meta name=\"robots\" content=\"([^\"]*)\"")).containsExactly("noindex");
     }
 
+    @Then("the page says that the address does not exist")
+    public void saysNotExisting() {
+        assertThat(text(first("<main[^>]*>(.*?)</main>", visit.html()))).containsIgnoringCase("bestaat niet");
+    }
+
+    @Then("the main content links the home page and the tag overview")
+    public void notFoundLinks() {
+        assertThat(first("<main[^>]*>(.*?)</main>", visit.html())).contains("href=\"/\"").contains("href=\"/tags/\"");
+    }
+
     @Then("the preview of the page names {string} as its address")
     public void previewAddress(String path) {
         assertThat(meta(visit.html(), "og:url")).isEqualTo(SITE + path);

@@ -26,16 +26,6 @@ Feature: UC-005 Index The Site
     Then every address in the sitemap may be indexed
     And every published post may be indexed
 
-  Scenario: A2 Unknown address
-    Given the Reader opens "/404.html"
-    Then the page asks only not to be indexed
-
-  @built-site
-  Scenario: A2 Unknown address on the generated site
-    When the Search Engine asks the generated site for "/bestaat-niet/"
-    Then the answer is the page for an unknown address, with status 404
-    And the answer asks only not to be indexed
-
   @built-site
   Scenario: Steps 1 to 4 on the generated site, as the hosting serves it
     When the Search Engine asks the generated site for "/robots.txt"
@@ -126,6 +116,29 @@ Feature: UC-005 Index The Site
     Scenario: The first page of a list may be indexed
       Given the Reader opens "/"
       Then the page may be indexed
+
+  Rule: A2, BR-008 Unknown address
+
+    Scenario: A2, BR-008: the page for an unknown address says so, links the home page and the tag overview, and asks not to be indexed
+      Given the Reader opens "/404.html"
+      Then the page says that the address does not exist
+      And the main content links the home page and the tag overview
+      And the page asks only not to be indexed
+
+    @built-site
+    Scenario Outline: A2, BR-008: every address without a page is answered as not existing, with the same page: <address>
+      When the Search Engine asks the generated site for "<address>"
+      Then the answer is the page for an unknown address, with status 404
+      And the answer asks only not to be indexed
+
+      Examples:
+        | address                      |
+        | /bestaat-niet/               |
+        | /posts/bestaat-niet/         |
+        | /tags/bestaat-niet/          |
+        | /tags/bestaat-niet/index.xml |
+        | /page/999/                   |
+        | /bestaat-niet.html           |
 
   Rule: BR-007 Keywords
 
