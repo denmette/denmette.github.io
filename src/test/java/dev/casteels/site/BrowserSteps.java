@@ -646,9 +646,14 @@ public class BrowserSteps {
 
     @Then("the bottom of the image is in view, with the close button")
     public void bottomInView() {
-        page.waitForTimeout(400);
-        assertThat(page.evaluate("document.querySelector('" + DIALOG + " img').getBoundingClientRect().bottom"
-                + " <= innerHeight")).as("scrolled to the bottom of the image").isEqualTo(true);
+        String bottomShown = "document.querySelector('" + DIALOG + " img').getBoundingClientRect().bottom <= innerHeight";
+        try {
+            // Wait for what the Reader sees: the scroll has reached the bottom of the image.
+            page.waitForFunction(bottomShown, null, new Page.WaitForFunctionOptions().setTimeout(5000));
+        } catch (com.microsoft.playwright.TimeoutError e) {
+            // Fall through: the assertion below reports it.
+        }
+        assertThat(page.evaluate(bottomShown)).as("scrolled to the bottom of the image").isEqualTo(true);
         assertThat(page.locator(CLOSE).isVisible()).isTrue();
         assertThat(page.evaluate("(() => { const r = document.querySelector('" + CLOSE + "').getBoundingClientRect();"
                 + " return r.top >= 0 && r.bottom <= innerHeight; })()")).as("the close button in view").isEqualTo(true);
