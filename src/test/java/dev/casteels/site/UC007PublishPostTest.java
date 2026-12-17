@@ -13,6 +13,6 @@ import org.junit.jupiter.api.Tag;
 @Tag("UC-007")
 @DisplayName("UC-007 Publish Post")
 @CucumberOptions(features = "classpath:features/UC-007-publish-post.feature", glue = "dev.casteels.site",
-        tags = "not @fixture-site and not @one-post-site and not @built-site and not @generated-site", plugin = "summary")
+        tags = "not @fixture-site and not @one-post-site and not @broken-page-site and not @built-site and not @generated-site", plugin = "summary")
 class UC007PublishPostTest extends CucumberQuarkusTest {
 }
