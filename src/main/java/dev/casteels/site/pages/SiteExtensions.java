@@ -58,7 +58,8 @@ final class SiteExtensions {
         if (isPost(page) && image != null) {
             cover = pictures().sizeOf(Pictures.attached(page, image));
         }
-        List<DocumentPage> shown = isHome(page) || isPostList(page) ? shownPosts(page) : List.of();
+        // UC-005 BR-003: every list of posts, a tag page too, names the posts it shows.
+        List<DocumentPage> shown = isHome(page) || isPostList(page) || isTagPage(page) ? shownPosts(page) : List.of();
         return new RawString(JsonLd.render(page, PageMetadata.displayTitle(page), Arc.container().select(Settings.class).get(), shown, cover));
     }
 

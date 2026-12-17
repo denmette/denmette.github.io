@@ -35,7 +35,7 @@ final class JsonLd {
 
     /**
      * @param name the title a reader sees on the page, such as the tag title on a tag page
-     * @param shown the posts the page lists, for the home page and the post overview; empty for any other page
+     * @param shown the posts the page lists, for the home page, the post overview and a tag page; empty otherwise
      */
     // UC-005 BR-003: the site, the blog and its author on every page; a post or a list as well.
     static String render(Page page, String name, Settings settings, List<? extends Page> shown, Pictures.Size cover) {

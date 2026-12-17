@@ -95,6 +95,7 @@ final class PageMetadata {
 
     /** The page description before truncation: explicit description, summary, then site fallback. */
     static String rawDescription(Page page) {
+        // UC-005 BR-002: the home page shows the long description of the site.
         if (isHome(page)) {
             return settings().descriptionLong();
         }
@@ -131,6 +132,7 @@ final class PageMetadata {
     }
 
     /** The site's keywords on the home page, else the tags of a post; empty when there are none. */
+    // UC-005 BR-007: a post offers its tags, the home page the site's keywords, others none.
     static String keywords(Page page) {
         if (isHome(page)) {
             return String.join(",", settings().keywords());
