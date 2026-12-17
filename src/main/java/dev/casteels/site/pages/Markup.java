@@ -43,6 +43,7 @@ final class Markup {
             return "";
         }
         String done = typographer(html);
+        // UC-009 BR-004: a long code block of an example can be reached and scrolled with the keyboard.
         // A code block can scroll sideways; tabindex lets a keyboard user reach and scroll it (UC-001 BR-006).
         done = done.replaceAll("<pre(?![^>]*\\btabindex=)(?=[\\s>])", "<pre tabindex=\"0\"");
         done = NOTE.matcher(done).replaceAll(m -> Matcher.quoteReplacement(m.group(1) + m.group(2) + m.group(3)));
@@ -82,6 +83,7 @@ final class Markup {
     }
 
     /** Elements whose text the typographer leaves alone: code, and what came from a tag parameter rather than Markdown. */
+    // UC-009 BR-003: code keeps what was written; the typographer leaves it alone, so it is shown, never run.
     private static final Pattern VERBATIM_START = Pattern.compile(
             "<(code|pre|kbd|script|style|figcaption)\\b|<p class=\"m-0 text-sm font-semibold");
     private static final Pattern TAG = Pattern.compile("<[^>]*>");

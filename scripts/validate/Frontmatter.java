@@ -92,7 +92,6 @@ public class Frontmatter {
 
     // ------------------------------------------------------------------------------------------- data
 
-    /** UC-003 BR-002: every tag has a title and a description for its page. */
     /** UC-009 BR-001: narrative content has one supported authoring format. */
     private void checkContentFormat() throws IOException {
         Path content = root.resolve("content");
@@ -114,6 +113,7 @@ public class Frontmatter {
         }
     }
 
+    /** UC-003 BR-002: every tag has a title and a description for its page. */
     private Set<String> checkTagList() throws IOException {
         Path file = root.resolve("data/tags.yml");
         if (!Files.exists(file)) {

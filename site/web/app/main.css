@@ -71,6 +71,7 @@
 @source inline("inline-flex items-center gap-1 my-6 rounded-lg h-4 w-4 stroke-current");
 
 /* Native AsciiDoc disclosure blocks and numbered code annotations. */
+/* UC-009 BR-004: a collapsible example starts closed, has a visible title and a focus mark on its summary. */
 .prose details {
   @apply my-6 rounded-lg border border-slate-300 px-4 dark:border-slate-700;
 }
@@ -83,6 +84,7 @@
   @apply rounded outline-2 outline-offset-2 outline-moss dark:outline-mustard;
 }
 
+/* UC-009 BR-005: the annotation numbers are visibly distinct from the code. */
 .prose .conum {
   @apply rounded px-1 font-bold text-mustard;
 }
