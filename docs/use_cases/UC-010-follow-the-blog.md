@@ -94,11 +94,10 @@ absolute address /index.xml. Every page also offers a visible RSS link in its fo
 A tag page also names the feed of its tag, titled with the title of the tag followed
 by " | Maarten's Blog".
 
-The tag overview explains that each tag can be followed separately, with a visible RSS link next to each
-tag. A tag page also offers a visible link to its own feed. These links only name tags with published posts.
-The feed of the blog names those tag feeds as related Atom links, with their titles and absolute addresses.
-Whether a Feed Reader displays those related links is up to that reader; the visible links on the site remain
-available regardless.
+A tag page offers a visible link to the feed of its own tag; the tag overview offers no feed links, so its cards
+keep the style of the other lists. The feed of the blog names the feeds of the tags with published posts as related
+Atom links, with their titles and absolute addresses. Whether a Feed Reader displays those related links is up to
+that reader; the visible link on each tag page remains available regardless.
 
 ### BR-003: Posts In The Feed
 
