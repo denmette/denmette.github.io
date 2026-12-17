@@ -12,16 +12,13 @@
 <meta name="robots" content="{=page.robots}">
 <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)">
+{! UC-005 BR-005: every page names its own address as the canonical one. !}
 <link rel="canonical" href="{=page.url.absolute}">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
 <link rel="alternate" type="application/rss+xml" title="{=cdi:blog.title}" href="{=page.feedUrl}">
 {#let tagFeed=page.tagFeedUrl}{#if tagFeed}<link rel="alternate" type="application/rss+xml" title="{=page.displayTitle} | {=cdi:blog.title}" href="{=tagFeed}">
 {/if}{/let}
 {#if page.isPost}
-<meta property="article:published_time" content="{=page.date.isoSeconds}">
-{#if page.modified}<meta property="article:modified_time" content="{=page.modified.isoSeconds}">{/if}
-{#for tag in page.tags}<meta property="article:tag" content="{=tag}">
-{/for}
 <meta name="twitter:label1" content="Leestijd">
 <meta name="twitter:data1" content="{=page.readingMinutes} min">
 <meta name="twitter:label2" content="Woorden">
@@ -56,7 +53,7 @@
 <meta property="og:type" content="article">
 <meta property="article:section" content="posts">
 <meta property="article:published_time" content="{=page.date.isoSeconds}">
-<meta property="article:modified_time" content="{=page.lastmod.isoSeconds}">
+{#if page.modified}<meta property="article:modified_time" content="{=page.modified.isoSeconds}">{/if}
 {#for key in page.tagKeys}<meta property="article:tag" content="{=key.tagTitle}">
 {/for}
 {#else}

@@ -79,6 +79,7 @@ final class SiteExtensions {
             Paginator paginator = paginator(page);
             String path = page.url().path();
             boolean html = path.endsWith("/") || path.endsWith(".html");
+            // UC-005 BR-004: a page that asks not to be indexed, and a later page, stay out.
             boolean excluded = Boolean.FALSE.equals(page.data().getValue("sitemap"))
                     || String.valueOf(page.data().getValue("robots")).startsWith("noindex");
             if (!html || excluded || (paginator != null && !paginator.isFirst())) {

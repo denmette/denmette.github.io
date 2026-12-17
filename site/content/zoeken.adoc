@@ -2,6 +2,7 @@
 title: "Zoeken"
 layout: "search"
 description: "Doorzoek artikels, onderwerpen en vaste pagina's op Maarten's Blog."
+# UC-005 BR-004: the search page has no content of its own to index.
 robots: "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
 sitemap: false
 ---

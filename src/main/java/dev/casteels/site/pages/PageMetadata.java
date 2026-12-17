@@ -68,7 +68,8 @@ final class PageMetadata {
         return page.title();
     }
 
-    /** The browser and search-result title (UC-005 BR-001). */
+    /** The browser and search-result title. */
+    // UC-005 BR-001: a post's own title; other pages and later pages as the rule lists.
     static String headTitle(Page page) {
         String site = settings().title();
         int number = pageNumber(page);
@@ -89,9 +90,7 @@ final class PageMetadata {
         if (tag != null) {
             return "Onderwerp: " + tag + " | " + site;
         }
-        String seoTitle = page.data().getString("seoTitle");
-        String title = seoTitle != null && !seoTitle.isBlank() ? seoTitle : page.title();
-        return isPost(page) ? title : title + " | " + site;
+        return isPost(page) ? page.title() : page.title() + " | " + site;
     }
 
     /** The page description before truncation: explicit description, summary, then site fallback. */
@@ -117,7 +116,8 @@ final class PageMetadata {
         return isPost(page) ? Posts.summary(page) : settings().description();
     }
 
-    /** The meta description: at most 220 characters (UC-005 BR-002). */
+    /** The meta description. */
+    // UC-005 BR-002: description, else summary, else the site's; at most 220 characters.
     static String metaDescription(Page page) {
         return Posts.truncate(rawDescription(page), DESCRIPTION_CHARS);
     }
@@ -138,7 +138,8 @@ final class PageMetadata {
         return String.join(",", Posts.tags(page));
     }
 
-    /** Pages after the first of a list are not indexed (UC-005 BR-004); a page can set its own robots. */
+    /** The robots rule of a page; a page can set its own, as the search page does. */
+    // UC-005 BR-004: a later page of a list and the search page ask not to be indexed.
     static String robots(Page page) {
         if (pageNumber(page) > 1) {
             return NO_INDEX;
@@ -158,7 +159,8 @@ final class PageMetadata {
         return paginator != null ? paginator.firstUrl().absolute() : page.url().absolute();
     }
 
-    /** The image for social cards: the cover of a post, else the site's portrait. */
+    /** The image for social cards. */
+    // UC-005 BR-006: the preview of a post shows its cover, any other page the portrait.
     static String socialImage(Page page) {
         String site = page.site().url().absolute().replaceAll("/$", "");
         if (isPost(page)) {
