@@ -69,9 +69,10 @@ characters.
 Every page describes the site, the blog and its author, with the author's profiles; a post describes itself as a blog
 post with its dates, words, tags and image, and a list names the posts it shows.
 
-### BR-004: Later Pages Not Indexed
+### BR-004: Pages Not Indexed
 
-A later page of a list asks not to be indexed, and is not in the sitemap.
+A later page of a list and the search page ask not to be indexed, and are not in the sitemap: a later page repeats
+what the first page of its list offers, and the search page has no content of its own (UC-004).
 
 ### BR-005: One Address Per Page
 
