@@ -2,6 +2,7 @@ package dev.casteels.site;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import dev.casteels.site.SiteSupport.Post;
+import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import jakarta.inject.Inject;
 
@@ -16,6 +17,22 @@ public class UC003ExploreTagsSteps {
 
     @Inject
     Visit visit;
+
+    @Given("at least one post is published")
+    public void onePublished() {
+        assertThat(releasedTags(REAL)).as("tags of published posts").isNotEmpty();
+        assertThat(released()).isNotEmpty();
+    }
+
+    @Then("every tag link of the post leads to a tag page that lists the post")
+    public void tagLinkLeadsToPage() {
+        Post post = released().getFirst();
+        List<String> links = all("href=\"/tags/([^/\"]+)/\"", visit.html());
+        assertThat(links).as("tag links on the post").containsExactlyInAnyOrderElementsOf(post.tags());
+        for (String tag : links) {
+            assertThat(cardLinks(get("/tags/" + tag + "/"))).as(tag).contains(post.path());
+        }
+    }
 
     @Then("the overview lists every tag of a published post, in alphabetical order")
     public void overviewLists() {

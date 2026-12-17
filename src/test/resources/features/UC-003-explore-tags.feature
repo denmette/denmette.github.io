@@ -8,7 +8,8 @@ Feature: UC-003 Explore Tags
   So that I read more about what interests me
 
   Scenario: Step 2, BR-002, BR-003: the overview lists every tag of a published post, alphabetically
-    Given the Reader opens "/tags/"
+    Given at least one post is published
+    And the Reader opens "/tags/"
     Then the overview lists every tag of a published post, in alphabetical order
     And every tag in the overview shows its title, its description and its number of published posts
 
@@ -16,6 +17,10 @@ Feature: UC-003 Explore Tags
     Then every tag page shows the title and the description of its tag
     And every tag page shows the first five published posts with its tag, newest first
     And a tag with five posts or fewer has no second page
+
+  Scenario: A1 a tag of a post leads to the tag page that lists the post
+    Given the Reader opens the newest post
+    Then every tag link of the post leads to a tag page that lists the post
 
   @fixture-site
   Scenario: Step 4: a tag with more than five posts has a second page
