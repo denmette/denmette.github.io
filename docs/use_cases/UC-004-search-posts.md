@@ -51,7 +51,8 @@ The search covers the main content of every page of the site, except the search 
 ### BR-002: Search Result
 
 A result shows the title, the date, the tags and a summary: the description of the page, else its summary, at most
-240 characters.
+240 characters. A page with neither shows the description of the site, as its meta description does (UC-005 BR-002):
+the long description on the home page, the short one elsewhere.
 
 ### BR-003: Search Works Within The Security Policy
 
