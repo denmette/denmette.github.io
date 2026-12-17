@@ -7,7 +7,7 @@
 **Primary Actor:** Search Engine  
 **Goal:** Know every page of the site, what it is about and how to preview it  
 **Trigger:** Search Engine visits the site, or another site asks for the preview of a page  
-**Status:** Tested  
+**Status:** Implemented  
 **Scenarios:** [`UC-005-index-the-site.feature`](../../src/test/resources/features/UC-005-index-the-site.feature)  
 
 ## Preconditions
@@ -56,8 +56,9 @@
 
 A post's title is its own title. The home page is "Maarten's Blog | Software en samenwerking"; the tag overview
 "Onderwerpen | Maarten's Blog"; a tag page "Onderwerp: " with the tag key; any other page its own title followed by
-" | Maarten's Blog". A later page of a list is named after the list ("Start", "Artikels", "Onderwerp: " with the tag
-key) with " - Pagina " and its number, followed by " | Maarten's Blog".
+" | Maarten's Blog". A later page of a list is named after the list ("Start" for the home page, "Artikels" for the post overview,
+"Onderwerp: " with the tag key for a tag page, else the list's own title) with " - Pagina " and its number, followed by
+" | Maarten's Blog".
 
 ### BR-002: Description
 
