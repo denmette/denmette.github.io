@@ -149,6 +149,43 @@ public class BrowserSteps {
         page.waitForLoadState(LoadState.NETWORKIDLE);
     }
 
+    // ------------------------------------------------------------------ UC-010 the footer link to the feed
+
+    private String footerHref;
+    private java.net.http.HttpResponse<String> feedAnswer;
+
+    @When("the Reader follows the footer link {string}")
+    public void readsFooterLink(String text) {
+        footerHref = page.locator("footer a").filter(new Locator.FilterOptions().setHasText(text)).first()
+                .getAttribute("href");
+        assertThat(footerHref).isNotBlank();
+    }
+
+    @When("the Feed Reader asks the generated site for the address of that link")
+    public void asksSiteForFooterLink() throws java.io.IOException, InterruptedException {
+        String path = footerHref.replaceFirst("^https://casteels\\.dev", "");
+        try (java.net.http.HttpClient client = java.net.http.HttpClient.newHttpClient()) {
+            feedAnswer = client.send(java.net.http.HttpRequest.newBuilder(URI.create(site.url(path))).build(),
+                    java.net.http.HttpResponse.BodyHandlers.ofString());
+        }
+    }
+
+    @Then("the generated site answers with status {int}")
+    public void generatedStatus(int status) {
+        assertThat(feedAnswer.statusCode()).isEqualTo(status);
+    }
+
+    @Then("the answer is an RSS 2.0 feed called {string}")
+    public void answerIsFeedCalled(String title) throws Exception {
+        javax.xml.parsers.DocumentBuilderFactory factory = javax.xml.parsers.DocumentBuilderFactory.newInstance();
+        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        org.w3c.dom.Element rss = factory.newDocumentBuilder()
+                .parse(new org.xml.sax.InputSource(new java.io.StringReader(feedAnswer.body()))).getDocumentElement();
+        assertThat(rss.getTagName()).isEqualTo("rss");
+        assertThat(rss.getAttribute("version")).isEqualTo("2.0");
+        assertThat(rss.getElementsByTagName("title").item(0).getTextContent().strip()).isEqualTo(title);
+    }
+
     @When("the Reader presses {string}")
     public void presses(String key) {
         page.keyboard().press(key);

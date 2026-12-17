@@ -202,6 +202,21 @@ public class UC010FollowTheBlogSteps {
         }
     }
 
+    @Then("the first post in the feed is the newest published fixture post")
+    public void newestFixturePostOnTop() {
+        assertThat(links(feed)).isNotEmpty();
+        assertThat(links(feed).getFirst()).isEqualTo(SITE + released(FIXTURE).getFirst().path());
+    }
+
+    @Then("no fixture draft and no fixture post dated in the future is in the feed")
+    public void noUnreleasedFixturePost() {
+        assertThat(unreleased(FIXTURE)).isNotEmpty();
+        List<String> links = links(feed);
+        for (Post post : unreleased(FIXTURE)) {
+            assertThat(links).as(post.folder()).doesNotContain(SITE + post.path());
+        }
+    }
+
     // ------------------------------------------------------------------ each post
 
     @Then("every post in the feed leads to the post on the site")

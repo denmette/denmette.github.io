@@ -28,7 +28,7 @@ public class FixtureSiteProfile implements QuarkusTestProfile {
             for (String folder : List.of("templates", "static", "data")) {
                 copy(Path.of("site", folder), fixture.resolve(folder));
             }
-            for (String page : List.of("404.html", "artikels.html", "index.html", "sitemap.xml", "tags/index.html")) {
+            for (String page : List.of("404.html", "artikels.html", "index.html", "index.xml", "sitemap.xml", "tags/index.html")) {
                 copy(Path.of("site/content", page), fixture.resolve("content").resolve(page));
             }
             copy(Path.of("src/test/fixture-site"), fixture);

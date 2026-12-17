@@ -120,3 +120,22 @@ Feature: UC-010 Follow The Blog
     Scenario: Every address in the feed is an address of the site
       When the Feed Reader fetches "/index.xml"
       Then every address in the feed is an absolute address of the site that answers
+
+  Rule: A2 New post published
+
+    @fixture-site
+    Scenario: A2 New post published: the newest published post is on top of the feed
+      When the Feed Reader fetches "/index.xml"
+      Then it gets a valid RSS 2.0 feed
+      And the first post in the feed is the newest published fixture post
+      And no fixture draft and no fixture post dated in the future is in the feed
+
+  Rule: Steps 2 to 4 on the generated site
+
+    @built-site
+    Scenario: Steps 2 to 4 on the generated site: the footer RSS link leads to the feed
+      When the Reader opens "/" in a browser
+      And the Reader follows the footer link "RSS"
+      And the Feed Reader asks the generated site for the address of that link
+      Then the generated site answers with status 200
+      And the answer is an RSS 2.0 feed called "Maarten's Blog"

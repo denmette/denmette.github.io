@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Tag;
 @Tag("UC-005")
 @Tag("UC-007")
 @Tag("UC-009")
+@Tag("UC-010")
 @Tag("UC-011")
 @DisplayName("Edge cases (fixture site)")
 @CucumberOptions(features = "classpath:features", glue = "dev.casteels.site",
