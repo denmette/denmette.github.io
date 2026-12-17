@@ -119,7 +119,6 @@
   function createTrackingManager() {
     var categories = {
       analytics: [],
-      marketing: [],
       functional: []
     };
 
@@ -160,24 +159,6 @@
     name: "GoogleAnalytics",
     enable: loadAnalytics,
     disable: disableAnalytics
-  });
-
-  window.trackingManager.register("marketing", {
-    name: "FacebookPixel",
-    enable: function () {},
-    disable: function () {}
-  });
-
-  window.trackingManager.register("marketing", {
-    name: "LinkedInInsightTag",
-    enable: function () {},
-    disable: function () {}
-  });
-
-  window.trackingManager.register("marketing", {
-    name: "InstagramMeta",
-    enable: function () {},
-    disable: function () {}
   });
 
   // UC-006 BR-001: analytics loads only when the reader agreed; otherwise nothing goes to the Analytics Provider.
