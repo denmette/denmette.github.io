@@ -59,7 +59,7 @@ public final class Posts {
         return page instanceof DocumentPage d && POSTS.equals(d.collectionId());
     }
 
-    /** Published posts, newest first (UC-001 Step 2); drafts and future posts are not in the collection at all. */
+    /** Published posts, newest first (UC-001 Step 2); drafts and future posts are not in the collection at all (UC-007 BR-014). */
     public static List<DocumentPage> newestFirst(Site site) {
         RoqCollection posts = site.collections().get(POSTS);
         if (posts == null) {

@@ -116,6 +116,7 @@ public class UC001BrowsePostsSteps {
         for (Post post : unreleased(REAL)) {
             when().get(post.path()).then().statusCode(404);
             assertThat(sitemap).doesNotContain(post.path());
+            assertThat(get("/index.xml")).doesNotContain(post.path());
             for (int n = 1; n <= pages(); n++) {
                 assertThat(get(page("/", n))).doesNotContain(post.path());
             }

@@ -30,6 +30,7 @@ public class SearchEngineNotificationSteps {
               shift
             done
             case "$url" in */sitemap.xml) cat "$LIVE_SITEMAP"; exit 0;; esac
+            [ "$ANSWER" = none ] && exit 7
             printf '%s\\n' "$body" >> "$REQUESTS"
             echo '{}' > "$out"
             printf "${ANSWER:-200}"
@@ -120,6 +121,11 @@ public class SearchEngineNotificationSteps {
     @Given("IndexNow answers with status {int}")
     public void answer(int status) {
         env.put("ANSWER", String.valueOf(status));
+    }
+
+    @Given("IndexNow does not answer")
+    public void noAnswer() {
+        env.put("ANSWER", "none");
     }
 
     @Given("a new commit changes the title of the post and the layout")

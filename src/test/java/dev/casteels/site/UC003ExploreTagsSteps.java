@@ -78,7 +78,7 @@ public class UC003ExploreTagsSteps {
         }
     }
 
-    @Then("no tag that only drafts or future posts use has a page or is in the overview")
+    @Then("no tag that only drafts or future posts use has a page, a feed or is in the overview")
     public void unreleasedTags() {
         List<String> released = releasedTags(REAL);
         List<String> onlyUnreleased = unreleased(REAL).stream().flatMap(p -> p.tags().stream())
@@ -86,6 +86,7 @@ public class UC003ExploreTagsSteps {
         String overview = get("/tags/");
         for (String tag : onlyUnreleased) {
             when().get("/tags/" + tag + "/").then().statusCode(404);
+            when().get("/tags/" + tag + "/index.xml").then().statusCode(404);
             assertThat(overview).doesNotContain("href=\"/tags/" + tag + "/\"");
         }
     }

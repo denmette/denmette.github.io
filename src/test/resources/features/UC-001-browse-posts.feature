@@ -51,17 +51,6 @@ Feature: UC-001 Browse Posts
       Then the first card is the fixture post "2026-01-08-zonder-samenvatting"
       And that card shows the first seventy words of its text and not the seventy-first
 
-  Rule: BR-004 Only published posts
-
-    Scenario: Drafts and future posts are nowhere on the site
-      Then the released content has a draft or a post dated in the future
-      And no draft and no post dated in the future is served, listed or in the sitemap
-
-    @fixture-site
-    Scenario: A draft and a future post of the fixture site are not built, not listed and not in the sitemap
-      Then the fixture site has 9 published posts
-      And the fixture posts "2026-01-09-concept" and "2099-01-01-toekomst" are not served, not listed and not in the sitemap
-
   Rule: BR-005 Page navigation
 
     Scenario: Every page of the list marks itself and links the previous and the next page

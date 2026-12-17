@@ -29,16 +29,6 @@ Feature: UC-003 Explore Tags
     And "/tags/alpha/page/2/" shows its sixth post
     And "/tags/beta/" has no page navigation
 
-  Rule: BR-003 Only tags with published posts
-
-    Scenario: A tag that only unpublished posts use has no page
-      Then no tag that only drafts or future posts use has a page or is in the overview
-
-    @fixture-site
-    Scenario: A tag that only a draft uses has no page on the fixture site
-      Then the address "/tags/concept/" does not exist
-      And the overview does not list the tag "concept"
-
   Rule: BR-004 Tag without entry
 
     @fixture-site

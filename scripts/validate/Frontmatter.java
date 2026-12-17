@@ -33,7 +33,7 @@ import java.util.stream.Stream;
  * a tag without a description or a missing cover without complaint, so these mistakes would only show on the live
  * site; this script turns them into a failed check.
  *
- * <p>This is step 3 of UC-007 Publish Post; its rules are UC-007 BR-001 to BR-004. They follow the "definitie van
+ * <p>This is step 3 of UC-007 Publish Post; its rules are UC-007 BR-001 to BR-004 and BR-010 to BR-012. They follow the "definitie van
  * klaar" for a post: title, description, summary and slug; author and lastmod; draft true or false; a cover.webp in
  * the bundle with alt text, also listed under images. The tags are read from {@code data/tags.yml}, never kept here.
  *
@@ -85,14 +85,14 @@ public class Frontmatter {
         checkPosts();
         checkPages();
         checkAliases();
-        // UC-007 BR-003: a tag no post uses has an empty page; it is not built, but the description is dead weight.
+        // UC-007 BR-003: a tag no post uses is reported as a warning, never as an error.
         tags.stream().filter(tag -> !tagUse.containsKey(tag))
                 .forEach(tag -> report.warning("data/tags.yml", "tag '" + tag + "' is used by no post"));
     }
 
     // ------------------------------------------------------------------------------------------- data
 
-    /** UC-009 BR-001: narrative content has one supported authoring format. */
+    /** UC-007 BR-010: narrative content has one supported authoring format. */
     private void checkContentFormat() throws IOException {
         Path content = root.resolve("content");
         if (!Files.isDirectory(content)) {
@@ -178,6 +178,7 @@ public class Frontmatter {
             if (HUGO_SHORTCODE.matcher(text).find()) {
                 report.error(where, "holds a Hugo shortcode {{< ... >}}; use {#note} or {#figure} instead");
             }
+            checkText(where, text);
             Matcher dated = DATED_FOLDER.matcher(folder);
             if (dated.matches() && date != null && !dated.group(1).equals(date.toString())) {
                 report.warning(where, "folder date " + dated.group(1) + " is not the date " + date);
@@ -293,6 +294,126 @@ public class Frontmatter {
             if (HUGO_SHORTCODE.matcher(text).find()) {
                 report.error(where, "holds a Hugo shortcode {{< ... >}}; use {#note} or {#figure} instead");
             }
+            checkText(where, text);
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------- text
+
+    static final Pattern HEADING = Pattern.compile("^(={1,6}|#{1,6})\\s+\\S.*$");
+    static final Pattern FENCE = Pattern.compile("^(-{4,}|\\.{4,}|\\+{4,}|/{4,}|\\|={3,}|`{3,})\\s*$");
+    static final Pattern CALLOUT_IN_CODE = Pattern.compile("<(\\d+)>\\s*$");
+    static final Pattern CALLOUT_ITEM = Pattern.compile("^<(\\d+)>\\s+\\S.*$");
+    static final Pattern COLLAPSIBLE = Pattern.compile("^\\[[^\\]]*%collapsible[^\\]]*]\\s*$");
+
+    /**
+     * UC-007 BR-011 and BR-012, for the text of a post or page: the headings in order, and every example complete. Both
+     * stop the publication (A3).
+     */
+    private void checkText(String where, String text) {
+        Matcher fm = FRONT_MATTER.matcher(text);
+        int offset = fm.find() ? (int) text.substring(0, fm.end()).lines().count() : 0;
+        List<String> lines = text.lines().skip(offset).toList();
+        headings(where, lines, offset);
+        examples(where, lines, offset);
+    }
+
+    /** UC-007 BR-011: the title is the only first-level heading; the text starts at the second level and skips none. */
+    private void headings(String where, List<String> lines, int offset) {
+        int level = 1;
+        String fence = null;
+        for (int i = 0; i < lines.size(); i++) {
+            String line = lines.get(i);
+            Matcher f = FENCE.matcher(line);
+            if (f.matches()) {
+                String kind = f.group(1).substring(0, 1);
+                if (fence == null && !"=".equals(kind)) {
+                    fence = kind;
+                } else if (kind.equals(fence)) {
+                    fence = null;
+                }
+                continue;
+            }
+            Matcher h = HEADING.matcher(line);
+            if (fence != null || !h.matches()) {
+                continue;
+            }
+            int found = h.group(1).length();
+            String at = where + ":" + (offset + i + 1);
+            if (found == 1) {
+                report.error(at, "heading '" + line.strip() + "' is of the first level: the title is the only"
+                        + " first-level heading, the headings of the text start at ==");
+            } else if (found > level + 1) {
+                report.error(at, "heading '" + line.strip() + "' skips a level: it is of level " + found
+                        + " after level " + level);
+            }
+            level = found;
+        }
+    }
+
+    /**
+     * UC-007 BR-012: a Collapsible Example has a title; every callout number in the code of an example has exactly
+     * one explanation with that number below it, and every explanation has its number in that code.
+     */
+    private void examples(String where, List<String> lines, int offset) {
+        for (int i = 0; i < lines.size(); i++) {
+            String line = lines.get(i);
+            if (COLLAPSIBLE.matcher(line).matches() && !line.contains("title=")) {
+                int before = i - 1;
+                while (before >= 0 && lines.get(before).isBlank()) {
+                    before--;
+                }
+                if (before < 0 || !lines.get(before).matches("^\\.[^.\\s].*")) {
+                    report.error(where + ":" + (offset + i + 1), "a collapsible example has no title");
+                }
+            }
+            Matcher open = FENCE.matcher(line);
+            if (!open.matches() || !line.startsWith("----")) {
+                continue;
+            }
+            int close = i + 1;
+            while (close < lines.size() && !lines.get(close).equals(line.strip())) {
+                close++;
+            }
+            List<Integer> marked = new ArrayList<>();
+            for (int j = i + 1; j < Math.min(close, lines.size()); j++) {
+                Matcher callout = CALLOUT_IN_CODE.matcher(lines.get(j));
+                if (callout.find()) {
+                    marked.add(Integer.valueOf(callout.group(1)));
+                }
+            }
+            List<Integer> explained = new ArrayList<>();
+            int k = close + 1;
+            while (k < lines.size()) {
+                if (lines.get(k).isBlank()) {
+                    k++;
+                    continue;
+                }
+                Matcher item = CALLOUT_ITEM.matcher(lines.get(k));
+                if (!item.matches()) {
+                    break;
+                }
+                explained.add(Integer.valueOf(item.group(1)));
+                k++;
+                while (k < lines.size() && !lines.get(k).isBlank() && !CALLOUT_ITEM.matcher(lines.get(k)).matches()) {
+                    k++;
+                }
+            }
+            String at = where + ":" + (offset + i + 1);
+            for (Integer number : new java.util.TreeSet<>(marked)) {
+                long count = explained.stream().filter(number::equals).count();
+                if (count == 0) {
+                    report.error(at, "the code marks <" + number + "> but no explanation has that number");
+                } else if (count > 1) {
+                    report.error(at, "the code marks <" + number + "> but " + count + " explanations have that number");
+                }
+            }
+            for (Integer number : new java.util.TreeSet<>(explained)) {
+                if (!marked.contains(number)) {
+                    report.error(at, "an explanation has the number <" + number + "> but the code does not mark it");
+                }
+            }
+            i = Math.max(i, close);
         }
     }
 

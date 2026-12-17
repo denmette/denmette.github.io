@@ -416,7 +416,7 @@ public class BrowserSteps {
         assertThat(page.url()).contains("/zoeken/");
     }
 
-    // ------------------------------------------------------------------ UC-009 the collapsible example
+    // ------------------------------------------------------------------ UC-002 BR-011 the collapsible example
 
     @When("the Reader moves the focus to the example {string}")
     public void focusExample(String title) {

@@ -3,6 +3,9 @@ package dev.casteels.site;
 import dev.casteels.site.SiteSupport.Post;
 import io.cucumber.java.en.Then;
 import jakarta.inject.Inject;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -14,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static dev.casteels.site.SiteSupport.*;
 import static io.restassured.RestAssured.when;
@@ -69,6 +73,20 @@ public class UC002ReadPostSteps {
             assertThat(Integer.parseInt(first("<p>(\\d+) min leestijd</p>", html))).as(post.folder())
                     .isEqualTo((words + wordsPerMinute - 1) / wordsPerMinute);
         }
+    }
+
+    @Then("the words shown count the words of the code of the closed example")
+    public void codeCounts() {
+        String html = visit.html();
+        int shown = Integer.parseInt(first("<p>(\\d+) woorden</p>", html));
+        Document prose = Jsoup.parse(prose(html));
+        int code = prose.select("details pre").text().split(" ").length;
+        int all = text(prose(html).replaceAll("(?s)<svg\\b.*?</svg>", "")).split(" ").length;
+        assertThat(code).as("words of the code").isPositive();
+        assertThat(shown).as("words shown").isEqualTo(all);
+        prose.select("details pre").remove();
+        assertThat(shown).as("more than the words around the code")
+                .isGreaterThan(prose.text().split(" ").length);
     }
 
     @Then("the post shows that it was published on its date and updated on its last change date")
@@ -347,5 +365,101 @@ public class UC002ReadPostSteps {
             assertThat(image).as(address + " is an image").isNotNull();
             assertThat(image.getWidth()).as(address + " width").isEqualTo(widths.get(address));
         }
+    }
+
+    private Document page() {
+        return Jsoup.parse(visit.html());
+    }
+
+    @Then("the post has no collapsible example and no empty example control")
+    public void noExample() {
+        assertThat(page().select("details, summary, [data-collapsible]")).isEmpty();
+        assertThat(visit.html()).doesNotContain("Bekijk het");
+    }
+
+    @Then("the headings, list items, links and images written in every published post are in its page")
+    public void contentKept() {
+        int headings = 0, items = 0, links = 0, images = 0;
+        for (Post post : released()) {
+            Document page = Jsoup.parse(get(post.path()));
+            String prose = page.select(".prose").text().replace('’', '\'').replace('“', '"').replace('”', '"')
+                    .replace("…", "...");
+            for (String heading : all("(?m)^={2,4} ([^*_`+<\\[]+?)\\s*$", post.body())) {
+                assertThat(page.select(".prose h2, .prose h3, .prose h4").eachText().stream()
+                        .map(t -> t.replace('’', '\'')).toList()).as("%s: heading", post.folder())
+                        .contains(heading.strip().replace('’', '\''));
+                headings++;
+            }
+            int bullets = allMatches(post.body(), "(?m)^\\*{1,3} \\S").size();
+            assertThat(page.select(".prose li").size()).as("%s: list items", post.folder())
+                    .isGreaterThanOrEqualTo(bullets);
+            items += bullets;
+            for (String url : all("(?<![\\w:\"])(https?://[^\\s\\[\"]+)\\[[^\\]]+]", post.body())) {
+                assertThat(page.select(".prose a[href]").eachAttr("href")).as("%s: link", post.folder())
+                        .contains(unescape(url));
+                links++;
+            }
+            for (String image : all("image::([^\\[]+)\\[\"", post.body())) {
+                assertThat(page.select(".prose img").eachAttr("src").stream().anyMatch(s -> s.contains(
+                        image.substring(image.lastIndexOf('/') + 1).replaceAll("\\.\\w+$", ""))))
+                        .as("%s: image %s", post.folder(), image).isTrue();
+                images++;
+            }
+        }
+        assertThat(headings).as("headings").isPositive();
+        assertThat(items).as("list items").isPositive();
+        assertThat(links).as("links").isPositive();
+        assertThat(images).as("images").isPositive();
+    }
+
+    @Then("the post has a closed example titled {string}")
+    public void closedExample(String title) {
+        Element details = page().selectFirst("details");
+        assertThat(details).isNotNull();
+        assertThat(details.hasAttr("open")).isFalse();
+        assertThat(details.selectFirst("summary").text()).contains(title);
+    }
+
+    @Then("the code of the example is in a block the keyboard can reach")
+    public void reachable() {
+        assertThat(visit.html()).contains("<pre tabindex=\"0\"", "<code");
+    }
+
+    @Then("the example has the numbered explanations {string} and {string} below its code")
+    public void numbers(String one, String two) {
+        assertThat(visit.html()).contains("<b class=\"conum\">" + one + "</b>", "<b class=\"conum\">" + two + "</b>");
+    }
+
+    @Then("the explanations read {string} and {string}")
+    public void explanations(String one, String two) {
+        assertThat(text(visit.html())).contains(one, two);
+    }
+
+    @Then("the numbers are not part of the JSON of the example")
+    public void literalJson() {
+        Element json = page().select("details pre code").first().clone();
+        json.select(".conum").remove();
+        String literal = json.wholeText().lines().map(String::stripTrailing).collect(Collectors.joining("\n"))
+                .stripTrailing();
+        assertThat(literal).isEqualTo("""
+                {
+                  "@context": "https://schema.org",
+                  "@type": "Person",
+                  "name": "Voorbeeldpersoon"
+                }
+                """.stripTrailing());
+    }
+
+    @Then("no AsciiDoc markup is left in the page")
+    public void noMarkup() {
+        assertThat(visit.html()).doesNotContain("[%collapsible]", "&lt;1&gt;");
+    }
+
+    @Then("the script in the last code block is shown as code and never run")
+    public void literalScript() {
+        Document page = page();
+        assertThat(page.select(".prose script")).isEmpty();
+        assertThat(page.select(".prose pre code").last().wholeText().strip())
+                .isEqualTo("<script>alert(\"voorbeeld\")</script>");
     }
 }

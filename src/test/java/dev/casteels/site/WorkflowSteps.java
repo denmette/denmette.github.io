@@ -80,6 +80,13 @@ public class WorkflowSteps {
         assertThat(step(workflow, name).path("if").asText()).isEqualTo("failure()");
     }
 
+    @Then("its step {string} keeps the test reports, the screenshots and the traces for {int} days")
+    public void evidence(String name, int days) {
+        JsonNode keep = step(workflow, name).path("with");
+        assertThat(keep.path("retention-days").asInt()).isEqualTo(days);
+        assertThat(keep.path("path").asText()).contains("target/surefire-reports/").contains("target/browser-evidence/");
+    }
+
     // ------------------------------------------------------------------ check.yml
 
     @Then("the workflow {string} runs for every pull request to {string}")
@@ -131,6 +138,12 @@ public class WorkflowSteps {
         assertThat(job(workflow, "deploy").path("needs").asText()).isEqualTo("build");
         assertThat(job(workflow, "verify").path("needs").asText()).isEqualTo("deploy");
         assertThat(job(workflow, "notify").path("needs").asText()).isEqualTo("verify");
+    }
+
+    @Then("no job of it runs after a failed job")
+    public void noJobAfterFailure() {
+        workflow.path("jobs").properties().forEach(job -> assertThat(job.getValue().path("if").asText())
+                .as(job.getKey()).doesNotContain("always()").doesNotContain("failure()").doesNotContain("cancelled()"));
     }
 
     @Then("its job {string} syncs target\\/roq\\/ to S3, deleting what the build no longer has")
