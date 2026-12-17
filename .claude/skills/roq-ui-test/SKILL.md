@@ -69,7 +69,9 @@ class UC0XXNameTest extends CucumberQuarkusTest {
 ```
 
 Scenarios tagged `@fixture-site` run in the shared fixture runner; add `@Tag("UC-0XX")` to it when the use case gets
-its first one. Scenarios tagged `@built-site` are `/roq-e2e-test`'s.
+its first one. Scenarios tagged `@one-post-site` run on a site with a single post (`OnePostSiteTest`), for what
+only such a site shows (a post with nothing to continue with); every other runner excludes the tag. Scenarios tagged
+`@built-site` are `/roq-e2e-test`'s.
 
 ## The Feature File
 
