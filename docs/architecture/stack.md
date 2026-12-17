@@ -16,14 +16,14 @@ column from the integration layer up, and `/use-case-coverage` searches for the 
 | Client      | –                                                                                           | –     | –          | –        |
 | Service     | –                                                                                           | –     | –          | –        |
 | API         | –                                                                                           | –     | –          | –        |
-| UI          | Quarkus Roq (static site generator on Quarkus): Qute templates, Tailwind CSS, build-time Java | –     | –          | `site/templates/`, `site/web/`, `site/static/`, `src/main/java/dev/casteels/site` |
-| E2E         | Playwright for Java with Cucumber (quarkus-cucumber) and axe-core, on the generated site     | –     | –          | `src/test/resources/features/` (`@built-site`, `@browser`), `src/test/java/dev/casteels/site` |
+| UI          | Quarkus Roq (static site generator on Quarkus): Qute templates, Tailwind CSS, build-time Java | `roq-ui` | `roq-ui-test` | `site/templates/`, `site/web/`, `site/static/`, `src/main/java/dev/casteels/site` |
+| E2E         | Playwright for Java with Cucumber (quarkus-cucumber) and axe-core, on the generated site     | –     | `roq-e2e-test` | `src/test/resources/features/` (`@built-site`, `@browser`), `src/test/java/dev/casteels/site` |
 
 **Integration layer:**
 
 | Use case offered through | Tested in | Test skill |
 |--------------------------|-----------|------------|
-| UI                       | UI        | –          |
+| UI                       | UI        | `roq-ui-test` |
 
 **E2E scope:** Use cases and test cases
 
@@ -31,10 +31,12 @@ casteels.dev is a static site: Quarkus Roq generates every Page at build time (C
 a server when a Reader visits it. The persistence layer is flat files in the repository: the Posts and Pages in
 AsciiDoc with their Front Matter, the tag list and the other YAML data, and the images (see the entity model). There
 is no migration, service or API layer: the UI layer reads the flat files directly (footnote ¹ of the layer catalog),
-and the publication checks of UC-007 guard what a service would. No installed layer skill covers Quarkus Roq or its
-files, so `/use-case-implement` builds these layers from its own knowledge, and `/use-case-test` writes their tests
-without a layer skill. The UI's tests run in process on the real files: `@RoqAndRoll` serves the generated site inside
-the test JVM and the Gherkin scenarios read it, so the UI is its own integration layer.
+and the publication checks of UC-007 guard what a service would. The project's own layer skills in `.claude/skills/` cover
+Quarkus Roq: `roq-ui` builds the UI layer, `roq-ui-test` tests it, and `roq-e2e-test` writes the browser scenarios.
+No skill covers the flat files themselves; the content format is guarded by the front matter check
+(`scripts/validate/`). The UI's tests run in process on the real files: `@RoqAndRoll` serves the generated site inside
+the test JVM and the Gherkin scenarios read it, so the UI is its own integration layer (`roq-ui` declares
+`in process, real database`).
 
 The Comment Service and the Analytics Provider are loaded by the Reader's browser, and the deploy workflow, not the
 site, notifies the Search Engine (`scripts/submit-indexnow.sh`); the site calls no external system, so it has no
