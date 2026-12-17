@@ -30,6 +30,7 @@ A dated article of the blog, described by the Front Matter of its `index.adoc`.
 | date          | Publication date                                                            | Date      | -                | Not Null             |
 | lastmod       | Date of the last change a Reader can see                                    | Date      | -                | Not Null             |
 | draft         | Whether the Post is a Draft                                                 | Boolean   | 1                | Not Null             |
+| aliases       | Earlier addresses of the Post that lead to its address                      | String    | 500              | Optional             |
 | cover_image   | File name of the Cover, next to the Post                                    | String    | 50               | Not Null, Values: cover.webp |
 | cover_alt     | Text that describes what the Cover shows                                    | String    | 300              | Not Null             |
 | cover_caption | Caption under the Cover                                                     | String    | 300              | Optional             |

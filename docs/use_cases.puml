@@ -8,6 +8,7 @@ actor "Search Engine" as searchengine
 actor "Comment Service" as comments
 actor "Analytics Provider" as analytics
 actor "Feed Reader" as feedreader
+actor "Contributor" as contributor
 
 rectangle "casteels.dev" {
     usecase "UC-001\nBrowse Posts" as UC001
@@ -38,6 +39,7 @@ scheduler --> UC007
 
 UC002 --> comments
 UC006 --> analytics
+UC009 --> contributor
 UC007 --> searchengine
 UC010 --> feedreader
 
