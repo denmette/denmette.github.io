@@ -53,6 +53,14 @@ public class UC008MeetTheAuthorSteps {
         assertThat(text(visit.html())).containsIgnoringCase("cookie");
     }
 
+    @Then("the page says what is stored, what is measured only with consent, and why")
+    public void privacyExplains() {
+        assertThat(PRIVACY_CONCEPTS).allSatisfy(concept -> assertThat(text(visit.html())).containsIgnoringCase(concept));
+    }
+
+    /** What step 4 names (stores, measures, why), in the words of the page's own source privacy/index.adoc. */
+    static final List<String> PRIVACY_CONCEPTS = List.of("thema", "Google Analytics", "toestemming", "betere content");
+
     @Then("the main content links the home page and the tag overview")
     public void notFoundLinks() {
         assertThat(first("<main[^>]*>(.*?)</main>", visit.html())).contains("href=\"/\"").contains("href=\"/tags/\"");

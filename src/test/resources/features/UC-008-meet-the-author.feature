@@ -16,6 +16,18 @@ Feature: UC-008 Meet The Author
     Given the Reader opens "/privacy/"
     Then the page has the title of its front matter in "privacy/index.adoc"
     And the page explains the cookies
+    And the page says what is stored, what is measured only with consent, and why
+
+  @built-site
+  Scenario: Steps 1 to 4 in a browser: from the author to the privacy page
+    When the Reader opens "/over-mij/" in a browser
+    And the Reader accepts only the necessary cookies
+    Then the browser shows a first-level heading
+    And the browser shows at least 4 profile links of the author, each with a name
+    When the Reader clicks the menu item "Privacy"
+    Then the browser shows the first-level heading of "privacy/index.adoc"
+    And the browser shows the privacy page saying what is stored, what is measured only with consent, and why
+    And the browser reports no violation of the security policy
 
   Scenario: A1 Unknown address
     Given the Reader opens "/404.html"

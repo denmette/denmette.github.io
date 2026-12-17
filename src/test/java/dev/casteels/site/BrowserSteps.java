@@ -301,6 +301,46 @@ public class BrowserSteps {
         assertThat(page.url()).contains("/zoeken/");
     }
 
+    // ------------------------------------------------------------------ UC-008 the author and the privacy page
+
+    @When("the Reader clicks the menu item {string}")
+    public void clicksMenuItem(String name) {
+        page.locator("nav[aria-label='Hoofdnavigatie'] a").filter(new Locator.FilterOptions().setHasText(name))
+                .first().click();
+        page.waitForLoadState(LoadState.NETWORKIDLE);
+    }
+
+    @Then("the browser shows a first-level heading")
+    public void showsAHeading() {
+        assertThat(page.locator("main h1").count()).isEqualTo(1);
+        assertThat(page.locator("main h1").innerText()).isNotBlank();
+    }
+
+    @Then("the browser shows the first-level heading of {string}")
+    public void showsHeading(String file) {
+        assertThat(page.locator("main h1").innerText().strip()).isEqualTo(frontMatter(REAL, file).path("title").asText());
+    }
+
+    @Then("the browser shows at least {int} profile links of the author, each with a name")
+    public void showsProfiles(int count) {
+        Locator profiles = page.locator("main a[target=_blank][href*='github.com'], main a[target=_blank][href*='linkedin.com'],"
+                + " main a[target=_blank][href*='bsky.app'], main a[target=_blank][href*='x.com/']");
+        assertThat(profiles.count()).isGreaterThanOrEqualTo(count);
+        for (Locator profile : profiles.all()) {
+            assertThat(profile.isVisible()).isTrue();
+            assertThat(profile.innerText().strip().isEmpty() ? profile.getAttribute("aria-label") : profile.innerText())
+                    .isNotBlank();
+        }
+    }
+
+    @Then("the browser shows the privacy page saying what is stored, what is measured only with consent, and why")
+    public void showsPrivacy() {
+        String text = page.locator("main").innerText().toLowerCase();
+        for (String concept : UC008MeetTheAuthorSteps.PRIVACY_CONCEPTS) {
+            assertThat(text).contains(concept.toLowerCase());
+        }
+    }
+
     // ------------------------------------------------------------------ UC-006 analytics consent
 
     private List<String> google() {
