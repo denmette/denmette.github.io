@@ -82,7 +82,7 @@ De Java-code staat in drie vlakke packages onder `dev.casteels.site`, binnen Ã©Ã
 |---|---|
 | `posts` | Leesinformatie en artikelnavigatie (`Posts`), lijstselectie en paginering (`PostLists`), auteursdatums (`PostDates`) en onderwerpen (`Tags`) |
 | `images` | Afbeeldingsvarianten, afmetingen, cache, oude adressen, HTTP-route en Roq-generatorselectie |
-| `pages` | Paginasamenstelling, HTML en iconen, metadata (`PageMetadata`, `JsonLd`) en sitemapgeschiedenis (`LastModified`, `VisibleChanges`) |
+| `pages` | Paginasamenstelling, HTML en iconen, metadata (`PageMetadata`, `JsonLd`) en sitemapgeschiedenis (`LastModified`, `GitHistory`) |
 
 `pages` gebruikt `images` en `posts`; `images` gebruikt `posts` voor de gepubliceerde artikels.
 `posts` hangt niet af van de andere packages. Gedrag staat bij zijn eigenaar: `SiteExtensions` stelt alleen
