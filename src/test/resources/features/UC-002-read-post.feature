@@ -57,7 +57,7 @@ Feature: UC-002 Read Post
     Scenario: Step 4: the tags link to their page, share links carry the address, other sites open in a new tab
       Then every published post links each of its tags to the page of that tag
       And every published post offers to share its address on LinkedIn, X and Bluesky
-      And every link in the text of a post to another site opens in a new tab
+      And every link in the text of a post to another site opens in a new tab and is marked as such
 
   Rule: BR-007 Typographic punctuation
 

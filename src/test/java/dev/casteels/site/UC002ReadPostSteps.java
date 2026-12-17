@@ -161,13 +161,20 @@ public class UC002ReadPostSteps {
         }
     }
 
-    @Then("every link in the text of a post to another site opens in a new tab")
+    // UC-002 BR-006: a link to another site opens in a new tab, safely, and is marked with the external-link icon.
+    @Then("every link in the text of a post to another site opens in a new tab and is marked as such")
     public void externalLinks() {
+        int checked = 0;
         for (Post post : released()) {
-            for (String link : all("(<a href=\"https?://[^\"]*\"[^>]*>)", prose(get(post.path())))) {
-                assertThat(link).as(post.folder()).contains("target=\"_blank\"").contains("rel=\"noopener\"");
+            for (String link : all("(<a href=\"https?://[^\"]*\"[^>]*>.*?</a>)", prose(get(post.path())))) {
+                String opening = link.substring(0, link.indexOf('>') + 1);
+                assertThat(opening).as(post.folder()).contains("target=\"_blank\"").contains("rel=\"noopener\"");
+                assertThat(link.substring(opening.length())).as("%s: %s is marked as a link to another site",
+                        post.folder(), opening).contains("<svg");
+                checked++;
             }
         }
+        assertThat(checked).as("links to other sites").isPositive();
     }
 
     @Then("every published post shows its cover caption when its front matter has one, and none otherwise")
