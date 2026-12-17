@@ -2,7 +2,8 @@
 # The checks and the publication scripts of scripts/ run as processes on small sites and repositories of their own;
 # stand-ins replace the live site, the live sitemap and IndexNow, so nothing goes over the network.
 # The workflows of .github/workflows/ are read as data. @fixture-site runs on the small test site of
-# src/test/fixture-site/; @generated-site on the site Roq generates from the released content.
+# src/test/fixture-site/, @broken-page-site on a one-post site with one page that fails while it renders;
+# @generated-site on the site Roq generates from the released content.
 @UC-007
 Feature: UC-007 Publish Post
   As the Author
@@ -425,6 +426,15 @@ Feature: UC-007 Publish Post
       When the images of the built site are checked
       Then the check stops the publication
       And the check names the missing Hugo image address
+
+  Rule: Step 4, A2 The generation
+
+    @broken-page-site
+    Scenario: A2: a page that does not render stops the publication, the generation fails
+      Given a site with one page that does not render
+      When the site is generated
+      Then the generation fails
+      And the failure is a page answering 500 instead of 200
 
   Rule: Step 5, A4, A10, BR-005, BR-006 The link check
 
