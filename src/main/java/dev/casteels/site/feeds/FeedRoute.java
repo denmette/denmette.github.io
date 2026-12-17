@@ -17,6 +17,7 @@ import jakarta.inject.Inject;
 @ApplicationScoped
 class FeedRoute {
 
+    // UC-010 BR-001: every tag has its own feed at /tags/<tag>/index.xml.
     private static final Pattern TAG_FEED = Pattern.compile("/tags/([a-z0-9-]+)/index\\.xml");
 
     @Inject
@@ -29,6 +30,7 @@ class FeedRoute {
         router.getWithRegex(TAG_FEED.pattern()).order(Integer.MIN_VALUE + 100).blockingHandler(context -> {
             Matcher matcher = TAG_FEED.matcher(context.normalizedPath());
             Feed feed = matcher.matches() ? Feeds.tagFeed(site, matcher.group(1)) : null;
+            // UC-010 BR-001: a tag no published post has has no feed, so the address ends as a 404.
             if (feed == null || feed.posts().isEmpty()) {
                 context.next();
                 return;

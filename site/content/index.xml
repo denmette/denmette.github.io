@@ -1,6 +1,8 @@
 ---
+# UC-010 BR-001: the feed of the blog is served at /index.xml.
 link: /index.xml
 # UC-005 BR-005: the feed of the blog is no page and is not in the sitemap.
+# UC-010 BR-001: no feed is in the sitemap.
 sitemap: false
 ---
 {#include partials/feed feed=site.blogFeed(page.url.path) /}{! The feed of every post (UC-010 BR-001); the same feed is at /posts/index.xml. !}

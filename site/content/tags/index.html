@@ -11,6 +11,7 @@ link: /tags/
       <p class="text-sm text-slate-600 dark:text-slate-300">{=cdi:blog.tagsDescription}</p>
       <p class="text-sm text-slate-600 dark:text-slate-300">Je kunt elk onderwerp ook apart volgen via RSS. Gebruik de RSS-link bij het onderwerp dat je interesseert.</p>
     </header>
+    {! UC-010 BR-002: the overview explains that each tag can be followed apart, with a visible RSS link per tag with published posts. !}
     <div class="grid gap-3 sm:grid-cols-2">
       {#for entry in site.tagDirectory}
       <div class="flex flex-col gap-2">

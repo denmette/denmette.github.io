@@ -15,6 +15,7 @@
 {! UC-005 BR-005: every page names its own address as the canonical one. !}
 <link rel="canonical" href="{=page.url.absolute}">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
+{! UC-010 BR-002: every page names the feed of the blog, and a tag page also the feed of its tag. !}
 <link rel="alternate" type="application/rss+xml" title="{=cdi:blog.title}" href="{=page.feedUrl}">
 {#let tagFeed=page.tagFeedUrl}{#if tagFeed}<link rel="alternate" type="application/rss+xml" title="{=page.displayTitle} | {=cdi:blog.title}" href="{=tagFeed}">
 {/if}{/let}
