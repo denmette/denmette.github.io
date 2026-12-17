@@ -17,6 +17,13 @@ Feature: UC-001 Browse Posts
     Then the list shows every published post, newest first, at most five per page
     And the page after the last page of the list does not exist
 
+  Scenario: A2 Only one page: a list of five posts or fewer has no page navigation
+    Then every tag page of five published posts or fewer shows no page navigation
+
+  @fixture-site
+  Scenario: A2 Only one page: a list of one post on the fixture site has no page navigation
+    Then "/tags/beta/" has no page navigation
+
   Scenario: Step 2 and A1: only the first page of the home page has the introduction
     Then "/" shows the introduction
     And "/posts/" does not show the introduction
@@ -28,6 +35,9 @@ Feature: UC-001 Browse Posts
       Given the Reader opens "/"
       Then the first card is the newest post, with its tags as labels and not as links
       And the second card shows its tags as links
+
+    Scenario: A tag page shows five posts per page, newest first
+      Then every tag page of more than five published posts shows five per page, newest first
 
   Rule: BR-002 and BR-003 Dates in Dutch and the summary
 
@@ -59,6 +69,9 @@ Feature: UC-001 Browse Posts
       And every page of the list at "/" marks its own number as the current page
       And every page of the list at "/" links the previous page, except the first
       And every page of the list at "/" links the next page, except the last
+
+    Scenario: A page links the first and the last page and the pages around it, with a gap mark between
+      Then every page of the list at "/" links the first page, the last page and the pages around it, with a gap mark where pages are left out
 
   Rule: BR-006 Every page works by keyboard and screen reader
 

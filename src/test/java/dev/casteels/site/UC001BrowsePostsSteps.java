@@ -174,6 +174,67 @@ public class UC001BrowsePostsSteps {
         }
     }
 
+    @Then("every page of the list at {string} links the first page, the last page and the pages around it, with a gap mark where pages are left out")
+    public void linksFirstLastAndGaps(String list) {
+        int total = pages();
+        for (int n = 1; n <= total; n++) {
+            java.util.TreeSet<Integer> shownNumbers = new java.util.TreeSet<>(List.of(1, total, n));
+            if (n > 1) {
+                shownNumbers.add(n - 1);
+            }
+            if (n < total) {
+                shownNumbers.add(n + 1);
+            }
+            String nav = navigation(list, n);
+            for (int number = 1; number <= total; number++) {
+                if (number == n) {
+                    continue;
+                }
+                String link = "href=\"" + page(list, number) + "\" aria-label=\"Pagina " + number + "\"";
+                if (shownNumbers.contains(number)) {
+                    assertThat(nav).as("%s page %d links page %d", list, n, number).contains(link);
+                } else {
+                    assertThat(nav).as("%s page %d leaves out page %d", list, n, number).doesNotContain(link);
+                }
+            }
+            long gaps = 0;
+            Integer previous = null;
+            for (int number : shownNumbers) {
+                if (previous != null && number - previous > 1) {
+                    gaps++;
+                }
+                previous = number;
+            }
+            assertThat(allMatches(nav, "aria-hidden=\"true\">…</span>")).as("%s page %d gap marks", list, n)
+                    .hasSize((int) gaps);
+        }
+    }
+
+    @Then("every tag page of five published posts or fewer shows no page navigation")
+    public void smallTagsNoNavigation() {
+        List<String> small = releasedTags(REAL).stream().filter(t -> taggedWith(REAL, t).size() <= 5).toList();
+        assertThat(small).as("a tag with five posts or fewer").isNotEmpty();
+        for (String tag : small) {
+            assertThat(get("/tags/" + tag + "/")).as(tag).doesNotContain("aria-label=\"Paginering\"");
+        }
+    }
+
+    @Then("every tag page of more than five published posts shows five per page, newest first")
+    public void bigTagsFivePerPage() {
+        List<String> big = releasedTags(REAL).stream().filter(t -> taggedWith(REAL, t).size() > 5).toList();
+        assertThat(big).as("a tag with more than five posts").isNotEmpty();
+        for (String tag : big) {
+            List<String> expected = taggedWith(REAL, tag).stream().map(Post::path).toList();
+            List<String> shown = new ArrayList<>();
+            for (int n = 1; n <= (expected.size() + 4) / 5; n++) {
+                List<String> cards = cardLinks(get(page("/tags/" + tag + "/", n)));
+                assertThat(cards).as("%s page %d", tag, n).hasSize(Math.min(5, expected.size() - shown.size()));
+                shown.addAll(cards);
+            }
+            assertThat(shown).as(tag).isEqualTo(expected);
+        }
+    }
+
     private static String navigation(String list, int n) {
         return first("(<nav aria-label=\"Paginering\".*?</nav>)", get(page(list, n)));
     }
