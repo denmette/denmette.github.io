@@ -49,6 +49,13 @@
       "path": "use_cases/UC-008-meet-the-author.md",
       "element": "UC-008",
       "message": "UC-008 is Tested, but it changed after that status was set in 2bbf463 (Scenarios new); run the coverage audit again (state b825a4f2)"
+    },
+    {
+      "fingerprint": "cd458a5780100fbb14859cd454a90ccee145a890",
+      "code": "SPEC_CHANGED_AFTER_STATUS",
+      "path": "use_cases/UC-010-follow-the-blog.md",
+      "element": "UC-010",
+      "message": "UC-010 is Tested, but it changed after that status was set in 295a9fb (Goal; Trigger; A3; A4; BR-001; BR-002; BR-003; BR-004; BR-005); run the coverage audit again (state a0ebbdad)"
     }
   ]
 }
