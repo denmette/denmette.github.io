@@ -39,7 +39,7 @@ scheduler --> UC007
 
 UC002 --> comments
 UC006 --> analytics
-UC009 --> contributor
+UC007 --> contributor
 UC007 --> searchengine
 UC010 --> feedreader
 

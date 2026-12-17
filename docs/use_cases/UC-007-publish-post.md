@@ -5,7 +5,7 @@
 **Use Case ID:** UC-007  
 **Use Case Name:** Publish Post  
 **Primary Actor:** Author, Release Scheduler  
-**Secondary Actors:** Search Engine  
+**Secondary Actors:** Search Engine, Contributor  
 **Goal:** Put a new or changed post or page live on casteels.dev, and tell the search engines what changed  
 **Trigger:** Author delivers a change to the main line of the site, or the Release Scheduler finds a post whose date has come  
 **Status:** Tested  
@@ -17,10 +17,11 @@
 
 ## Main Success Scenario
 
-1. Author writes or changes a post in its own folder, with its text, cover, tags and front matter.
+1. Author writes or changes a post or page in AsciiDoc, a post in its own folder with its text, cover, tags and front
+   matter (BR-010).
 2. Author delivers the change to the main line.
-3. System checks the front matter of every post and page, and the tag list (BR-001 to BR-004), and runs the Content
-   Check of UC-009 (UC-009 BR-007).
+3. System checks the authoring format, the front matter, the order of the headings and the examples of every post and
+   page, and the tag list, and reports every error at once (BR-001 to BR-004, BR-010 to BR-012).
 4. System builds the whole site without drafts and future posts, checks that every page renders, and checks that every
    image a page shows is there in every width and that every earlier image address still answers (UC-002 BR-009).
 5. System builds the search index, and checks that every link, image, script and stylesheet of the built pages and
@@ -31,8 +32,7 @@
    files at the root.
 8. System tells the Search Engine which pages changed, which pages are new since the live sitemap, and which addresses
    left it because their page moved; a page changed when its date in the sitemap moved (BR-007). System reports every
-   address, with the reason it was told or left out, on the summary of the publication. Every change delivered for
-   review shows the same report beforehand, without telling the Search Engine.
+   address, with the reason it was told or left out, on the summary of the publication.
 
 ## Alternative Flows
 
@@ -52,12 +52,12 @@
 1. System stops the publication and names each missing image.
 2. Use case ends.
 
-### A3: Front Matter Invalid
+### A3: Content Invalid
 
-**Trigger:** The front matter breaks a rule of BR-001 to BR-004 (step 3)  
+**Trigger:** A post or page breaks a rule of BR-001 to BR-004 or BR-010 to BR-012 that stops the publication (step 3)  
 **Flow:**
 
-1. System stops the publication and reports each error with the file it is in.
+1. System stops the publication and reports each error with the file it is in and the rule it breaks.
 2. Use case ends.
 
 ### A4: Broken Link Or Lost Address
@@ -127,6 +127,16 @@
 1. System leaves that page out and reports why.
 2. Use case continues at step 8 for the other pages.
 
+### A12: Proposal For Review
+
+**Trigger:** The Author or a Contributor proposes the change for review instead of delivering it to the main line
+(step 2)  
+**Flow:**
+
+1. System runs the checks of steps 3 to 5 on the Proposal and shows their result and the report of step 8 on it,
+   without replacing the live site or telling the Search Engine (BR-013).
+2. Use case ends.
+
 ## Postconditions
 
 ### Success Postconditions
@@ -136,8 +146,9 @@
 
 ### Failure Postconditions
 
-- The live site keeps the previous build when the front matter check, the build, the image check or the link check
+- The live site keeps the previous build when the check of step 3, the build, the image check or the link check
   fails, or when the build would lose an address of the live site
+- A Proposal changes neither the live site nor what the Search Engine knows
 - The Search Engine is told nothing when the live site does not serve the new build (A8)
 - A failed check leaves its test reports, and a screenshot and a trace of each failing browser test, for a few days
 
@@ -191,3 +202,28 @@ A page is told to the Search Engine at most once every five minutes.
 
 Publications run one after the other, never at the same time. A running publication is never cancelled; of the
 publications waiting, only the newest is kept, as it builds the newest main line.
+
+### BR-010: One Authoring Format
+
+Every post and every text page is written in AsciiDoc, as a .adoc file, drafts and future posts included. Content in
+any other text format is rejected: Markdown (.md, .markdown, .mdown, .mkd), reStructuredText (.rst), and AsciiDoc
+under another file extension (.asciidoc, .asc). A post's folder holds one AsciiDoc text with its cover and images.
+Pages that compose site output (lists, search, feeds, the sitemap) are templates, not content; repository
+documentation, specifications and agent instructions are outside this rule. A post converted from another format
+keeps its title, slug, aliases and dates (BR-002, BR-005, UC-002 BR-005).
+
+### BR-011: Headings In Order
+
+The title of a post or page is its only heading of the first level. The headings in its text start one level below the
+title and never go more than one level deeper than the heading before them, so that a screen reader user can follow
+the structure (WCAG 2.2 success criterion 1.3.1).
+
+### BR-012: Complete Examples
+
+A Collapsible Example has a title. Every number the Author marks in the code of an example has exactly one Numbered
+Explanation with that number below the code, and every Numbered Explanation has its number marked in that code.
+
+### BR-013: Proposals Follow The Same Checks
+
+A Proposal, from the Author or a Contributor, runs the same checks as a publication. The Author takes a Proposal onto
+the main line only when its checks pass. The repository's contribution guide states these rules for Contributors.

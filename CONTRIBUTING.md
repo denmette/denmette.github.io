@@ -1,7 +1,7 @@
 # Bijdragen aan casteels.dev
 
 Fijn dat je iets wilt voorstellen. Een bijdrage komt binnen als pull request naar `main` en volgt dezelfde regels als
-alles wat ik zelf schrijf (UC-009 in `docs/use_cases/`).
+alles wat ik zelf schrijf (UC-007 BR-010 tot BR-013 in `docs/use_cases/`).
 
 ## Inhoud schrijf je in AsciiDoc
 

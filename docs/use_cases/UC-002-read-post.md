@@ -20,8 +20,8 @@
 1. Reader opens a post.
 2. System shows the cover with its caption, the title, the publication date, the last change date, the reading time
    and the number of words (BR-001, BR-002).
-3. System shows the text of the post, with its notes, figures and images in the width the reader's screen needs
-   (BR-007 to BR-010).
+3. System shows the text of the post, with its headings, notes, figures, images in the width the reader's screen needs,
+   and Collapsible Examples with their Numbered Explanations (BR-007 to BR-011).
 4. System shows the tags of the post and the links to share it (BR-006).
 5. System shows up to two related posts, and the newer and the older post (BR-003, BR-004).
 6. System shows the comments on the post from the Comment Service (BR-005).
@@ -112,3 +112,10 @@ Every address of an image that the site served before stays reachable, as the im
 
 Every image has a text that describes it; an image in the text without one takes the title of the post. A purely
 decorative image is hidden from screen readers.
+
+### BR-011: Collapsible Examples
+
+A Collapsible Example starts closed and shows its title. The Reader opens and closes it with a pointer and with the
+keyboard. Its code can be reached with the Tab key and scrolled with the keyboard when it is wider or longer than the
+space it has. Its Numbered Explanations follow the code, and each number in the code is shown as a mark of its own,
+apart from the code text. An ordinary code block is not collapsible.

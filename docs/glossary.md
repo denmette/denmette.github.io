@@ -20,9 +20,7 @@
 | Contributor        | A person other than the Author who proposes a Post or Page as a change to the site's sources.                                    |       |
 | Collapsible Example | A titled code example in a Post that starts closed and that the Reader opens and closes.                                         |       |
 | Numbered Explanation | An explanation below the code of an example, tied by its number to a marked line of that code.                                   |       |
-| Content Check      | The check of the authoring format, Front Matter, images, heading order and examples of every Post and Page (UC-009 BR-007).      |       |
-| Contribution       | A Post or Page that a Contributor proposes as a change to the site's sources, for the Author to accept or decline.               |       |
-| Local Preview      | The site as the Author's own run of it shows it while writing, drafts and future Posts included.                                 |       |
+| Proposal           | A change to the site's sources proposed for review before it reaches the main line, by the Author or a Contributor.              |       |
 | Slug               | The part of a Post's address after /posts/: a month prefix (YYYYMM-) and words joined by hyphens.                                |       |
 | Alias              | An earlier address of a Post that moved, which leads to its current address.                                                    |       |
 | Sitemap            | The file /sitemap.xml that lists every Page a Search Engine may index, with its last change date.                               |       |

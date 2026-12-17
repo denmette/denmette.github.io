@@ -6,9 +6,9 @@
 **Use Case Name:** Write Content in AsciiDoc  
 **Primary Actor:** Author  
 **Secondary Actors:** Contributor  
-**Goal:** Prepare a Post or Page in the one authoring format of the site, with valid Front Matter, headings in order and complete optional examples, so that it can be published  
+**Goal:** Obsolete; its checks are in UC-007 (BR-010 to BR-013, A3, A12) and its examples in UC-002 (BR-011)  
 **Trigger:** Author wants to publish a new or changed Post or Page  
-**Status:** Draft  
+**Status:** Obsolete  
 **Scenarios:** [`UC-009-write-content-in-asciidoc.feature`](../../src/test/resources/features/UC-009-write-content-in-asciidoc.feature)  
 
 ## Preconditions
