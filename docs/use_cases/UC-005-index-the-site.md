@@ -20,7 +20,7 @@
 2. System lists every page that may be indexed, with its last change date (UC-007 BR-007).
 3. Search Engine fetches a page.
 4. System offers the title, the description, the keywords, the canonical address, the robots rule, the preview for
-   social media and the structured description of the page, its site and its author (BR-001 to BR-006).
+   social media and the structured description of the page, its site and its author (BR-001 to BR-007).
 
 ## Alternative Flows
 
@@ -61,13 +61,13 @@ key) with " - Pagina " and its number, followed by " | Maarten's Blog".
 
 ### BR-002: Description
 
-The description is the description of the page, else its summary, else the description of the site, at most 220
-characters.
+The description is the description of the page, else its summary. A page with neither shows the description of the
+site; the home page shows the long description of the site. A description is at most 220 characters.
 
 ### BR-003: Structured Description
 
 Every page describes the site, the blog and its author, with the author's profiles; a post describes itself as a blog
-post with its dates, words, tags and image, and a list names the posts it shows.
+post with its dates, words, tags and image, and every list of posts, a tag page included, names the posts it shows.
 
 ### BR-004: Pages Not Indexed
 
@@ -82,3 +82,7 @@ Every page names its own address as the canonical one. The feed of the blog is n
 ### BR-006: Preview Image
 
 The preview of a post shows its cover; any other page shows the portrait of the author.
+
+### BR-007: Keywords
+
+A post offers its tags as keywords, and the home page the keywords of the site; other pages offer no keywords.

@@ -74,7 +74,7 @@ to spare.
 **Element:** UC-005 step 4  
 **Raised by:** /use-case-test, 2026-12-17  
 **Blocking:** No  
-**Status:** Answered  
+**Status:** Resolved  
 
 Step 4 says the System offers "the keywords" of a page, but not which pages have them nor which words. Today the home
 page offers the site's keywords and a post its tags; the tag overview, tag pages, the post list, "Over mij", privacy,
@@ -83,3 +83,4 @@ them; (b) a post offers its tags, the home page the site's keywords, other pages
 
 **Answer:** (b) A post offers its tags as keywords and the home page the keywords of the site; other pages offer none.  
 **Answered by:** Maarten Casteels, 2026-12-17  
+**Resolved in:** UC-005 BR-007  
