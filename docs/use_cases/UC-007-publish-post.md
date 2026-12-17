@@ -24,9 +24,9 @@
    page, and the tag list, and reports every error at once (BR-001 to BR-004, BR-010 to BR-012).
 4. System builds the whole site without drafts and future posts, checks that every page renders, and checks that every
    image a page shows is there in every width and that every earlier image address still answers (UC-002 BR-009).
-5. System builds the search index, and checks that every link, image, script and stylesheet of the built pages and
-   every address of the sitemap point at a file of the build, and that every address of the live sitemap is still in
-   the build (BR-005, BR-006).
+5. System builds the search index, and checks that every link, image, script and stylesheet of the built pages, every
+   address of the sitemap and every address in a feed point at a file of the build, and that every address of the
+   live sitemap, and the feed of every tag page in it, is still in the build (BR-005, BR-006).
 6. System replaces the live site with the new build.
 7. System waits until the live site serves the new build to readers: every page of its sitemap, the sitemap and the
    files at the root.
@@ -50,7 +50,7 @@
 missing from the build (step 4)  
 **Flow:**
 
-1. System stops the publication and names each page that does not render and each missing image.
+1. System stops the publication and names each page that does not render and each missing image (BR-015).
 2. Use case ends.
 
 ### A3: Content Invalid
@@ -58,16 +58,16 @@ missing from the build (step 4)
 **Trigger:** A post or page breaks a rule of BR-001 to BR-004 or BR-010 to BR-012 that stops the publication (step 3)  
 **Flow:**
 
-1. System stops the publication and reports each error with the file it is in and the rule it breaks.
+1. System stops the publication and reports each error with the file it is in and the rule it breaks (BR-015).
 2. Use case ends.
 
 ### A4: Broken Link Or Lost Address
 
-**Trigger:** A link the site's templates make points at a file that is not in the build, or an address of the live sitemap is not in the build as a page or as a redirect (step 5)  
+**Trigger:** A link the site's templates make points at a file that is not in the build, or an address of the live site that BR-005 keeps is not in the build as a page, a feed or a redirect (step 5)  
 **Flow:**
 
-1. System stops the publication and names each broken link with its page, and each lost address, to be added to the
-   aliases of the post that replaces it.
+1. System stops the publication and names each broken link with its page, and each lost address: the address of a
+   post goes into the aliases of the post that replaces it, any other address is restored (BR-005, BR-015).
 2. Use case ends.
 
 ### A5: Only Layout Changed
@@ -142,7 +142,8 @@ missing from the build (step 4)
 **Trigger:** The live site cannot be replaced completely with the new build (step 6)  
 **Flow:**
 
-1. System stops the publication, reports it, and tells the Search Engine nothing.
+1. System stops the publication, reports it, and tells the Search Engine nothing; the live site may serve parts of
+   both builds until the next publication replaces it completely.
 2. Use case ends.
 
 ### A14: Search Engine Does Not Accept
@@ -162,15 +163,9 @@ missing from the build (step 4)
 
 ### Failure Postconditions
 
-- The live site keeps the previous build when the check of step 3, the build, the image check or the link check
-  fails, or when the build would lose an address of the live site
+- The live site never serves a build that failed a check of steps 3 to 5
+- The Search Engine is told only addresses that the live site serves from the new build
 - A Proposal changes neither the live site nor what the Search Engine knows
-- The Search Engine is told nothing when the live site does not serve the new build (A8, A13)
-- A live site that could not be replaced completely may serve parts of both builds until the next publication
-  replaces it (A13)
-- When the Search Engine does not accept the addresses, the live site still shows the new build (A14)
-- A failed check of steps 3 to 5 leaves its test reports, and a screenshot and a trace of each failing browser test,
-  for five days
 
 ## Business Rules
 
@@ -194,12 +189,12 @@ list that no post uses is reported as a warning and never stops the publication.
 
 ### BR-004: Cover
 
-Every post has a cover image in its own folder, with a text that describes what it shows, and names that image as the
-image of its previews (UC-005 BR-006). A cover of another size than 2400 by 1260 pixels is reported as a warning.
+Every post has a cover image in its own folder, with a text that describes what it shows, and names that image as its
+preview image (UC-005 BR-006). A cover of another size than 2400 by 1260 pixels is reported as a warning.
 
 ### BR-005: Addresses Stay
 
-Every address of the live site stays served by the new build. A post whose slug changed keeps its earlier address as
+Every address of the live site stays served by the new build, except what is removed on purpose (BR-014). A post whose slug changed keeps its earlier address as
 an alias, which leads to its new address; an alias is an address of this site without a file extension, and is no
 address of another page.
 
@@ -228,9 +223,8 @@ Every post and every text page is written in AsciiDoc, as a .adoc file, drafts a
 any other text format is rejected: Markdown (.md, .markdown, .mdown, .mkd), reStructuredText (.rst), and AsciiDoc
 under another file extension (.asciidoc, .asc). A post's folder holds one AsciiDoc text with its cover and images.
 Pages that compose site output (lists, search, feeds, the sitemap) are templates, not content; repository
-documentation, specifications and agent instructions are outside this rule. A post converted from another format
-keeps its title, slug, aliases, section addresses, dates and cover; a page keeps its address, title and description.
-A conversion adds no change date of its own (BR-002, BR-005, BR-007, UC-002 BR-005).
+documentation, specifications and agent instructions are outside this rule. Content converted from another format
+is a change like any other: its addresses stay (BR-002, BR-005).
 
 ### BR-011: Headings In Order
 
@@ -252,4 +246,10 @@ the main line only when its checks pass. The repository's contribution guide sta
 
 Only a Published Post is on the Live Site. A draft, a post dated in the future, and a tag only such posts use are in
 no list, tag page, tag overview, search index, sitemap or feed, and are no related post and no neighbour of another
-post, until the post's date has come (A7).
+post, until the post's date has come (A7). A Published Post set back to draft, and a tag page and tag feed that no
+Published Post uses any more, are removed on purpose: their addresses answer as not existing (UC-005 BR-008).
+
+### BR-015: Evidence Of A Failed Check
+
+A check of steps 3 to 5 that fails keeps its test reports, and of each failing browser test a screenshot and a trace,
+for five days, so the Author can see why without running it again.

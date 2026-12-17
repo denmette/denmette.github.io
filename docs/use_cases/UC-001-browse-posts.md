@@ -21,7 +21,7 @@
    larger (BR-001, UC-007 BR-014).
 3. System shows for each post its cover, title, date, summary and tags (BR-002, BR-003).
 4. Reader moves to an older page of the list.
-5. System shows the next five posts, with links to the previous and next page and to every page number (BR-004).
+5. System shows the next five posts, with the page navigation (BR-004).
 6. Reader opens a post (UC-002).
 
 ## Alternative Flows
@@ -65,7 +65,7 @@ A date is written as the day, the full Dutch name of the month and the year, suc
 
 ### BR-003: Summary
 
-A post card shows the post's own summary; a post without one shows the first seventy words of its text.
+A post card shows the post's summary, which every post has (UC-007 BR-003).
 
 ### BR-004: Page Navigation
 

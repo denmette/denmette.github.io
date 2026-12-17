@@ -15,7 +15,7 @@
 | Draft              | A Post whose Front Matter marks it as draft; it stays out of every build until it is no longer a Draft.                          |       |
 | Tag                | A subject a Post is about, with a title and a description in `site/data/tags.yml`, shown on the site as "onderwerp".            | Topic |
 | Cover              | The image at the top of a Post, also its preview image on other sites.                                                          |       |
-| Summary            | The short text of a Post shown in lists, search results and the Feed.                                                            |       |
+| Summary            | The short text of a Post shown in lists and the Feed.                                                                            |       |
 | Front Matter       | The YAML block at the top of a Post or Page with its title, description, Summary, Slug, dates, Tags and Cover.                   |       |
 | Contributor        | A person other than the Author who proposes a Post or Page as a change to the site's sources.                                    |       |
 | Collapsible Example | A titled code example in a Post or Page that starts closed and that the Reader opens and closes.                                         |       |

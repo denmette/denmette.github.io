@@ -12,6 +12,9 @@ erDiagram
     TAG ||--o{ POST_TAG : "labels"
     POST ||--o{ ALIAS : "was served at"
     PAGE
+    SITE ||--|{ SITE_PROFILE : "links to"
+    SITE ||--o{ AUTHOR_ROLE : "names"
+    EARLIER_IMAGE
     CONSENT
     NOTIFICATION
 ```
@@ -25,7 +28,8 @@ A dated article of the blog, described by the Front Matter of its `index.adoc`.
 | slug          | The part of the address after /posts/                                       | String    | 100              | Primary Key          |
 | title         | Title of the Post; the Comment Service finds its comments by it             | String    | 150              | Not Null             |
 | description   | Short description for previews and the Search Engine                        | String    | 300              | Not Null             |
-| summary       | Summary shown in lists, search results and the Feed                         | String    | 500              | Not Null             |
+| summary       | Summary shown in lists and the Feed                                         | String    | 500              | Not Null             |
+| images        | File name of the preview image of the Post, its Cover                       | String    | 50               | Not Null, Values: cover.webp |
 | author        | Name of the Author as the Post shows it                                     | String    | 100              | Not Null             |
 | date          | Publication date                                                            | Date      | -                | Not Null             |
 | lastmod       | Date of the last change a Reader can see                                    | Date      | -                | Not Null             |
@@ -120,3 +124,45 @@ When an address was last sent to the Search Engine, kept between Publications fo
 |--------------|----------------------------------------------|-----------|------------------|------------------|
 | url          | The absolute address that was sent           | String    | 500              | Primary Key      |
 | submitted_at | When it was last sent                        | DateTime  | -                | Not Null         |
+
+### SITE
+
+The settings of the whole site, kept in `site/data/blog.yml`.
+
+| Attribute        | Description                                                    | Data Type | Length/Precision | Validation Rules |
+|------------------|----------------------------------------------------------------|-----------|------------------|------------------|
+| title            | Name of the site                                               | String    | 100              | Primary Key      |
+| description      | Short description of the site                                  | String    | 300              | Not Null         |
+| description_long | Long description of the site, for the home page                | String    | 500              | Not Null         |
+| keywords         | Keywords of the site, for the home page                        | String    | 500              | Not Null         |
+| author           | Name of the Author                                             | String    | 100              | Not Null         |
+| portrait         | Address of the Author's portrait, also the preview of a Page   | String    | 200              | Not Null         |
+
+### SITE_PROFILE
+
+A profile of the Author on another site.
+
+| Attribute  | Description                          | Data Type | Length/Precision | Validation Rules                       |
+|------------|--------------------------------------|-----------|------------------|----------------------------------------|
+| url        | Address of the profile               | String    | 200              | Primary Key                            |
+| site_title | The site the profile belongs to      | String    | 100              | Not Null, Foreign Key (SITE.title)     |
+
+### AUTHOR_ROLE
+
+A role the Author has at an organisation, shown on the page about the Author.
+
+| Attribute    | Description                          | Data Type | Length/Precision | Validation Rules                   |
+|--------------|--------------------------------------|-----------|------------------|------------------------------------|
+| organisation | Name of the organisation             | String    | 100              | Primary Key                        |
+| url          | Address of the organisation          | String    | 200              | Optional, Format: URL              |
+| role         | The Author's role there              | String    | 100              | Optional                           |
+| site_title   | The site that names the role         | String    | 100              | Not Null, Foreign Key (SITE.title) |
+
+### EARLIER_IMAGE
+
+An address of a resized image that the site served before, kept in `src/main/resources/legacy-images.tsv`.
+
+| Attribute | Description                                   | Data Type | Length/Precision | Validation Rules        |
+|-----------|-----------------------------------------------|-----------|------------------|-------------------------|
+| path      | The earlier address of the image, from the root | String  | 300              | Primary Key             |
+| width     | Width in pixels the image had at that address | Integer   | 10               | Not Null, Min: 1, Max: 10000 |

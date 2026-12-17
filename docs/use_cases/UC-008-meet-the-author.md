@@ -19,7 +19,7 @@
 1. Reader opens the page about the author.
 2. System shows the portrait, the roles and the story of the author, with links to the author's profiles (BR-001).
 3. Reader opens the privacy page.
-4. System shows what the site stores and measures, and why.
+4. System shows what the site stores and measures, and why (BR-002).
 
 ## Alternative Flows
 
@@ -28,7 +28,7 @@
 **Trigger:** Reader opens the privacy page from the menu instead of the page about the author (step 1)  
 **Flow:**
 
-1. System shows what the site stores and measures, and why.
+1. System shows what the site stores and measures, and why (BR-002).
 2. Use case ends.
 
 ## Postconditions
@@ -46,3 +46,9 @@
 ### BR-001: Profiles
 
 The links to the author's profiles open the profile on the other site, and each has a name a screen reader reads out.
+
+### BR-002: Privacy Page
+
+The privacy page names what the site keeps on the reader's device (the chosen colour theme and the Consent), says that
+the Analytics Provider is loaded only after the reader agreed and what it measures, and tells how to change the choice
+at any time through the cookie preferences in the footer.

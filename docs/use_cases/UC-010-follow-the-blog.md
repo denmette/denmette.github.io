@@ -85,7 +85,8 @@
 The feed of the blog is an RSS 2.0 document served at /index.xml, and the same feed is served at /posts/index.xml,
 the address the site offered before. Every tag of a published post has its own feed at /tags/ followed by the key
 of the tag and /index.xml, the address the site offered before too. These addresses stay: a Feed Reader that
-subscribed to one keeps receiving posts. No feed is in the sitemap.
+subscribed to one keeps receiving posts. Only the feed of a tag that no published post uses any more is removed on
+purpose, and answers as not existing (UC-007 BR-014). No feed is in the sitemap.
 
 ### BR-002: Feed Discovery
 
@@ -123,4 +124,4 @@ Dutch, names its own address, and is dated at the newest post it lists.
 ### BR-006: Valid Feed
 
 The feed is well-formed XML and valid RSS 2.0, served with an RSS or XML content type, and every address in it is an
-absolute address of the site that points at a file of the build (UC-007 BR-005).
+absolute address of the site that points at a file of the build (UC-007 step 5).

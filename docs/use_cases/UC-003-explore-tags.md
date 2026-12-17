@@ -20,8 +20,8 @@
 2. System shows every tag of a published post, in alphabetical order, with its title, its description and its number
    of posts; a tag only drafts or future posts use is not there (BR-002, UC-007 BR-014).
 3. Reader picks a tag.
-4. System shows, at the address of the tag, its title and description, and its posts, newest first, five per page
-   (BR-001, UC-001 BR-001).
+4. System shows, at the address of the tag, its title and description, and its posts, newest first, five per page,
+   with the page navigation to the older pages (BR-001, UC-001 BR-001, UC-001 BR-004).
 5. Reader opens a post (UC-002).
 
 ## Alternative Flows
@@ -33,11 +33,19 @@
 
 1. Use case continues at step 4.
 
+### A2: Only One Page
+
+**Trigger:** The tag has five published posts or fewer (step 4)  
+**Flow:**
+
+1. System shows no page navigation.
+2. Use case continues at step 5.
+
 ## Postconditions
 
 ### Success Postconditions
 
-- Reader sees every published post with the tag
+- Reader can reach every published post with the tag, page by page
 
 ### Failure Postconditions
 
