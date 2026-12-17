@@ -22,14 +22,19 @@ Feature: UC-005 Index The Site
   Scenario: UC-002 BR-005: every page keeps the og:title it had on the live site
     Then every page of the frozen live site keeps its og:title, character for character
 
-  Scenario: Step 4 and OQ-007: a post offers its tags as keywords, the home page the keywords of the site
-    Then every published post offers its tags as keywords
-    And the page "/" offers the keywords "Maarten Casteels,home automation,domotica,java,agile,software engineering"
-    And the pages "/posts/", "/tags/", "/tags/java/", "/over-mij/", "/privacy/", "/zoeken/" and "/404.html" offer no keywords
-
   Scenario: Step 4: every page in the sitemap and every published post may be indexed
     Then every address in the sitemap may be indexed
     And every published post may be indexed
+
+  Scenario: A2 Unknown address
+    Given the Reader opens "/404.html"
+    Then the page asks only not to be indexed
+
+  @built-site
+  Scenario: A2 Unknown address on the generated site
+    When the Search Engine asks the generated site for "/bestaat-niet/"
+    Then the answer is the page for an unknown address, with status 404
+    And the answer asks only not to be indexed
 
   Rule: BR-001, BR-002 and BR-005 Title, description and one address per page
 
@@ -53,13 +58,14 @@ Feature: UC-005 Index The Site
       And every published post has its description, at most 220 characters, as description
       And every published post names its own address as canonical address and in its preview
 
-    Scenario Outline: BR-002: the description of the page, else the description of the site
+    Scenario Outline: BR-002: the description of the page, else the description of the site, the long one on the home page
       Given the Reader opens "<page>"
       Then the description of the page is "<description>"
 
       Examples:
         | page      | description                                                                                          |
         | /privacy/ | Hoe deze site cookies en privacy behandelt.                                                          |
+        | /         | Persoonlijke Nederlandstalige blog van Maarten Casteels, met verhalen, reflecties en praktische stukken over software, samenwerking, home automation en tools die onderweg blijven hangen. |
         | /posts/   | Persoonlijke Nederlandstalige blog over software, samenwerking en dingen die het opschrijven waard zijn. |
         | /404.html | Persoonlijke Nederlandstalige blog over software, samenwerking en dingen die het opschrijven waard zijn. |
 
@@ -101,12 +107,9 @@ Feature: UC-005 Index The Site
       Given the Reader opens "/"
       Then the page may be indexed
 
-  Scenario: A2 Unknown address
-    Given the Reader opens "/404.html"
-    Then the page asks only not to be indexed
+  Rule: BR-007 Keywords
 
-  @built-site
-  Scenario: A2 Unknown address on the generated site
-    When the Search Engine asks the generated site for "/bestaat-niet/"
-    Then the answer is the page for an unknown address, with status 404
-    And the answer asks only not to be indexed
+    Scenario: A post offers its tags as keywords, the home page the keywords of the site, other pages none
+      Then every published post offers its tags as keywords
+      And the page "/" offers the keywords "Maarten Casteels,home automation,domotica,java,agile,software engineering"
+      And the pages "/posts/", "/tags/", "/tags/java/", "/over-mij/", "/privacy/", "/zoeken/" and "/404.html" offer no keywords
