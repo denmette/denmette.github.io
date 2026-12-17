@@ -36,6 +36,14 @@ Feature: UC-005 Index The Site
     Then the answer is the page for an unknown address, with status 404
     And the answer asks only not to be indexed
 
+  @built-site
+  Scenario: Steps 1 to 4 on the generated site, as the hosting serves it
+    When the Search Engine asks the generated site for "/robots.txt"
+    Then the answer allows every page
+    When the Search Engine asks the generated site for "/sitemap.xml"
+    Then the generated site answers every address the sitemap lists with status 200
+    And every published post the generated site serves offers its title, its own canonical address, may be indexed and shows its cover in its preview
+
   Rule: BR-001, BR-002 and BR-005 Title, description and one address per page
 
     Scenario Outline: A page has its own title
@@ -69,8 +77,15 @@ Feature: UC-005 Index The Site
         | /posts/   | Persoonlijke Nederlandstalige blog over software, samenwerking en dingen die het opschrijven waard zijn. |
         | /404.html | Persoonlijke Nederlandstalige blog over software, samenwerking en dingen die het opschrijven waard zijn. |
 
+    @fixture-site
+    Scenario: BR-002: a page without a description of its own shows its summary
+      Given the Reader opens "/met-samenvatting/"
+      Then the description of the page is "Een pagina met een samenvatting en zonder eigen beschrijving."
+      And the preview for social media shows the description of the page
+
     Scenario: BR-002 and BR-005: every page has a short description and names its own address as canonical address
       Then every address in the sitemap, every later page of a list, the search page and the page for an unknown address have a description of at most 220 characters
+      And every address in the sitemap, every later page of a list, the search page and the page for an unknown address show that description in their preview for social media
       And every address in the sitemap, every later page of a list, the search page and the page for an unknown address name their own address as canonical address
 
   Rule: BR-003 and BR-006 Structured description and preview image

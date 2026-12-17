@@ -305,10 +305,7 @@ public class UC005IndexTheSiteSteps {
 
     @When("the Search Engine asks the generated site for {string}")
     public void asksGeneratedSite(String path) throws IOException, InterruptedException {
-        try (HttpClient client = HttpClient.newHttpClient()) {
-            answer = client.send(HttpRequest.newBuilder(URI.create(BrowserSteps.site().url(path))).build(),
-                    HttpResponse.BodyHandlers.ofString());
-        }
+        answer = askGeneratedSite(path);
     }
 
     @Then("the answer is the page for an unknown address, with status {int}")
@@ -320,5 +317,58 @@ public class UC005IndexTheSiteSteps {
     @Then("the answer asks only not to be indexed")
     public void answerOnlyNoindex() {
         assertThat(allMatches(answer.body(), "<meta name=\"robots\" content=\"([^\"]*)\"")).containsExactly("noindex");
+    }
+
+    @Then("the preview for social media shows the description of the page")
+    public void previewDescription() {
+        String description = meta(visit.html(), "description");
+        assertThat(meta(visit.html(), "og:description")).as(visit.path()).isEqualTo(description);
+        assertThat(meta(visit.html(), "twitter:description")).as(visit.path()).isEqualTo(description);
+    }
+
+    @Then("every address in the sitemap, every later page of a list, the search page and the page for an unknown address show that description in their preview for social media")
+    public void previewDescriptions() {
+        for (String path : everyPage()) {
+            String html = get(path);
+            String description = meta(html, "description");
+            assertThat(meta(html, "og:description")).as(path).isEqualTo(description);
+            assertThat(meta(html, "twitter:description")).as(path).isEqualTo(description);
+        }
+    }
+
+    private HttpResponse<String> askGeneratedSite(String path) throws IOException, InterruptedException {
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            return client.send(HttpRequest.newBuilder(URI.create(BrowserSteps.site().url(path))).build(),
+                    HttpResponse.BodyHandlers.ofString());
+        }
+    }
+
+    @Then("the answer allows every page")
+    public void answerAllowsEveryPage() {
+        assertThat(answer.statusCode()).isEqualTo(200);
+        assertThat(answer.body()).isEqualTo("User-agent: *\n");
+    }
+
+    @Then("the generated site answers every address the sitemap lists with status {int}")
+    public void generatedSitemapServed(int status) throws IOException, InterruptedException {
+        assertThat(answer.statusCode()).isEqualTo(200);
+        List<String> addresses = all("<loc>([^<]+)</loc>", answer.body());
+        assertThat(addresses).isNotEmpty();
+        for (String address : addresses) {
+            assertThat(askGeneratedSite(address.substring(SITE.length())).statusCode()).as(address).isEqualTo(status);
+        }
+    }
+
+    @Then("every published post the generated site serves offers its title, its own canonical address, may be indexed and shows its cover in its preview")
+    public void generatedPostHeads() throws IOException, InterruptedException {
+        for (Post post : released()) {
+            HttpResponse<String> page = askGeneratedSite(post.path());
+            assertThat(page.statusCode()).as(post.folder()).isEqualTo(200);
+            String html = page.body();
+            assertThat(text(first("<title>(.*?)</title>", html))).as(post.folder()).isEqualTo(post.title());
+            assertThat(first("<link rel=\"canonical\" href=\"([^\"]+)\"", html)).isEqualTo(SITE + post.path());
+            assertThat(meta(html, "robots")).as(post.folder()).startsWith("index,follow");
+            assertThat(meta(html, "og:image")).isEqualTo(SITE + post.path() + "cover.webp");
+        }
     }
 }
