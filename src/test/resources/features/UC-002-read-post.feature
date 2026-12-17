@@ -92,5 +92,5 @@ Feature: UC-002 Read Post
 
   Rule: BR-009 Earlier image addresses
 
-    Scenario: Every image address of the Hugo site is still served
-      Then every image address of the Hugo site is still served
+    Scenario: Every image address of the Hugo site is still served, in the width it had
+      Then every image address of the Hugo site is still served, in the width it had

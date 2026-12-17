@@ -4,6 +4,10 @@ import dev.casteels.site.SiteSupport.Post;
 import io.cucumber.java.en.Then;
 import jakarta.inject.Inject;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -322,12 +326,26 @@ public class UC002ReadPostSteps {
         }
     }
 
-    @Then("every image address of the Hugo site is still served")
-    public void hugoImages() {
+    @Then("every image address of the Hugo site is still served, in the width it had")
+    public void hugoImages() throws IOException {
         List<String> legacy = liveLines("asset-addresses.txt").stream().filter(a -> a.contains("_hu_")).toList();
         assertThat(legacy).hasSizeGreaterThan(100);
+        // The widths Hugo published, recorded from the live Hugo site at the migration.
+        Map<String, Integer> widths = new java.util.HashMap<>();
+        try (var in = getClass().getResourceAsStream("/legacy-images.tsv")) {
+            for (String line : new String(in.readAllBytes(), StandardCharsets.UTF_8).split("\n")) {
+                String[] cells = line.split("\t");
+                if (!line.startsWith("#") && cells.length == 2) {
+                    widths.put(cells[0], Integer.parseInt(cells[1].trim()));
+                }
+            }
+        }
         for (String address : legacy) {
-            when().get(address).then().statusCode(200);
+            byte[] bytes = when().get(address).then().statusCode(200).extract().asByteArray();
+            assertThat(widths).as(address + " has a recorded width").containsKey(address);
+            BufferedImage image = ImageIO.read(new ByteArrayInputStream(bytes));
+            assertThat(image).as(address + " is an image").isNotNull();
+            assertThat(image.getWidth()).as(address + " width").isEqualTo(widths.get(address));
         }
     }
 }
