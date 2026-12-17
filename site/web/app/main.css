@@ -100,6 +100,19 @@
   @apply font-semibold text-slate-900 dark:text-slate-100;
 }
 
+/* Typography's paragraph margins otherwise add a full blank line inside each AsciiDoc list item. */
+.prose .sidebarblock.brief :where(ol, ul) {
+  @apply my-2 pl-6;
+}
+
+.prose .sidebarblock.brief li {
+  @apply my-1;
+}
+
+.prose .sidebarblock.brief li :where(p) {
+  @apply my-0;
+}
+
 /* UC-011: a larger image of a post in a modal dialog (site/static/js/image-viewer.js). The image starts at the top, at
    its own width or the window's when that is narrower; a taller image scrolls within the pop-over. */
 .image-viewer {

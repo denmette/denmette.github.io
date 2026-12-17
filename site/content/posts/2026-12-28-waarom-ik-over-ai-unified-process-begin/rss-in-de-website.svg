@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650" role="img" aria-labelledby="title description">
+  <title id="title">De RSS-feed in casteels.dev</title>
+  <desc id="description">Vereenvoudigde samenhang tussen drie use cases. Publiceren bepaalt welke artikelen de feed bevat. Een externe RSS-lezer haalt de feed op en leidt de lezer terug naar de website om een artikel te lezen.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#576238"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="650" fill="#F0EADC"/>
+  <g font-family="sans-serif" fill="#1F2A1A">
+    <rect x="30" y="30" width="690" height="590" rx="18" fill="#faf8f2" stroke="#576238" stroke-width="2"/>
+    <text x="60" y="73" font-size="26" font-weight="bold">casteels.dev</text>
+    <g fill="none" stroke="#576238" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M375 198 V272"/>
+      <path d="M590 324 H792"/>
+      <path d="M930 368 V504 H598"/>
+    </g>
+    <text x="400" y="239" font-size="21">alleen gepubliceerde artikelen</text>
+    <text x="650" y="308" font-size="21">feed</text>
+    <text x="777" y="454" font-size="21">opent een</text>
+    <text x="777" y="481" font-size="21">gekozen artikel</text>
+    <g text-anchor="middle">
+      <rect x="160" y="110" width="430" height="88" rx="14" fill="#F0EADC" stroke="#576238" stroke-width="2"/>
+      <text x="375" y="144" font-size="20">UC-007</text>
+      <text x="375" y="177" font-size="26">Een artikel publiceren</text>
+      <rect x="160" y="280" width="430" height="88" rx="14" fill="#576238"/>
+      <text x="375" y="314" font-size="20" fill="#F0EADC">UC-010</text>
+      <text x="375" y="347" font-size="26" fill="#F0EADC">De blog volgen via RSS</text>
+      <rect x="160" y="460" width="430" height="88" rx="14" fill="#F0EADC" stroke="#576238" stroke-width="2"/>
+      <text x="375" y="494" font-size="20">UC-002</text>
+      <text x="375" y="527" font-size="26">Een artikel lezen</text>
+      <rect x="800" y="280" width="260" height="88" rx="14" fill="#FFD95D" stroke="#576238" stroke-width="2"/>
+      <text x="930" y="316" font-size="25">RSS-lezer</text>
+      <text x="930" y="347" font-size="19">een externe toepassing</text>
+    </g>
+    <text x="60" y="590" font-size="19">Een uitsnede: andere functies van de website zijn niet afgebeeld.</text>
+  </g>
+</svg>
