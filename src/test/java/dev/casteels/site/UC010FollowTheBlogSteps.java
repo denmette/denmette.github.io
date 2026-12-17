@@ -63,7 +63,7 @@ public class UC010FollowTheBlogSteps {
         assertThat(named).containsEntry(title, address);
     }
 
-    @Then("the topic overview offers a visible RSS link for every topic with published posts")
+    @Then("the tag overview offers a visible RSS link for every tag with published posts")
     public void visibleTopicSubscriptions() {
         Matcher links = Pattern.compile("<a\\b[^>]*href=\"(/tags/[^\"]+/index.xml)\"[^>]*"
                 + "type=\"application/rss\\+xml\"[^>]*>(.*?)</a>", Pattern.DOTALL).matcher(visit.html());
@@ -80,13 +80,49 @@ public class UC010FollowTheBlogSteps {
         assertThat(actual).containsExactlyInAnyOrderEntriesOf(expected);
     }
 
-    @Then("the feed explains that topics can be followed separately")
+    @Then("the tag overview explains that each tag can be followed separately")
+    public void tagOverviewExplains() {
+        assertThat(text(visit.html())).contains("apart volgen via RSS");
+    }
+
+    @Then("every tag page of a published post offers a visible link to its own feed")
+    public void everyTagPageLinksOwnFeed() {
+        for (String tag : releasedTags(SiteSupport.REAL)) {
+            String path = "/tags/" + tag + "/index.xml";
+            assertThat(get("/tags/" + tag + "/")).as(tag)
+                    .containsPattern("<a\\b[^>]*href=\"(" + Pattern.quote(SITE) + ")?" + Pattern.quote(path) + "\"");
+        }
+    }
+
+    @Then("every page offers a visible RSS link to the feed of the blog in its footer")
+    public void everyPageFooterRss() {
+        List<String> pages = new ArrayList<>(all("<loc>([^<]+)</loc>", get("/sitemap.xml")).stream()
+                .map(a -> a.substring(SITE.length())).toList());
+        pages.addAll(List.of("/page/2/", "/posts/page/2/", "/tags/java/page/2/", "/zoeken/", "/404.html"));
+        Pattern link = Pattern.compile("<a\\b[^>]*href=\"(?:" + Pattern.quote(SITE) + ")?/index\\.xml\"[^>]*>(.*?)</a>",
+                Pattern.DOTALL);
+        for (String page : pages) {
+            String html = get(page);
+            Matcher footers = Pattern.compile("<footer\\b.*?</footer>", Pattern.DOTALL).matcher(html);
+            assertThat(footers.find()).as(page + " has a footer").isTrue();
+            boolean found = false;
+            do {
+                Matcher m = link.matcher(footers.group());
+                while (m.find()) {
+                    found |= text(m.group(1)).equals("RSS");
+                }
+            } while (footers.find());
+            assertThat(found).as(page + " footer RSS link").isTrue();
+        }
+    }
+
+    @Then("the feed explains that tags can be followed separately")
     public void topicSubscriptionHint() {
         assertThat(child(channel(feed), "description"))
                 .contains("onderwerpen apart volgen via RSS", SITE + "/tags/");
     }
 
-    @Then("the feed names exactly the feeds of topics with published posts as related feeds")
+    @Then("the feed names exactly the feeds of tags with published posts as related feeds")
     public void relatedTopicFeeds() {
         Map<String, String> actual = new LinkedHashMap<>();
         NodeList links = channel(feed).getElementsByTagNameNS("http://www.w3.org/2005/Atom", "link");
@@ -112,7 +148,7 @@ public class UC010FollowTheBlogSteps {
         feed = answer.statusCode() == 200 ? parse(answer.asString()) : null;
     }
 
-    @When("the Feed Reader fetches the feed of every topic of a published post")
+    @When("the Feed Reader fetches the feed of every tag of a published post")
     public void fetchesEveryTopic() {
         for (String tag : releasedTags(SiteSupport.REAL)) {
             Response response = when().get("/tags/" + tag + "/index.xml");
@@ -153,7 +189,7 @@ public class UC010FollowTheBlogSteps {
         assertNewestFirst(feed, released());
     }
 
-    @Then("each lists exactly the published posts with that topic, newest first")
+    @Then("each lists exactly the published posts with that tag, newest first")
     public void eachTopicItsPosts() {
         tagFeeds.forEach((tag, document) -> assertNewestFirst(document, taggedWith(SiteSupport.REAL, tag)));
     }
@@ -176,7 +212,7 @@ public class UC010FollowTheBlogSteps {
         }
     }
 
-    @Then("every post in the feed has the title, the date, the topics and the summary of its front matter")
+    @Then("every post in the feed has the title, the date, the tags and the summary of its front matter")
     public void itemsMatchFrontMatter() {
         Map<String, Element> items = itemsByLink(feed);
         for (Post post : released()) {
@@ -233,7 +269,7 @@ public class UC010FollowTheBlogSteps {
                 .startsWith(dataFile(SiteSupport.REAL, "blog.yml").get("description").asText());
     }
 
-    @Then("the feed has the description of the topic {string}")
+    @Then("the feed has the description of the tag {string}")
     public void topicDescription(String tag) {
         assertThat(child(channel(feed), "description"))
                 .isEqualTo(tags(SiteSupport.REAL).get(tag).get("description").asText());

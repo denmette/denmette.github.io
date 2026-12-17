@@ -28,14 +28,21 @@ Feature: UC-010 Follow The Blog
 
   Rule: BR-002 Feed discovery
 
-    Scenario: The general feed points to the available topic subscriptions
+    Scenario: The general feed points to the available tag subscriptions
       When the Feed Reader fetches "/index.xml"
-      Then the feed explains that topics can be followed separately
-      And the feed names exactly the feeds of topics with published posts as related feeds
+      Then the feed explains that tags can be followed separately
+      And the feed names exactly the feeds of tags with published posts as related feeds
 
-    Scenario: Readers can find topic subscriptions on the site
+    Scenario: Readers can find tag subscriptions on the site
       Given the Reader opens "/tags/"
-      Then the topic overview offers a visible RSS link for every topic with published posts
+      Then the tag overview offers a visible RSS link for every tag with published posts
+      And the tag overview explains that each tag can be followed separately
+
+    Scenario: Every tag of a published post has a tag page with a visible link to its own feed
+      Then every tag page of a published post offers a visible link to its own feed
+
+    Scenario: Every page offers a visible RSS link to the feed of the blog in its footer
+      Then every page offers a visible RSS link to the feed of the blog in its footer
 
     Scenario Outline: Every page names the feed of the blog
       Given the Reader opens "<page>"
@@ -55,7 +62,7 @@ Feature: UC-010 Follow The Blog
       When the Feed Reader looks for the feed the page names
       Then it finds the feed "Maarten's Blog" at "https://casteels.dev/index.xml"
 
-    Scenario: A3 A topic page names the feed of the blog and the feed of its topic
+    Scenario: A3 A tag page names the feed of the blog and the feed of its tag
       Given the Reader opens "/tags/java/"
       When the Feed Reader looks for the feed the page names
       Then it finds the feed "Maarten's Blog" at "https://casteels.dev/index.xml"
@@ -67,20 +74,20 @@ Feature: UC-010 Follow The Blog
       When the Feed Reader fetches "/index.xml"
       Then no draft and no post dated in the future is in the feed
 
-    Scenario: Every topic has its own feed with exactly its posts
-      When the Feed Reader fetches the feed of every topic of a published post
+    Scenario: Every tag has its own feed with exactly its posts
+      When the Feed Reader fetches the feed of every tag of a published post
       Then each is a valid RSS 2.0 feed
-      And each lists exactly the published posts with that topic, newest first
+      And each lists exactly the published posts with that tag, newest first
 
-    Scenario: A4 A topic that no published post has, has no feed
+    Scenario: A4 A tag that no published post has, has no feed
       When the Feed Reader fetches "/tags/onbestaand-onderwerp/index.xml"
       Then the site answers that the address does not exist
 
   Rule: BR-004 One item per post
 
-    Scenario: Each post shows its title, address, date, topics, author, cover and summary
+    Scenario: Each post shows its title, address, date, tags, author, cover and summary
       When the Feed Reader fetches "/index.xml"
-      Then every post in the feed has the title, the date, the topics and the summary of its front matter
+      Then every post in the feed has the title, the date, the tags and the summary of its front matter
       And every post in the feed names "Maarten Casteels" as its author
       And every post in the feed shows its cover
 
@@ -99,10 +106,11 @@ Feature: UC-010 Follow The Blog
       And the feed names "https://casteels.dev/index.xml" as its own address
       And the feed is dated at the newest post it lists
 
-    Scenario: The feed of a topic describes the topic
+    Scenario: The feed of a tag describes the tag
       When the Feed Reader fetches "/tags/java/index.xml"
       Then the feed is called "Java | Maarten's Blog"
-      And the feed has the description of the topic "java"
+      And the feed is in Dutch
+      And the feed has the description of the tag "java"
       And the feed links to "https://casteels.dev/tags/java/"
       And the feed names "https://casteels.dev/tags/java/index.xml" as its own address
       And the feed is dated at the newest post it lists
