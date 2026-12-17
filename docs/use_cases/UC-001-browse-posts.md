@@ -17,8 +17,8 @@
 ## Main Success Scenario
 
 1. Reader opens the home page.
-2. System shows a short introduction and the published posts, newest first, five per page; the newest post is shown
-   larger (BR-001, UC-007 BR-014).
+2. System shows a short introduction and the published posts, newest first, five per page (BR-001,
+   UC-007 BR-014).
 3. System shows for each post its cover, title, date, summary and tags (BR-002, BR-003).
 4. Reader moves to an older page of the list.
 5. System shows the next five posts, with the page navigation (BR-004).
@@ -57,7 +57,7 @@
 ### BR-001: Five Posts Per Page
 
 Every list of posts (the home page, the post overview and a tag page) shows five posts per page, newest first. On the
-first page of the home page and the post overview, the newest post is shown larger.
+first page of the home page and the post overview, the tags of the newest post are shown as labels, not as links.
 
 ### BR-002: Dates In Dutch
 

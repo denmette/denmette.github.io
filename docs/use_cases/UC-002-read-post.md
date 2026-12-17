@@ -103,8 +103,9 @@ links and notes of the text are shown as lists, links to the same target and not
 ### BR-008: Image Widths
 
 Every image of a post (the cover and the images in the text) is offered at 320, 480, 768, 1024 and 1280 pixels wide,
-as far as the original is that wide, and in its original width; the browser picks the width it needs. Every image
-states its size, so the page does not jump while it loads.
+as far as the original is that wide, and in its original width; the browser picks the width it needs. A vector image (SVG) is offered
+as it is, in one width. Every image states its size, a vector image the size written in it, so the page does not jump
+while it loads.
 
 ### BR-009: Earlier Image Addresses
 

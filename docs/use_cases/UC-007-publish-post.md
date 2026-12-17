@@ -50,7 +50,7 @@
 missing from the build (step 4)  
 **Flow:**
 
-1. System stops the publication and names each page that does not render and each missing image (BR-015).
+1. System stops the publication and names each missing image (BR-015).
 2. Use case ends.
 
 ### A3: Content Invalid
@@ -80,7 +80,8 @@ missing from the build (step 4)
 
 ### A6: Notify Every Page
 
-**Trigger:** The Author asks to notify every page, for example after moving the site (step 8)  
+**Trigger:** The Author starts a publication by hand and asks to notify every page, for example after moving the site
+(step 8)  
 **Flow:**
 
 1. System tells the Search Engine every address of the live sitemap, without looking at changes or at BR-008.
@@ -134,7 +135,8 @@ missing from the build (step 4)
 **Flow:**
 
 1. System runs the checks of steps 3 to 5 on the Proposal and shows their result and the report of step 8 on it,
-   without replacing the live site or telling the Search Engine (BR-013).
+   without replacing the live site or telling the Search Engine (BR-013). An advisory check of the prose of changed
+   posts reports its remarks, without stopping anything.
 2. Use case ends.
 
 ### A13: Live Site Not Replaced
