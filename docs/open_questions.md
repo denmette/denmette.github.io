@@ -68,3 +68,18 @@ No requirement sets a length; 200 is the length assumed for the address of a Pag
 
 No requirement sets a length; the url is https://casteels.dev followed by a path of at most 200 characters, with room
 to spare.
+
+## OQ-007: Which pages offer keywords, and which keywords?
+
+**Element:** UC-005 step 4  
+**Raised by:** /use-case-test, 2026-12-17  
+**Blocking:** No  
+**Status:** Answered  
+
+Step 4 says the System offers "the keywords" of a page, but not which pages have them nor which words. Today the home
+page offers the site's keywords and a post its tags; the tag overview, tag pages, the post list, "Over mij", privacy,
+search and the page for an unknown address offer none. Readings: (a) drop keywords from step 4, search engines ignore
+them; (b) a post offers its tags, the home page the site's keywords, other pages none; (c) every page offers keywords.
+
+**Answer:** (b) A post offers its tags as keywords and the home page the keywords of the site; other pages offer none.  
+**Answered by:** Maarten Casteels, 2026-12-17  
