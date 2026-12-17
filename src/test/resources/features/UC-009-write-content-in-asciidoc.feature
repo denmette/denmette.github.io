@@ -24,6 +24,35 @@ Feature: UC-009 Write Content In AsciiDoc
       And the check reports "content/nested/draft/index.md"
       And the check reports "website text must use AsciiDoc (.adoc)"
 
+    Scenario Outline: A1 Content in another format than AsciiDoc is rejected: <file>
+      Given a site with one valid post
+      And the site has the page "<file>" in a format other than AsciiDoc
+      When the front matter is checked
+      Then the check stops the publication
+      And the check reports "<file>"
+      And the check reports "website text must use AsciiDoc (.adoc)"
+
+      Examples:
+        | file                          |
+        | content/nested/index.rst      |
+        | content/nested/index.asciidoc |
+        | content/nested/index.asc      |
+        | content/nested/index.markdown |
+
+    Scenario: A2 A post without cover is rejected with its file and the rule
+      Given a site with one valid post
+      And the post has no cover.webp
+      When the front matter is checked
+      Then the check stops the publication with the error "the bundle has no cover.webp"
+      And the check reports "content/posts/2026-01-01-eerste/index.adoc"
+
+    Scenario: A2 A post with invalid metadata is rejected with its file and the rule
+      Given a site with one valid post
+      And the post has the unknown key "titel"
+      When the front matter is checked
+      Then the check stops the publication with the error "unknown key 'titel'"
+      And the check reports "content/posts/2026-01-01-eerste/index.adoc"
+
     Scenario: A1 A post without index.adoc is rejected
       Given a site with one valid post
       And the post has no index.adoc
@@ -53,6 +82,27 @@ Feature: UC-009 Write Content In AsciiDoc
       And the numbers are not part of the JSON of the example
       And no AsciiDoc markup is left in the page
       And the script in the last code block is shown as code and never run
+
+    Scenario: Step 3, BR-003: the headings, lists, links and images written in a post are in its page
+      Then the headings, list items, links and images written in every published post are in its page
+
+    @fixture-site
+    Scenario: A3 A page without a collapsible example has no example control
+      Given the Reader opens the fixture post "2026-01-01-een"
+      Then the post has no collapsible example and no empty example control
+
+    @fixture-site @browser
+    Scenario: Step 5, BR-004: the example opens and closes with the keyboard and its code can be focused
+      Given the Reader opens the fixture post "2026-01-07-bijgewerkt" in a browser
+      When the Reader moves the focus to the example "Bekijk het JSON-LD-voorbeeld"
+      Then the example is closed
+      When the Reader presses "Enter"
+      Then the example is open
+      When the Reader presses "Enter"
+      Then the example is closed
+      When the Reader presses "Space"
+      Then the example is open
+      And the code of the example can take the focus
 
   Rule: BR-006 Existing publication rules still apply
 

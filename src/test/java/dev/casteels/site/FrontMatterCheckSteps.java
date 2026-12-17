@@ -160,6 +160,11 @@ public class FrontMatterCheckSteps {
         write(site.resolve(page), "---\ntitle: Draft\n---\nText.");
     }
 
+    @Given("the site has the page {string} in a format other than AsciiDoc")
+    public void otherFormat(String page) throws Exception {
+        write(site.resolve(page), "Text.");
+    }
+
     @When("the front matter is checked")
     public void check() throws Exception {
         run.needs("jbang");

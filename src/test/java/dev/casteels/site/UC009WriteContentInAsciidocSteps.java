@@ -42,6 +42,47 @@ public class UC009WriteContentInAsciidocSteps {
         assertThat(visit.html()).contains("BlogPosting");
     }
 
+    @Then("the post has no collapsible example and no empty example control")
+    public void noExample() {
+        assertThat(page().select("details, summary, [data-collapsible]")).isEmpty();
+        assertThat(visit.html()).doesNotContain("Bekijk het");
+    }
+
+    @Then("the headings, list items, links and images written in every published post are in its page")
+    public void contentKept() {
+        int headings = 0, items = 0, links = 0, images = 0;
+        for (Post post : released()) {
+            Document page = Jsoup.parse(get(post.path()));
+            String prose = page.select(".prose").text().replace('’', '\'').replace('“', '"').replace('”', '"')
+                    .replace("…", "...");
+            for (String heading : all("(?m)^={2,4} ([^*_`+<\\[]+?)\\s*$", post.body())) {
+                assertThat(page.select(".prose h2, .prose h3, .prose h4").eachText().stream()
+                        .map(t -> t.replace('’', '\'')).toList()).as("%s: heading", post.folder())
+                        .contains(heading.strip().replace('’', '\''));
+                headings++;
+            }
+            int bullets = allMatches(post.body(), "(?m)^\\*{1,3} \\S").size();
+            assertThat(page.select(".prose li").size()).as("%s: list items", post.folder())
+                    .isGreaterThanOrEqualTo(bullets);
+            items += bullets;
+            for (String url : all("(?<![\\w:\"])(https?://[^\\s\\[\"]+)\\[[^\\]]+]", post.body())) {
+                assertThat(page.select(".prose a[href]").eachAttr("href")).as("%s: link", post.folder())
+                        .contains(unescape(url));
+                links++;
+            }
+            for (String image : all("image::([^\\[]+)\\[\"", post.body())) {
+                assertThat(page.select(".prose img").eachAttr("src").stream().anyMatch(s -> s.contains(
+                        image.substring(image.lastIndexOf('/') + 1).replaceAll("\\.\\w+$", ""))))
+                        .as("%s: image %s", post.folder(), image).isTrue();
+                images++;
+            }
+        }
+        assertThat(headings).as("headings").isPositive();
+        assertThat(items).as("list items").isPositive();
+        assertThat(links).as("links").isPositive();
+        assertThat(images).as("images").isPositive();
+    }
+
     @Then("the post has a closed example titled {string}")
     public void closedExample(String title) {
         Element details = page().selectFirst("details");
