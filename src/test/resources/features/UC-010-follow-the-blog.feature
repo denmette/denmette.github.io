@@ -22,6 +22,13 @@ Feature: UC-010 Follow The Blog
       Then it gets a valid RSS 2.0 feed
       And it gets the same posts as the feed at "/index.xml"
 
+    @fixture-site
+    Scenario: BR-001 The feed of a tag that no published post uses is removed on purpose and answers as not existing
+      When the Feed Reader fetches "/tags/alpha/index.xml"
+      Then it gets a valid RSS 2.0 feed
+      When the Feed Reader fetches "/tags/concept/index.xml"
+      Then the site answers that the address does not exist
+
     Scenario: The feeds are no pages for the search engines
       When the Search Engine reads the sitemap
       Then the sitemap does not list "index.xml"
@@ -69,7 +76,7 @@ Feature: UC-010 Follow The Blog
 
   Rule: BR-003 Posts in the feed
 
-    Scenario: A draft or a post dated in the future stays out of the feed
+    Scenario: BR-003, UC-007 BR-014: a draft or a post dated in the future stays out of the feed
       When the Feed Reader fetches "/index.xml"
       Then no draft and no post dated in the future is in the feed
 
@@ -78,7 +85,7 @@ Feature: UC-010 Follow The Blog
       Then each is a valid RSS 2.0 feed
       And each lists exactly the published posts with that tag, newest first
 
-    Scenario: A4 A tag that no published post has, has no feed
+    Scenario: A4, BR-001: a tag that no published post has, has no feed
       When the Feed Reader fetches "/tags/onbestaand-onderwerp/index.xml"
       Then the site answers that the address does not exist
 
@@ -90,7 +97,7 @@ Feature: UC-010 Follow The Blog
       And every post in the feed names "Maarten Casteels" as its author
       And every post in the feed shows its cover
 
-    Scenario: A5 Post changed: a post keeps its identity
+    Scenario: A5, BR-004: a post keeps its identity as long as it keeps its slug
       When the Feed Reader fetches "/index.xml"
       Then the identity of every post in the feed is its permanent canonical address
 
@@ -116,7 +123,7 @@ Feature: UC-010 Follow The Blog
 
   Rule: BR-006 Valid feed
 
-    Scenario: Every address in the feed is an address of the site
+    Scenario: Step 4, BR-006, UC-007 step 5: every address in the feed is an address of the site
       When the Feed Reader fetches "/index.xml"
       Then every address in the feed is an absolute address of the site that answers
 
