@@ -32,4 +32,8 @@ Een afbeelding op een andere site blijft een gewone link: https://example.org/be
 
 Een link naar een pagina blijft gewoon: link:/tags/beta/[Het onderwerp beta]. Een bestand dat geen afbeelding is, ook: link:bijlage.txt[De bijlage].
 
+++++
+<img src="cover.webp" alt="">
+++++
+
 Het einde van de tekst, onder de afbeelding.

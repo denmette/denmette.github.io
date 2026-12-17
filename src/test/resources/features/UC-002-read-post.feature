@@ -19,6 +19,9 @@ Feature: UC-002 Read Post
       Given the Reader opens the fixture post "2026-01-07-bijgewerkt"
       Then the post shows that it was published on its date and updated on its last change date
 
+    Scenario: Step 2: a post whose front matter has a cover caption shows it with the cover, one without shows none
+      Then every published post shows its cover caption when its front matter has one, and none otherwise
+
   Rule: BR-003 and BR-004 Related posts, the newer and the older post
 
     Scenario: Step 5: every post shows its related posts and its neighbours
@@ -26,11 +29,24 @@ Feature: UC-002 Read Post
       And every published post links the newer post, except the newest
       And every published post links the older post, except the oldest
 
+  Rule: Step 3 Notes and figures in the text
+
+    Scenario: Step 3: every note and every figure caption written in a post is shown in its text
+      Then every note title written in a published post is shown in the text of that post
+      And every figure caption written in a published post is shown in the text of that post
+
   Rule: BR-005 Comments follow the title
 
     Scenario: Every post keeps the og:title it had on the Hugo site, by which utterances finds its comments
       Then every post that was live keeps the og:title it had on the live site, character for character
       And every published post asks utterances for its comments by its og:title
+
+    @built-site
+    Scenario: A2 Comment Service unavailable: the post is shown without comments and without an error
+      When the Reader opens the newest post in a browser while the Comment Service does not answer
+      Then the browser shows the title and the text of that post
+      And the browser shows no comment frame
+      And the page reported no error
 
     @built-site
     Scenario: Step 6: utterances loads within the security policy and finds every post by its live og:title
@@ -56,6 +72,16 @@ Feature: UC-002 Read Post
       And every image of every published post states its width and height
       And every width an image offers is served: 320, 480, 768, 1024 and 1280 pixels as far as the original is wider, then the original
       And every published post serves its cover as WebP
+
+    @fixture-site
+    Scenario: BR-010 An image in the text without a description takes the title of the post
+      Given the Reader opens the fixture post "2025-12-31-met-afbeelding"
+      Then the image "cover.webp" in the text has the description "Met afbeelding"
+
+    @fixture-site
+    Scenario: BR-010 A decorative image, with an empty description, is hidden from screen readers
+      Given the Reader opens the fixture post "2026-01-05-vijf"
+      Then the cover of the post is hidden from screen readers
 
   Rule: BR-009 Earlier image addresses
 

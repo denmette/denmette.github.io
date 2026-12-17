@@ -170,6 +170,68 @@ public class UC002ReadPostSteps {
         }
     }
 
+    @Then("every published post shows its cover caption when its front matter has one, and none otherwise")
+    public void coverCaptions() {
+        int withCaption = 0;
+        for (Post post : released()) {
+            String cover = first("(<figure class=\"relative.*?</figure>)", get(post.path()));
+            String caption = post.data().path("cover").path("caption").asText("");
+            if (caption.isBlank()) {
+                assertThat(cover).as(post.folder()).doesNotContain("<figcaption");
+            } else {
+                assertThat(text(first("<figcaption[^>]*>(.*?)</figcaption>", cover))).as(post.folder())
+                        .isEqualTo(caption.strip());
+                withCaption++;
+            }
+        }
+        assertThat(withCaption).as("published posts with a cover caption").isPositive();
+    }
+
+    /** Typographic variants of a quote, ellipsis or apostrophe folded to what the source writes. */
+    private static String plain(String text) {
+        return text.replace('’', '\'').replace('‘', '\'').replace('”', '"').replace('“', '"').replace("…", "...")
+                .replaceAll("\\s+", " ").strip();
+    }
+
+    @Then("every note title written in a published post is shown in the text of that post")
+    public void noteTitles() {
+        int notes = 0;
+        for (Post post : released()) {
+            String shown = plain(text(prose(get(post.path()))));
+            for (String title : allMatches(post.body(), "(?m)^\\[\\.brief\\]\\R\\.(.+)$")) {
+                assertThat(shown).as("%s: note %s", post.folder(), title).contains(plain(title.strip()));
+                notes++;
+            }
+        }
+        assertThat(notes).as("notes in published posts").isPositive();
+    }
+
+    @Then("every figure caption written in a published post is shown in the text of that post")
+    public void figureCaptions() {
+        int captions = 0;
+        for (Post post : released()) {
+            String shown = plain(text(prose(get(post.path()))));
+            for (String caption : allMatches(post.body(), "(?s)<figcaption>(.*?)</figcaption>")) {
+                assertThat(shown).as("%s: caption", post.folder()).contains(plain(text(caption)));
+                captions++;
+            }
+        }
+        assertThat(captions).as("figure captions in published posts").isPositive();
+    }
+
+    @Then("the image {string} in the text has the description {string}")
+    public void imageDescription(String file, String description) {
+        List<String> alts = all("<img\\b[^>]*src=\"[^\"]*" + java.util.regex.Pattern.quote(file) + "\"[^>]*alt=\"([^\"]*)\"",
+                prose(visit.html()));
+        assertThat(alts).contains(description);
+    }
+
+    @Then("the cover of the post is hidden from screen readers")
+    public void decorativeCover() {
+        String img = first("(<img\\b[^>]*>)", first("<article[^>]*>(.*?)</article>", visit.html()));
+        assertThat(img).contains("alt=\"\"").contains("aria-hidden=\"true\"");
+    }
+
     private static Post postContaining(String text) {
         return released().stream().filter(p -> p.body().contains(text)).findFirst()
                 .orElseThrow(() -> new AssertionError("no published post contains " + text));

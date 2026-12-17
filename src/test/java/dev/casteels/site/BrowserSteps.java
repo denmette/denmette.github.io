@@ -142,6 +142,35 @@ public class BrowserSteps {
         page.waitForLoadState(LoadState.NETWORKIDLE);
     }
 
+    private final List<String> pageErrors = new CopyOnWriteArrayList<>();
+
+    @When("the Reader opens the newest post in a browser while the Comment Service does not answer")
+    public void opensNewestPostWithoutComments() {
+        // Every request to another host is aborted unless a stand-in answers it: utteranc.es is not reachable.
+        page = visit().newPage();
+        page.onPageError(pageErrors::add);
+        page.navigate(site.url(released().getFirst().path()));
+        page.waitForLoadState(LoadState.NETWORKIDLE);
+        assertThat(outside).as("the page asked for the comments").contains("https://utteranc.es/client.js");
+    }
+
+    @Then("the browser shows the title and the text of that post")
+    public void showsNewestPost() {
+        assertThat(page.locator("article h1").innerText().strip()).isEqualTo(released().getFirst().title());
+        assertThat(page.locator("article .prose").innerText().split("\\s+").length).isGreaterThan(50);
+    }
+
+    @Then("the browser shows no comment frame")
+    public void noCommentFrame() {
+        assertThat(page.locator("iframe.utterances-frame").count()).isZero();
+        assertThat(page.locator("#utterances-container").locator("iframe").count()).isZero();
+    }
+
+    @Then("the page reported no error")
+    public void noPageError() {
+        assertThat(pageErrors).isEmpty();
+    }
+
     @When("the Reader opens {string} in a browser")
     public void opens(String path) {
         page = visit().newPage();
