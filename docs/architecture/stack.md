@@ -79,9 +79,11 @@ reference and corrects them. Do not edit the rows by hand; rerun the layer skill
 | All   | –     | Code | `// UC-XXX BR-YYY:` directly above the method, query condition, or validator that enforces the rule |
 | UI    | roq-ui | Code | `// UC-XXX BR-YYY:` (Java), `{! UC-XXX BR-YYY: … !}` (Qute), `# UC-XXX BR-YYY:` (YAML and front matter), directly above what enforces the rule |
 | UI    | roq-ui | Code | `UC-XXX` in the leading `{! … !}` comment of a layout or partial, and in the Javadoc of a Java class, naming the use cases it serves |
+| UI    | roq-ui | Code | `// NFR-XXX:` (Java, CSS `/* NFR-XXX: */`), `{! NFR-XXX: … !}` (Qute), directly above what meets a non-functional requirement |
 | UI    | roq-ui | Name | `site/templates/layouts/<page type>.html`, `site/templates/partials/*.html`; Java by concern in `src/main/java/<root package>/<feature>/` (`pages`, `posts`, `feeds`, `images`) |
 | UI    | roq-ui-test | Test | `@UC-XXX` on the `Feature:` of `features/UC-XXX-*.feature`; `Rule: BR-YYY …` around a rule's scenarios; `Scenario: Step n` / `A<n>` naming the unit |
 | UI    | roq-ui-test | Test | `@Tag("UC-XXX")` on the runner, also on the shared fixture runner for `@fixture-site` scenarios and on `OnePostSiteTest` for `@one-post-site` scenarios (a site with a single post) |
+| UI    | roq-ui-test | Test | `@NFR-XXX` on the `Feature:` of `features/NFR-XXX-*.feature`; `@Tag("NFR-XXX")` on its runner `NFR<id><Name>Test` and on `BuiltSiteTest` for its `@built-site` scenarios |
 | UI    | roq-ui-test | Name | runner `UC<id><Name>Test`, steps `UC<id><Name>Steps` in `src/test/java/<root package>/` |
 | E2E   | roq-e2e-test | Test | `@built-site` (or `@fixture-site @browser`) on a scenario in `features/UC-XXX-*.feature`, named after its unit (`A2 …`, `Step 6: …`); `@Tag("UC-XXX")` on `BuiltSiteTest` or `FixtureSiteBrowserTest` |
 | E2E   | roq-e2e-test | Test | `features/TC-XXX-*.feature` tagged `@TC-XXX` for a journey, one step per Flow row |
