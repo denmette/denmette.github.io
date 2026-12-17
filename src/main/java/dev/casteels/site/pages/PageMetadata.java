@@ -167,14 +167,10 @@ final class PageMetadata {
         return site + settings().image();
     }
 
-    /** The search summary: the description, else the summary, at most 240 characters (UC-004 BR-002). */
+    /** The search summary (UC-004 BR-002). */
+    // UC-004 BR-002: description, else summary, else the site's (as UC-005 BR-002); at most 240.
     static String searchSummary(Page page) {
-        String own = page.data().getString("description");
-        String text = own != null && !own.isBlank() ? Posts.plain(own)
-                : isTagPage(page) ? rawDescription(page)
-                : isTagDirectory(page) ? settings().tagsDescription()
-                : isPost(page) ? Posts.summary(page) : "";
-        return Posts.truncate(text, SEARCH_SUMMARY_CHARS);
+        return Posts.truncate(rawDescription(page), SEARCH_SUMMARY_CHARS);
     }
 
     private static Settings settings() {
