@@ -121,6 +121,11 @@ public class WorkflowSteps {
         assertThat(workflow.path("concurrency").path("cancel-in-progress").asBoolean(true)).isFalse();
     }
 
+    @Then("every run of it belongs to the concurrency group {string}")
+    public void concurrencyGroup(String group) {
+        assertThat(workflow.path("concurrency").path("group").asText()).isEqualTo(group);
+    }
+
     @Then("its jobs run in the order build, deploy, verify, notify, each after the one before")
     public void jobOrder() {
         assertThat(job(workflow, "deploy").path("needs").asText()).isEqualTo("build");

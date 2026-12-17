@@ -112,6 +112,13 @@ public class FrontMatterCheckSteps {
         change("lastmod: " + date, "lastmod: " + lastmod);
     }
 
+    @Given("the tag list also has the tag {string} that no post uses")
+    public void unusedTag(String tag) throws Exception {
+        Path tags = site.resolve("data/tags.yml");
+        Files.writeString(tags, Files.readString(tags) + "  " + tag + ":\n    title: \"Ongebruikt\"\n"
+                + "    description: \"Een tag zonder posts.\"\n");
+    }
+
     @Given("the post has no cover.webp")
     public void noCover() throws Exception {
         Files.delete(site.resolve("content/posts/" + POST + "/cover.webp"));

@@ -111,6 +111,12 @@ public class SearchEngineNotificationSteps {
         Files.writeString(state, "{\"" + address + "\": " + (now - 60) + "}");
     }
 
+    @Given("the Author asks to notify every page")
+    public void notifyEveryPage() {
+        env.put("INDEXNOW_FULL", "true");
+        env.put("LIVE_SITEMAP", env.get("PREVIOUS_SITEMAP"));
+    }
+
     @Given("IndexNow answers with status {int}")
     public void answer(int status) {
         env.put("ANSWER", String.valueOf(status));

@@ -49,6 +49,11 @@ Feature: UC-007 Publish Post
       And its job "deploy" syncs target/roq/ to S3, deleting what the build no longer has
       And its job "notify" checks out the whole history
 
+    Scenario: A9, BR-009: publications wait for each other in one concurrency group, and a running one is never cancelled
+      Then the workflow "deploy.yml" runs for every push to "main", and by hand
+      And every run of it belongs to the concurrency group "deploy-site"
+      And a deploy never cancels a running deploy
+
     Scenario: Only the job that publishes to S3 gets the AWS keys
       Then in "deploy.yml" only the job "deploy" gets the AWS keys
       And "build.yml", "check.yml" and "publish-due.yml" get no AWS secret
@@ -97,6 +102,14 @@ Feature: UC-007 Publish Post
       And the post also has the tag "onbekend"
       When the front matter is checked
       Then the check stops the publication with the error "tag 'onbekend' is not in data/tags.yml"
+
+    Scenario: BR-003 A tag of the tag list that no post uses is a warning, not an error
+      Given a site with one valid post
+      And the tag list also has the tag "ongebruikt" that no post uses
+      When the front matter is checked
+      Then the check passes
+      And the check reports "warning: data/tags.yml: tag 'ongebruikt' is used by no post"
+      And the check reports "0 error(s)"
 
     Scenario: A3, BR-003: a last change before the date stops the publication
       Given a site with one valid post
@@ -321,6 +334,21 @@ Feature: UC-007 Publish Post
       Then the check passes
       And the Search Engine is told "https://casteels.dev/posts/b/"
       And the Search Engine is not told "https://casteels.dev/posts/a/"
+
+    Scenario: A6 Every address of the live sitemap is told, changed or not, and the debounce does not apply
+      Given "https://casteels.dev/posts/a/" was told to the Search Engine a minute ago
+      And the live sitemap lists:
+        | address   | lastmod    |
+        | /         | 2026-01-01 |
+        | /posts/a/ | 2026-01-01 |
+        | /posts/b/ | 2026-01-01 |
+      And the Author asks to notify every page
+      When the Search Engine is told what changed, with a summary of the publication
+      Then the check passes
+      And the Search Engine is told "https://casteels.dev/"
+      And the Search Engine is told "https://casteels.dev/posts/a/"
+      And the Search Engine is told "https://casteels.dev/posts/b/"
+      And the summary of the publication has the line "| https://casteels.dev/posts/a/ | every page (INDEXNOW_FULL) |"
 
     Scenario: Step 8: without the live sitemap, a changed post is told at the address of its slug; a layout change tells nothing
       Given a new commit changes the title of the post and the layout
