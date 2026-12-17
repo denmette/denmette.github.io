@@ -161,6 +161,18 @@ public class UC002ReadPostSteps {
         }
     }
 
+    @Then("the post shows its text {string}")
+    public void showsText(String sentence) {
+        assertThat(plain(text(prose(visit.html())))).as(visit.path()).contains(sentence);
+    }
+
+    // UC-002 A1: without a related, a newer and an older post the system shows no section to continue reading.
+    @Then("the post shows no related post, no newer and no older post")
+    public void showsNothingToContinueWith() {
+        assertThat(visit.html()).as(visit.path()).doesNotContain("Verder lezen").doesNotContain("Meer blogposts")
+                .doesNotContain("rel=\"next\"").doesNotContain("rel=\"prev\"");
+    }
+
     // UC-002 BR-006: a link to another site opens in a new tab, safely, and is marked with the external-link icon.
     @Then("every link in the text of a post to another site opens in a new tab and is marked as such")
     public void externalLinks() {

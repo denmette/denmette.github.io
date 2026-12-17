@@ -1,6 +1,7 @@
 # The scenarios and rules of docs/use_cases/UC-002-read-post.md.
 # Every scenario checks every published post under site/content/posts/, against its front matter and text.
-# @fixture-site runs on the small test site of src/test/fixture-site/; @built-site in a browser on target/roq/.
+# @fixture-site runs on the small test site of src/test/fixture-site/, @one-post-site on a site with one post
+# (src/test/one-post-site/); @built-site in a browser on target/roq/.
 @UC-002
 Feature: UC-002 Read Post
   As a Reader
@@ -28,6 +29,12 @@ Feature: UC-002 Read Post
       Then every published post shows up to two other posts that share the most tags, the newest first among equals
       And every published post links the newer post, except the newest
       And every published post links the older post, except the oldest
+
+    @one-post-site
+    Scenario: A1 Nothing to continue with: the only post of a site shows no section to continue reading
+      Given the Reader opens "/posts/202601-alleen/"
+      Then the post shows its text "De enige post van deze site."
+      And the post shows no related post, no newer and no older post
 
   Rule: Step 3 Notes and figures in the text
 

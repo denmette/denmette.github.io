@@ -15,6 +15,6 @@ import org.junit.jupiter.api.Tag;
 @Tag("UC-009")
 @DisplayName("UC-009 Write Content In AsciiDoc")
 @CucumberOptions(features = "classpath:features/UC-009-write-content-in-asciidoc.feature", glue = "dev.casteels.site",
-        tags = "not @fixture-site and not @built-site", plugin = "summary")
+        tags = "not @fixture-site and not @one-post-site and not @built-site", plugin = "summary")
 class UC009WriteContentInAsciidocTest extends CucumberQuarkusTest {
 }

@@ -14,9 +14,19 @@ import java.util.Map;
 /** A complete Roq fixture site, assembled with the production templates and synthetic posts. */
 public class FixtureSiteProfile implements QuarkusTestProfile {
 
+    /** The synthetic content laid over the production templates; a profile of another small site names its own. */
+    protected Path source() {
+        return Path.of("src/test/fixture-site");
+    }
+
+    /** Where the site is assembled. */
+    protected Path target() {
+        return Path.of("target/fixture-site");
+    }
+
     @Override
     public Map<String, String> getConfigOverrides() {
-        Path fixture = Path.of("target/fixture-site");
+        Path fixture = target();
         try {
             if (Files.exists(fixture)) {
                 try (var files = Files.walk(fixture)) {
@@ -31,7 +41,7 @@ public class FixtureSiteProfile implements QuarkusTestProfile {
             for (String page : List.of("404.html", "artikels.html", "index.html", "index.xml", "sitemap.xml", "tags/index.html")) {
                 copy(Path.of("site/content", page), fixture.resolve("content").resolve(page));
             }
-            copy(Path.of("src/test/fixture-site"), fixture);
+            copy(source(), fixture);
         } catch (IOException e) {
             throw new UncheckedIOException("Cannot assemble the fixture site", e);
         }

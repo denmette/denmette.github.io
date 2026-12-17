@@ -15,6 +15,6 @@ import org.junit.jupiter.api.Tag;
 @Tag("UC-010")
 @DisplayName("UC-010 Follow The Blog")
 @CucumberOptions(features = "classpath:features/UC-010-follow-the-blog.feature", glue = "dev.casteels.site",
-        tags = "not @fixture-site and not @built-site", plugin = "summary")
+        tags = "not @fixture-site and not @one-post-site and not @built-site", plugin = "summary")
 class UC010FollowTheBlogTest extends CucumberQuarkusTest {
 }
