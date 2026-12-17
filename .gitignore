@@ -42,3 +42,8 @@ terraform.rc
 # Local agent context
 AGENTS.md
 .agents/
+
+# Eclipse
+.classpath
+.project
+.settings/
