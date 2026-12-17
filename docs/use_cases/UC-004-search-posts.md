@@ -7,7 +7,7 @@
 **Primary Actor:** Reader  
 **Goal:** Find the posts and pages about a word or a subject  
 **Trigger:** Reader opens the search page from the menu or with the keyboard shortcut  
-**Status:** Implemented  
+**Status:** Tested  
 **Scenarios:** [`UC-004-search-posts.feature`](../../src/test/resources/features/UC-004-search-posts.feature)  
 
 ## Preconditions
