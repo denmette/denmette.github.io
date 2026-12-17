@@ -1,4 +1,4 @@
-// UC-011: a link in a post to a larger image of that post opens the image in a pop-over. The link is marked at build
+// UC-011: a link in a post to an image file opens the image in a pop-over. The link is marked at build
 // time (data-image-viewer, see Markup.java) and keeps its address, so without this script, or opened in a new tab,
 // it simply shows the image. The pop-over is a native modal <dialog>: the browser keeps the focus inside it and closes
 // it on Escape; this script adds the close button, a click next to the image, and the focus back on the link. A tall

@@ -1,6 +1,6 @@
 # The scenarios and rules of docs/use_cases/UC-011-view-a-larger-image.md.
 # @fixture-site runs on the small test site of src/test/fixture-site/. With @browser too, it runs in a browser under the
-# security policy of the live site, next to the @built-site scenarios (FixtureSiteBrowserTest).
+# security policy of the live site (BR-004, NFR-003), next to the @built-site scenarios (FixtureSiteBrowserTest).
 @UC-011
 Feature: UC-011 View A Larger Image
   As a Reader
@@ -32,7 +32,7 @@ Feature: UC-011 View A Larger Image
   Rule: BR-002 and BR-004 The pop-over in a browser
 
     @fixture-site @browser
-    Scenario: Steps 1 to 3: a click opens the whole image in a modal pop-over
+    Scenario: Steps 1 to 3: a click opens the whole image in a modal pop-over, within the security policy (BR-004, NFR-003)
       Given the Reader opens the fixture post "2025-12-31-met-afbeelding" in a browser
       When the Reader clicks the link "Bekijk het volledige vlak."
       Then the pop-over is open and announced as "Het volledige groene vlak, hoger dan breed"
