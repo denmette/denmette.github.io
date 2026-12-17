@@ -8,7 +8,7 @@
 **Secondary Actors:** Analytics Provider  
 **Goal:** Decide whether the visit may be measured, and have that choice respected  
 **Trigger:** Reader opens a page of the site without having made a choice yet, or opens the cookie preferences  
-**Status:** Tested  
+**Status:** Implemented  
 **Scenarios:** [`UC-006-give-analytics-consent.feature`](../../src/test/resources/features/UC-006-give-analytics-consent.feature)  
 
 ## Preconditions
