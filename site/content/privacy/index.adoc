@@ -8,7 +8,7 @@ Ik hou het graag eenvoudig. Deze site gebruikt zo weinig mogelijk cookies en dat
 [id="noodzakelijke-cookies"]
 == Noodzakelijke cookies
 
-De site slaat enkel een paar basisvoorkeuren op, zoals je gekozen thema (licht of donker). Dit is nodig om de site goed te laten werken en jouw keuze te onthouden.
+De site slaat enkel een paar basisvoorkeuren op: je gekozen thema (licht of donker) en je keuze over cookies, zodat ik je die vraag niet bij elk bezoek opnieuw stel. Dit is nodig om de site goed te laten werken en jouw keuze te onthouden.
 
 [id="analytics-cookies-google-analytics-4"]
 == Analytics cookies (Google Analytics 4)
