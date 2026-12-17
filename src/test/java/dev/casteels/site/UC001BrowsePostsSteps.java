@@ -6,7 +6,6 @@ import io.cucumber.java.en.When;
 import jakarta.inject.Inject;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import static dev.casteels.site.SiteSupport.*;
@@ -23,8 +22,6 @@ public class UC001BrowsePostsSteps {
 
     private String list;
     private final List<String> shown = new ArrayList<>();
-    private String card;
-    private Post cardPost;
 
     /** The address of page n of a list. */
     static String page(String list, int n) {
@@ -90,19 +87,6 @@ public class UC001BrowsePostsSteps {
                 assertThat(text).as(post.folder()).contains(tags(REAL).path(tag).path("title").asText());
             }
         }
-    }
-
-    @Then("the first card is the fixture post {string}")
-    public void firstCardIsFixturePost(String folder) {
-        cardPost = SiteSteps.fixturePost(folder);
-        card = first(CARD, visit.html());
-        assertThat(card).contains("href=\"" + cardPost.path() + "\"");
-    }
-
-    @Then("that card shows the first seventy words of its text and not the seventy-first")
-    public void seventyWords() {
-        String expected = String.join(" ", Arrays.copyOf(cardPost.body().strip().split("\\s+"), 70)) + "…";
-        assertThat(text(card)).contains(expected).doesNotContain("woord71");
     }
 
     @Then("the released content has a draft or a post dated in the future")

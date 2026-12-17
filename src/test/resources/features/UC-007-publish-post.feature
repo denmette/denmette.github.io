@@ -708,7 +708,7 @@ Feature: UC-007 Publish Post
 
     @fixture-site
     Scenario: A1, BR-014: a draft and a future post of the fixture site are not built, not listed and not in the sitemap
-      Then the fixture site has 9 published posts
+      Then the fixture site has 8 published posts
       And the fixture posts "2026-01-09-concept" and "2099-01-01-toekomst" are not served, not listed and not in the sitemap
       And the fixture posts "2026-01-09-concept" and "2099-01-01-toekomst" are in no feed and no related or neighbouring post
 

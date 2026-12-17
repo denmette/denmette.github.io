@@ -32,7 +32,6 @@ public final class Posts {
     /** Reading speed: words per minute, rounded up (UC-002 BR-001). */
     private static final int WORDS_PER_MINUTE = 213;
     /** An automatic summary contains at most the first seventy words. */
-    private static final int SUMMARY_WORDS = 70;
 
     private static final Locale DUTCH = Locale.forLanguageTag("nl-BE");
     private static final Pattern BLOCK_TAGS = Pattern.compile(
@@ -135,19 +134,12 @@ public final class Posts {
         return (wordCount(page) + WORDS_PER_MINUTE - 1) / WORDS_PER_MINUTE;
     }
 
-    /** The post's own summary, else the first seventy words of its text (UC-001 BR-003). */
+    /** The post's summary, which every post has (UC-001 BR-003, UC-007 BR-003). */
+    // UC-001 BR-003: a post card shows the summary of the post itself, never a text made up from its words.
     @TemplateExtension
     public static String summary(Page page) {
         String own = page.data().getString("summary");
-        if (own != null && !own.isBlank()) {
-            return plain(own);
-        }
-        String text = plain(page.content());
-        String[] words = text.isEmpty() ? new String[0] : SPACES.split(text);
-        if (words.length <= SUMMARY_WORDS) {
-            return text;
-        }
-        return String.join(" ", List.of(words).subList(0, SUMMARY_WORDS)) + "…";
+        return own == null ? "" : plain(own);
     }
 
     /** The description in the front matter, else the summary; plain text (UC-005 BR-002). */

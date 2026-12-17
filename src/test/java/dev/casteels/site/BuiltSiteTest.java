@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Tag;
  * {@code ./mvnw surefire:test -Dgroups=built-site -Dtests.excluded=}
  */
 @Tag("built-site")
-@Tag("UC-001")
+@Tag("NFR-001")
 @Tag("UC-002")
 @Tag("UC-004")
 @Tag("UC-005")

@@ -114,7 +114,7 @@ final class PageMetadata {
         if (summary != null && !summary.isBlank()) {
             return Posts.plain(summary);
         }
-        return isPost(page) ? Posts.summary(page) : settings().description();
+        return settings().description();
     }
 
     /** The meta description. */
