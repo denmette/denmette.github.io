@@ -100,8 +100,7 @@ final class PageMetadata {
             return settings().descriptionLong();
         }
         if (isTagPage(page)) {
-            String own = tags().of(page.data().getString("tag")).description();
-            return own != null ? own : settings().description();
+            return tags().of(page.data().getString("tag")).description();
         }
         if (isTagDirectory(page)) {
             return settings().tagsDescription();

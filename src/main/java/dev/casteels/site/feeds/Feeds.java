@@ -45,8 +45,8 @@ public final class Feeds {
     public static Feed tagFeed(Site site, String tag) {
         Settings settings = Arc.container().select(Settings.class).get();
         Tags.Tag entry = Arc.container().select(Tags.class).get().of(tag);
-        // UC-010 BR-005: a tag feed is titled "<tag> | <blog>" with the tag description, else the site description.
-        String description = entry.description() == null ? settings.description() : entry.description();
+        // UC-010 BR-005: a tag feed is titled "<tag> | <blog>" with the description of the tag (UC-003 BR-002).
+        String description = entry.description();
         String root = root(site);
         // UC-010 BR-003: the feed of a tag lists the published posts with that tag, newest first.
         return new Feed(entry.title() + " | " + settings.title(), description, root + "/tags/" + tag + "/",

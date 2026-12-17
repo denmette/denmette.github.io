@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Tag;
  */
 @TestProfile(OnePostSiteProfile.class)
 @RoqAndRoll(port = 18312) // its own port, see RoqServerReady
+@Tag("UC-001")
 @Tag("UC-002")
 @DisplayName("A site with one post")
 @CucumberOptions(features = "classpath:features", glue = "dev.casteels.site",

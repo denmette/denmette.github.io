@@ -181,21 +181,6 @@ public final class Posts {
         return key.replaceAll("[^a-z0-9]+", "-").replaceAll("(^-|-$)", "");
     }
 
-    /** "home-automation" → "Home Automation": the title of a tag without entry in data/tags.yml (UC-003 BR-004). */
-    static String humanize(String key) {
-        StringBuilder title = new StringBuilder();
-        for (String word : key.replace('-', ' ').split(" ")) {
-            if (word.isEmpty()) {
-                continue;
-            }
-            if (!title.isEmpty()) {
-                title.append(' ');
-            }
-            title.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
-        }
-        return title.toString();
-    }
-
     /** Published posts with a tag, newest first (UC-003 Step 2). */
     public static List<DocumentPage> taggedWith(Site site, String key) {
         return newestFirst(site).stream().filter(post -> tags(post).stream().map(Posts::tagKey).anyMatch(key::equals))

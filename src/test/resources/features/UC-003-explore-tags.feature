@@ -18,6 +18,16 @@ Feature: UC-003 Explore Tags
     And every tag page shows the first five published posts with its tag, newest first
     And a tag with five posts or fewer has no second page
 
+  Scenario: Step 4, UC-001 BR-001: a tag page of more than five posts shows five per page, newest first
+    Then every tag page of more than five published posts shows five per page, newest first
+
+  Scenario: A2 Only one page: a tag page of five posts or fewer shows no page navigation
+    Then every tag page of five published posts or fewer shows no page navigation
+
+  @fixture-site
+  Scenario: A2 Only one page: a tag with one page on the fixture site has no page navigation
+    Then "/tags/beta/" has no page navigation
+
   Scenario: A1 a tag of a post leads to the tag page that lists the post
     Given the Reader opens the newest post
     Then every tag link of the post leads to a tag page that lists the post
@@ -29,9 +39,7 @@ Feature: UC-003 Explore Tags
     And "/tags/alpha/page/2/" shows its sixth post
     And "/tags/beta/" has no page navigation
 
-  Rule: BR-004 Tag without entry
-
-    @fixture-site
-    Scenario: A tag without entry in the tag list takes its key as title
-      Given the Reader opens "/tags/zonder-entry/"
-      Then the page is titled "Zonder Entry"
+  @fixture-site
+  Scenario: Step 4, UC-001 BR-004: a tag page of more than one page has the page navigation to the older pages
+    Then "/tags/alpha/" marks page 1 as the current page and links "/tags/alpha/page/2/" as the next page
+    And "/tags/alpha/page/2/" marks page 2 as the current page and links "/tags/alpha/" as the previous page

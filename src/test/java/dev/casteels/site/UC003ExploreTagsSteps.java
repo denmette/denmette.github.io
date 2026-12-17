@@ -115,6 +115,13 @@ public class UC003ExploreTagsSteps {
         assertThat(get(path)).doesNotContain("aria-label=\"Paginering\"");
     }
 
+    @Then("{string} marks page {int} as the current page and links {string} as the {word} page")
+    public void navigation(String path, int number, String link, String direction) {
+        String nav = first("(<nav aria-label=\"Paginering\".*?</nav>)", get(path));
+        assertThat(first("<span aria-current=\"page\"[^>]*>\\s*(\\d+)", nav)).isEqualTo(String.valueOf(number));
+        assertThat(nav).contains("href=\"" + link + "\" rel=\"" + (direction.equals("next") ? "next" : "prev") + "\"");
+    }
+
     @Then("the overview does not list the tag {string}")
     public void notInOverview(String tag) {
         assertThat(get("/tags/")).doesNotContain("href=\"/tags/" + tag + "/\"");

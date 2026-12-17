@@ -1,5 +1,5 @@
 # The title and description of each tag page.
-# A tag without an entry here gets its own name as title (UC-003 BR-004).
+# Every tag of a post has an entry here with a title and a description (UC-003 BR-002, UC-007 BR-003).
 tags:
   ai:
     title: "AI"

@@ -114,12 +114,6 @@ Feature: UC-010 Follow The Blog
       And the feed names "https://casteels.dev/tags/java/index.xml" as its own address
       And the feed is dated at the newest post it lists
 
-    @fixture-site
-    Scenario: The feed of a tag without a description has the description of the site
-      When the Feed Reader fetches "/tags/zonder-entry/index.xml"
-      Then it gets a valid RSS 2.0 feed
-      And the feed has the description of the site
-
   Rule: BR-006 Valid feed
 
     Scenario: Every address in the feed is an address of the site

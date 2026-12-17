@@ -6,6 +6,7 @@ import java.util.regex.Pattern;
 import io.quarkiverse.roq.frontmatter.runtime.model.Site;
 import io.quarkus.qute.Engine;
 import io.vertx.ext.web.Router;
+import dev.casteels.site.posts.Posts;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.event.Observes;
 import jakarta.inject.Inject;
@@ -29,12 +30,12 @@ class FeedRoute {
     void register(@Observes Router router) {
         router.getWithRegex(TAG_FEED.pattern()).order(Integer.MIN_VALUE + 100).blockingHandler(context -> {
             Matcher matcher = TAG_FEED.matcher(context.normalizedPath());
-            Feed feed = matcher.matches() ? Feeds.tagFeed(site, matcher.group(1)) : null;
-            // UC-010 BR-001: a tag no published post has has no feed, so the address ends as a 404.
-            if (feed == null || feed.posts().isEmpty()) {
+            // UC-010 BR-001, UC-007 BR-014: a tag no published post uses has no feed, so the address ends as a 404.
+            if (!matcher.matches() || Posts.taggedWith(site, matcher.group(1)).isEmpty()) {
                 context.next();
                 return;
             }
+            Feed feed = Feeds.tagFeed(site, matcher.group(1));
             String xml = engine.getTemplate("partials/feed").data("feed", feed).render();
             context.response().putHeader("Content-Type", "application/rss+xml; charset=utf-8").end(xml);
         });
