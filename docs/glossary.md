@@ -18,7 +18,7 @@
 | Summary            | The short text of a Post shown in lists, search results and the Feed.                                                            |       |
 | Front Matter       | The YAML block at the top of a Post or Page with its title, description, Summary, Slug, dates, Tags and Cover.                   |       |
 | Contributor        | A person other than the Author who proposes a Post or Page as a change to the site's sources.                                    |       |
-| Collapsible Example | A titled code example in a Post that starts closed and that the Reader opens and closes.                                         |       |
+| Collapsible Example | A titled code example in a Post or Page that starts closed and that the Reader opens and closes.                                         |       |
 | Numbered Explanation | An explanation below the code of an example, tied by its number to a marked line of that code.                                   |       |
 | Proposal           | A change to the site's sources proposed for review before it reaches the main line, by the Author or a Contributor.              |       |
 | Slug               | The part of a Post's address after /posts/: a month prefix (YYYYMM-) and words joined by hyphens.                                |       |

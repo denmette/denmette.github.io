@@ -7,7 +7,7 @@
 **Primary Actor:** Author, Release Scheduler  
 **Secondary Actors:** Search Engine, Contributor  
 **Goal:** Put a new or changed post or page live on casteels.dev, and tell the search engines what changed  
-**Trigger:** Author delivers a change to the main line of the site, or the Release Scheduler finds a post whose date has come  
+**Trigger:** Author delivers a new or changed post or page to the main line of the site, or the Release Scheduler finds a post whose date has come  
 **Status:** Tested  
 **Scenarios:** [`UC-007-publish-post.feature`](../../src/test/resources/features/UC-007-publish-post.feature)  
 
@@ -17,9 +17,9 @@
 
 ## Main Success Scenario
 
-1. Author writes or changes a post or page in AsciiDoc, a post in its own folder with its text, cover, tags and front
-   matter (BR-010).
-2. Author delivers the change to the main line.
+1. Author delivers a new or changed post or page to the main line, written in AsciiDoc; a post in its own folder with
+   its text, cover, tags and front matter (BR-010).
+2. System starts a publication of the main line as it is (BR-009).
 3. System checks the authoring format, the front matter, the order of the headings and the examples of every post and
    page, and the tag list, and reports every error at once (BR-001 to BR-004, BR-010 to BR-012).
 4. System builds the whole site without drafts and future posts, checks that every page renders, and checks that every
@@ -41,15 +41,16 @@
 **Trigger:** The post is marked as draft or dated in the future (step 4)  
 **Flow:**
 
-1. System leaves the post, and the tags only it uses, out of the build.
+1. System leaves the post, and the tags only it uses, out of the build (BR-014).
 2. Use case continues at step 5; a post dated in the future goes live on its date (A7).
 
-### A2: Image Missing
+### A2: Page Not Built Or Image Missing
 
-**Trigger:** An image a page shows, one of its widths or an earlier image address is missing from the build (step 4)  
+**Trigger:** A page does not render, or an image a page shows, one of its widths or an earlier image address is
+missing from the build (step 4)  
 **Flow:**
 
-1. System stops the publication and names each missing image.
+1. System stops the publication and names each page that does not render and each missing image.
 2. Use case ends.
 
 ### A3: Content Invalid
@@ -87,11 +88,10 @@
 
 ### A7: Post Came Due
 
-**Trigger:** Every morning, the Release Scheduler finds a post on the main line whose date has come and that the live site does not show yet (step 2)  
+**Trigger:** Every morning, the Release Scheduler finds a post on the main line whose date has come and that the live site does not show yet, instead of an Author delivering a change (step 1)  
 **Flow:**
 
-1. System starts a publication of the main line as it is.
-2. Use case continues at step 3.
+1. Use case continues at step 2.
 
 ### A8: Live Site Not Updated
 
@@ -130,18 +130,34 @@
 ### A12: Proposal For Review
 
 **Trigger:** The Author or a Contributor proposes the change for review instead of delivering it to the main line
-(step 2)  
+(step 1)  
 **Flow:**
 
 1. System runs the checks of steps 3 to 5 on the Proposal and shows their result and the report of step 8 on it,
    without replacing the live site or telling the Search Engine (BR-013).
 2. Use case ends.
 
+### A13: Live Site Not Replaced
+
+**Trigger:** The live site cannot be replaced completely with the new build (step 6)  
+**Flow:**
+
+1. System stops the publication, reports it, and tells the Search Engine nothing.
+2. Use case ends.
+
+### A14: Search Engine Does Not Accept
+
+**Trigger:** The Search Engine refuses or does not answer the addresses it is told (step 8)  
+**Flow:**
+
+1. System reports which addresses the Search Engine did not accept.
+2. Use case ends.
+
 ## Postconditions
 
 ### Success Postconditions
 
-- The live site shows the new or changed post
+- The live site shows the new or changed post or page
 - The Search Engine knows which pages changed
 
 ### Failure Postconditions
@@ -149,8 +165,12 @@
 - The live site keeps the previous build when the check of step 3, the build, the image check or the link check
   fails, or when the build would lose an address of the live site
 - A Proposal changes neither the live site nor what the Search Engine knows
-- The Search Engine is told nothing when the live site does not serve the new build (A8)
-- A failed check leaves its test reports, and a screenshot and a trace of each failing browser test, for a few days
+- The Search Engine is told nothing when the live site does not serve the new build (A8, A13)
+- A live site that could not be replaced completely may serve parts of both builds until the next publication
+  replaces it (A13)
+- When the Search Engine does not accept the addresses, the live site still shows the new build (A14)
+- A failed check of steps 3 to 5 leaves its test reports, and a screenshot and a trace of each failing browser test,
+  for five days
 
 ## Business Rules
 
@@ -162,7 +182,7 @@ in the previews of other sites.
 ### BR-002: Address Of A Post
 
 A post is served at /posts/ followed by its slug. The slug is lower case letters, digits and hyphens, belongs to one
-post only, and does not change once the post is live. It starts with YYYYMM- (four digits for the year and a valid
+post only, and stays once the post is live; a slug that changes anyway keeps the earlier address as an alias (BR-005). It starts with YYYYMM- (four digits for the year and a valid
 month 01–12), followed by words separated by single hyphens. This applies to drafts too. The prefix is not required
 to match the front matter date: existing published addresses remain stable when dates are corrected.
 
@@ -179,8 +199,8 @@ image of its previews (UC-005 BR-006). A cover of another size than 2400 by 1260
 
 ### BR-005: Addresses Stay
 
-Every address of the live site stays served by the new build. A post that moves keeps its earlier address as an
-alias, which leads to its new address; an alias is an address of this site without a file extension, and is no
+Every address of the live site stays served by the new build. A post whose slug changed keeps its earlier address as
+an alias, which leads to its new address; an alias is an address of this site without a file extension, and is no
 address of another page.
 
 ### BR-006: Links In Post Text
@@ -190,8 +210,7 @@ link the site's templates make that points nowhere stops it.
 
 ### BR-007: Last Change Date
 
-The sitemap dates a post at the last change date its front matter states, never before its date; without one, at the
-last committed change a reader can see. A list or tag page is dated at the newest post it shows, any other page at
+The sitemap dates a post at the last change date its front matter states, never before its date. A list or tag page is dated at the newest post it shows, any other page at
 the last change of its source. Of a list that spans several pages, the sitemap lists the first page only.
 
 ### BR-008: Notification Debounce
@@ -210,7 +229,8 @@ any other text format is rejected: Markdown (.md, .markdown, .mdown, .mkd), reSt
 under another file extension (.asciidoc, .asc). A post's folder holds one AsciiDoc text with its cover and images.
 Pages that compose site output (lists, search, feeds, the sitemap) are templates, not content; repository
 documentation, specifications and agent instructions are outside this rule. A post converted from another format
-keeps its title, slug, aliases and dates (BR-002, BR-005, UC-002 BR-005).
+keeps its title, slug, aliases, section addresses, dates and cover; a page keeps its address, title and description.
+A conversion adds no change date of its own (BR-002, BR-005, BR-007, UC-002 BR-005).
 
 ### BR-011: Headings In Order
 
@@ -227,3 +247,9 @@ Explanation with that number below the code, and every Numbered Explanation has 
 
 A Proposal, from the Author or a Contributor, runs the same checks as a publication. The Author takes a Proposal onto
 the main line only when its checks pass. The repository's contribution guide states these rules for Contributors.
+
+### BR-014: Only Published Posts Go Live
+
+Only a Published Post is on the Live Site. A draft, a post dated in the future, and a tag only such posts use are in
+no list, tag page, tag overview, search index, sitemap or feed, and are no related post and no neighbour of another
+post, until the post's date has come (A7).

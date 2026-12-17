@@ -68,7 +68,7 @@
 ### BR-001: Reading Time
 
 The reading time is the number of words of the text divided by 213, rounded up to whole minutes. The words are those
-a reader sees in the text.
+of the text, the code of every example included, open or closed.
 
 ### BR-002: Last Change Date
 
@@ -96,7 +96,9 @@ Bluesky with the address of the post.
 
 ### BR-007: Typographic Punctuation
 
-Quotes, apostrophes, dashes and ellipses in the text are shown in their typographic form; code keeps what was written.
+Quotes, apostrophes, dashes and ellipses in the text are shown in their typographic form. Code is shown as written,
+with its quotes, indentation and characters such as angle brackets, and is never run as part of the page. The lists,
+links and notes of the text are shown as lists, links to the same target and notes.
 
 ### BR-008: Image Widths
 

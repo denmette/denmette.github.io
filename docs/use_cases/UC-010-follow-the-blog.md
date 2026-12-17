@@ -20,8 +20,8 @@
 1. Reader gives the Feed Reader the address of the site or of the feed.
 2. Feed Reader finds the feed through the link that every page names (BR-002).
 3. Feed Reader fetches the feed.
-4. System offers the feed of the blog: its title, its description, its address and the published posts, newest first
-   (BR-001, BR-003 to BR-005).
+4. System offers the feed of the blog, a valid RSS 2.0 document with its title, its description, its address and the
+   published posts, newest first (BR-001, BR-003 to BR-006).
 5. Feed Reader shows the posts the Reader has not seen yet.
 6. Reader opens a post, which leads to the post on the site (UC-002).
 
@@ -102,7 +102,7 @@ that reader; the visible link on each tag page remains available regardless.
 ### BR-003: Posts In The Feed
 
 The feed of the blog lists every published post, newest first by date; the feed of a tag lists the published posts
-with that tag, in the same order. A draft or a post dated in the future is in no feed until it goes live (UC-007 A1).
+with that tag, in the same order. A draft or a post dated in the future is in no feed until it goes live (UC-007 BR-014).
 Pages that are not posts, such as the tag pages or the page about the author, are in no feed.
 
 ### BR-004: One Item Per Post
@@ -110,15 +110,14 @@ Pages that are not posts, such as the tag pages or the page about the author, ar
 Each post is one item with its title, its canonical address as link, a permanent identity, its date as publication
 date, the titles of its tags as categories, its author, its cover image and its summary as description. The feed
 carries the summary, not the whole text: the Reader reads the post on the site, with its images, code and comments.
-The identity is the canonical address of the post: it never changes, because the address of a published post never
-changes (UC-007 BR-002, BR-005).
+The identity is the canonical address of the post, which stays as long as the post keeps its slug (UC-007 BR-002).
 
 ### BR-005: Feed Description
 
 The feed of the blog is called "Maarten's Blog", has the description of the site and links to the home page. The feed
 description also tells the reader that tags can be followed separately and points to the tag overview. The feed
-of a tag is called by the title of the tag followed by " | Maarten's Blog", has the description of the tag (the
-description of the site when the tag has none) and links to the tag page. Every feed declares its language as
+of a tag is called by the title of the tag followed by " | Maarten's Blog", has the description of the tag
+(UC-003 BR-002) and links to the tag page. Every feed declares its language as
 Dutch, names its own address, and is dated at the newest post it lists.
 
 ### BR-006: Valid Feed

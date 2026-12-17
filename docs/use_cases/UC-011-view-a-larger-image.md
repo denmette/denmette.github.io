@@ -6,15 +6,14 @@
 **Use Case Name:** View A Larger Image  
 **Primary Actor:** Reader  
 **Goal:** See an image of a post larger, or in full, without leaving the post  
-**Trigger:** Reader activates a link in the text of a post to a larger image of that post  
+**Trigger:** Reader activates a link in the text of a post to an image file  
 **Status:** Tested  
 **Scenarios:** [`UC-011-view-a-larger-image.feature`](../../src/test/resources/features/UC-011-view-a-larger-image.feature)  
 
 ## Preconditions
 
 - Reader is reading a published post (UC-002)
-- The post links, in its text, to an image file that belongs to the post, for example a full screenshot next to a
-  detail of it in a figure
+- The post links, in its text, to an image file, for example a full screenshot next to a detail of it in a figure
 
 ## Main Success Scenario
 
@@ -88,7 +87,7 @@ link. The pop-over is announced by that description.
 
 The pop-over is a modal dialog. Opening it moves the focus to its close button; Tab stays within the pop-over while it
 is open, and the post behind it does not scroll. Escape, the close button and a click next to the image close it, and
-the focus returns to the link that opened it. Everything stays within the security policy of the site (UC-006 BR-003).
+the focus returns to the link that opened it. Everything stays within the security policy of the site (NFR-003).
 
 ## Notes
 

@@ -37,7 +37,8 @@
 **Trigger:** The Search Engine asks for an address that does not exist (step 3)  
 **Flow:**
 
-1. System answers with the page for an unknown address, which asks not to be indexed (UC-008 A1).
+1. System answers that the address does not exist, with a page that says so, links to the home page and the tag
+   overview, and asks not to be indexed (BR-008).
 2. Use case ends.
 
 ## Postconditions
@@ -88,3 +89,9 @@ The preview of a post shows its cover; any other page shows the portrait of the 
 ### BR-007: Keywords
 
 A post offers its tags as keywords, and the home page the keywords of the site; other pages offer no keywords.
+
+### BR-008: Unknown Address
+
+Every address of the site that has no page is answered as not existing, for a Search Engine and a Reader alike, with
+the same page: it says the address does not exist, links to the home page and the tag overview, and asks not to be
+indexed.

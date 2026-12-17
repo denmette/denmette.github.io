@@ -23,19 +23,19 @@
 
 ## Alternative Flows
 
-### A1: Unknown Address
+### A1: Privacy Page First
 
-**Trigger:** Reader opens an address of the site that does not exist (step 1)  
+**Trigger:** Reader opens the privacy page from the menu instead of the page about the author (step 1)  
 **Flow:**
 
-1. System shows a page that says the address does not exist, with links to the home page and the tags.
+1. System shows what the site stores and measures, and why.
 2. Use case ends.
 
 ## Postconditions
 
 ### Success Postconditions
 
-- Reader knows who writes the blog
+- Reader knows who writes the blog and how the site treats the reader's data
 
 ### Failure Postconditions
 

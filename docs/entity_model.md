@@ -52,7 +52,7 @@ A subject Posts are about, with its title and description in `site/data/tags.yml
 |-------------|-----------------------------------------------|-----------|------------------|------------------|
 | key         | The key in the Front Matter and the address   | String    | 50               | Primary Key      |
 | title       | Title of the Tag page                         | String    | 100              | Not Null         |
-| description | Description of the Tag page and its Feed      | String    | 300              | Optional         |
+| description | Description of the Tag page and its Feed      | String    | 300              | Not Null         |
 
 #### Constraints
 
