@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="color-scheme" content="light dark">
 <title>{=page.headTitle}</title>
-{#let description=page.metaDescription keywords=page.keywords ogTitle=page.displayTitle ogDescription=page.ogDescription image=page.socialImage}
+{#let description=page.metaDescription keywords=page.keywords ogTitle=page.displayTitle image=page.socialImage}
 {#if description}<meta name="description" content="{=description}">{/if}
 <meta name="author" content="{=cdi:blog.author}">
 {#if keywords}<meta name="keywords" content="{=keywords}">{/if}
@@ -47,7 +47,8 @@
 <meta property="og:url" content="{=page.ogUrl}">
 <meta property="og:site_name" content="{=cdi:blog.title}">
 <meta property="og:title" content="{=ogTitle}">
-<meta property="og:description" content="{=ogDescription}">
+{! UC-005 BR-002: the preview for social media shows the same description as the page. !}
+<meta property="og:description" content="{=description}">
 <meta property="og:locale" content="{=cdi:blog.ogLocale}">
 {#if page.isPost}
 <meta property="og:type" content="article">
@@ -63,7 +64,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{=image}">
 <meta name="twitter:title" content="{=ogTitle}">
-<meta name="twitter:description" content="{=ogDescription}">
+<meta name="twitter:description" content="{=description}">
 {/let}
 <script type="application/ld+json">{=page.jsonLd}</script>
 {#include partials/theme-script /}

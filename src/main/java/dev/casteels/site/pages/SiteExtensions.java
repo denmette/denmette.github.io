@@ -79,6 +79,7 @@ final class SiteExtensions {
         for (Page page : site.pages()) {
             Paginator paginator = paginator(page);
             String path = page.url().path();
+            // UC-005 BR-005: only pages are in the sitemap, never a feed.
             boolean html = path.endsWith("/") || path.endsWith(".html");
             // UC-005 BR-004: a page that asks not to be indexed, and a later page, stay out.
             boolean excluded = Boolean.FALSE.equals(page.data().getValue("sitemap"))

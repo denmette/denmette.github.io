@@ -123,13 +123,6 @@ final class PageMetadata {
         return Posts.truncate(rawDescription(page), DESCRIPTION_CHARS);
     }
 
-    /** The Open Graph description, with a shorter site description on the home page. */
-    static String ogDescription(Page page) {
-        if (isHome(page)) {
-            return settings().description();
-        }
-        return rawDescription(page);
-    }
 
     /** The site's keywords on the home page, else the tags of a post; empty when there are none. */
     // UC-005 BR-007: a post offers its tags, the home page the site's keywords, others none.
