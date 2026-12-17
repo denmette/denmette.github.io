@@ -2,11 +2,11 @@
   "version": 1,
   "findings": [
     {
-      "fingerprint": "e1e9e9e02eca9debbc16b9ace1ae360d9c7ce7ed",
+      "fingerprint": "d9a4ca35285b4dad1a0696565e6f54717f6eda07",
       "code": "SPEC_CHANGED_AFTER_STATUS",
       "path": "use_cases/UC-001-browse-posts.md",
       "element": "UC-001",
-      "message": "UC-001 is Tested, but it changed after that status was set in 2bbf463 (Scenarios new); run the coverage audit again (state da691627)"
+      "message": "UC-001 is Tested, but it changed after that status was set in 2bbf463 (Scenarios new; BR-006); run the coverage audit again (state fce50b2f)"
     },
     {
       "fingerprint": "4036b02d97817c34ddd7f4018b9636c8362c1a07",
