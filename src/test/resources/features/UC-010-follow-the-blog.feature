@@ -28,6 +28,15 @@ Feature: UC-010 Follow The Blog
 
   Rule: BR-002 Feed discovery
 
+    Scenario: The general feed points to the available topic subscriptions
+      When the Feed Reader fetches "/index.xml"
+      Then the feed explains that topics can be followed separately
+      And the feed names exactly the feeds of topics with published posts as related feeds
+
+    Scenario: Readers can find topic subscriptions on the site
+      Given the Reader opens "/tags/"
+      Then the topic overview offers a visible RSS link for every topic with published posts
+
     Scenario Outline: Every page names the feed of the blog
       Given the Reader opens "<page>"
       When the Feed Reader looks for the feed the page names

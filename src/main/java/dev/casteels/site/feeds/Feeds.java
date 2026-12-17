@@ -5,6 +5,7 @@ import dev.casteels.site.posts.Posts;
 import dev.casteels.site.posts.Tags;
 
 import java.time.ZonedDateTime;
+import java.util.List;
 
 import io.quarkiverse.roq.frontmatter.runtime.model.Page;
 import io.quarkiverse.roq.frontmatter.runtime.model.Site;
@@ -29,7 +30,12 @@ public final class Feeds {
     static Feed blogFeed(Site site, String path) {
         Settings settings = Arc.container().select(Settings.class).get();
         String root = root(site);
-        return new Feed(settings.title(), settings.description(), root + "/", root + path, Posts.newestFirst(site));
+        Tags tags = Arc.container().select(Tags.class).get();
+        String description = settings.description()
+                + " Je kunt ook onderwerpen apart volgen via RSS. Kies een onderwerp op " + root + "/tags/.";
+        List<Feed.RelatedFeed> topics = Posts.tagKeysInUse(site).stream()
+                .map(tag -> new Feed.RelatedFeed(tags.of(tag).title(), root + tagFeedPath(tag))).toList();
+        return new Feed(settings.title(), description, root + "/", root + path, Posts.newestFirst(site), topics);
     }
 
     /** The feed of the published posts with a tag (UC-010 BR-001, BR-003, BR-005). */
@@ -39,7 +45,7 @@ public final class Feeds {
         String description = entry.description() == null ? settings.description() : entry.description();
         String root = root(site);
         return new Feed(entry.title() + " | " + settings.title(), description, root + "/tags/" + tag + "/",
-                root + tagFeedPath(tag), Posts.taggedWith(site, tag));
+                root + tagFeedPath(tag), Posts.taggedWith(site, tag), List.of());
     }
 
     /** The address of the feed of a tag, where Hugo served it too. */

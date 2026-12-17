@@ -18,6 +18,9 @@ paginate:
       {#if page.tagPageDescription}
         <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{=page.tagPageDescription}</p>
       {/if}
+      {#if page.tagFeedUrl}
+        <a class="inline-block text-sm text-moss underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss dark:text-mustard dark:focus-visible:outline-mustard" href="{=page.tagFeedUrl}" type="application/rss+xml">Volg {=page.displayTitle} via RSS</a>
+      {/if}
     </header>
     <div class="flex flex-col gap-6">
       {#for post in page.shownPosts}

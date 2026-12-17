@@ -8,6 +8,9 @@
     <description>{=feed.description}</description>
     <language>{=cdi:blog.locale}</language>
     <atom:link href="{=feed.self}" rel="self" type="application/rss+xml"/>
+{#for topic in feed.relatedFeeds}
+    <atom:link href="{=topic.url}" rel="related" type="application/rss+xml" title="{=topic.title}"/>
+{/for}
     <lastBuildDate>{=feed.date}</lastBuildDate>
 {#for post in feed.posts}
     <item>
