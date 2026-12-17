@@ -16,6 +16,11 @@ Feature: UC-002 Read Post
       And every published post shows the number of words of its text, and a reading time of those words divided by 213, rounded up
 
     @fixture-site
+    Scenario: BR-001: the reading time counts the words of the code of a closed example
+      Given the Reader opens the fixture post "2026-01-07-bijgewerkt"
+      Then the words shown count the words of the code of the closed example
+
+    @fixture-site
     Scenario: A post changed more than a day later shows both dates
       Given the Reader opens the fixture post "2026-01-07-bijgewerkt"
       Then the post shows that it was published on its date and updated on its last change date
@@ -66,11 +71,49 @@ Feature: UC-002 Read Post
       And every published post offers to share its address on LinkedIn, X and Bluesky
       And every link in the text of a post to another site opens in a new tab and is marked as such
 
-  Rule: BR-007 Typographic punctuation
+  Rule: BR-007 Typographic punctuation, literal code, lists, links and notes
 
     Scenario: Quotes in the text are typographic, code keeps what was written
       Then the quote "Agile is not a set of ceremonies." in the text of its post is shown with typographic quotes
       And the code "state_not: \"on\"" in the text of its post keeps its straight quotes
+
+    Scenario: Step 3, BR-007: the headings, lists, links and images written in a post are in its page
+      Then the headings, list items, links and images written in every published post are in its page
+
+    @fixture-site
+    Scenario: BR-007: code is shown as written, without its numbers, and never run
+      Given the Reader opens the fixture post "2026-01-07-bijgewerkt"
+      Then the numbers are not part of the JSON of the example
+      And no AsciiDoc markup is left in the page
+      And the script in the last code block is shown as code and never run
+
+  Rule: BR-011 Collapsible examples
+
+    @fixture-site
+    Scenario: Step 3, BR-011: a collapsible example starts closed, shows its title and has its numbered explanations below its code
+      Given the Reader opens the fixture post "2026-01-07-bijgewerkt"
+      Then the post has a closed example titled "Bekijk het JSON-LD-voorbeeld"
+      And the code of the example is in a block the keyboard can reach
+      And the example has the numbered explanations "(1)" and "(2)" below its code
+      And the explanations read "De gedeelde woordenschat." and "Dit beschrijft een persoon."
+
+    @fixture-site
+    Scenario: BR-011: a post without a collapsible example has no example control, and an ordinary code block is not collapsible
+      Given the Reader opens the fixture post "2026-01-01-een"
+      Then the post has no collapsible example and no empty example control
+
+    @fixture-site @browser
+    Scenario: BR-011: the example opens and closes with the keyboard and its code can be focused
+      Given the Reader opens the fixture post "2026-01-07-bijgewerkt" in a browser
+      When the Reader moves the focus to the example "Bekijk het JSON-LD-voorbeeld"
+      Then the example is closed
+      When the Reader presses "Enter"
+      Then the example is open
+      When the Reader presses "Enter"
+      Then the example is closed
+      When the Reader presses "Space"
+      Then the example is open
+      And the code of the example can take the focus
 
   Rule: BR-008 and BR-010 Image widths and descriptions
 
