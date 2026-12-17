@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Tag;
  */
 @Tag("built-site")
 @Tag("NFR-001")
+@Tag("NFR-003")
 @Tag("UC-002")
 @Tag("UC-004")
 @Tag("UC-005")

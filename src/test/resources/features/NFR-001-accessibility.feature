@@ -64,7 +64,6 @@ Feature: NFR-001 Accessibility
     Then the focus is on the skip link, which is visible
     When the Reader presses "Enter"
     Then the focus is on the main content
-    And the browser reports no violation of the security policy
 
     Examples:
       | page       |

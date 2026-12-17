@@ -1,5 +1,5 @@
 # The scenarios and rules of docs/use_cases/UC-006-give-analytics-consent.md.
-# @built-site runs in a browser on the finished site (target/roq/), under the security policy of the live site. Every
+# @built-site runs in a browser on the finished site (target/roq/), under the security policy of the live site (NFR-003). Every
 # request to Google is recorded and aborted: the scenarios see whether analytics would load, and nothing leaves the
 # machine.
 @UC-006
@@ -13,15 +13,13 @@ Feature: UC-006 Give Analytics Consent
     When the Reader opens "/" in a browser
     Then the cookie banner asks whether the visit may be measured
     And nothing of Google is requested
-    And the browser reports no violation of the security policy
 
   @built-site
-  Scenario: Steps 3 and 4, BR-002: accepting loads analytics within the security policy, and the choice is remembered
+  Scenario: Steps 3 and 4, BR-002: accepting loads analytics, and the choice is remembered
     When the Reader opens "/" in a browser
     And the Reader accepts all cookies
     Then Google Analytics loads
     And the cookie banner is not shown
-    And the browser reports no violation of the security policy
     When the Reader opens "/over-mij/" in a browser
     Then the cookie banner is not shown
 
@@ -44,7 +42,6 @@ Feature: UC-006 Give Analytics Consent
     When the Reader switches analytics off and saves
     Then the measuring cookie "_ga" is gone
     And after a moment, still nothing of Google is requested
-    And the browser reports no violation of the security policy
     When the Reader opens "/over-mij/" in a browser
     Then the cookie banner is not shown
     And the preferences remember that analytics is off
@@ -56,7 +53,3 @@ Feature: UC-006 Give Analytics Consent
     When the Reader opens "/" in a browser
     And the Reader accepts all cookies
     Then after a moment, still nothing of Google is requested
-
-  Scenario: BR-003 The security policy the site is served with is the one of the live site
-    When the security policy is assembled from its lists in infra/cloudfront.tf
-    Then it is the security policy of the live site, word for word

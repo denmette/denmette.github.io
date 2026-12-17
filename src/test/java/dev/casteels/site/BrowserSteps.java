@@ -346,6 +346,18 @@ public class BrowserSteps {
         assertThat(checked).as("results that are posts").isPositive();
     }
 
+    @Then("the result that leads to {string} shows its title and a summary of at most 240 characters, and no date and no tags")
+    public void resultWithoutDateAndTags(String path) {
+        page.locator("#search-results li").first().waitFor();
+        Locator result = page.locator("#search-results li").filter(new Locator.FilterOptions()
+                .setHas(page.locator("a[href='" + path + "']"))).first();
+        assertThat(result.locator("a").first().innerText().strip()).as(path).isNotBlank();
+        String summary = result.locator("p").last().innerText().strip();
+        assertThat(summary).as("%s: summary", path).isNotBlank();
+        assertThat(summary.length()).as("%s: summary length", path).isLessThanOrEqualTo(240);
+        assertThat(result.locator("div").count()).as("%s: date and tags", path).isZero();
+    }
+
     @Given("the word {string} is written in {string} and in no post")
     public void wordOnlyOnPage(String word, String file) throws Exception {
         assertThat(java.nio.file.Files.readString(REAL.content().resolve(file)).toLowerCase()).contains(word);

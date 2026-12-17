@@ -175,7 +175,7 @@
     }
   }
 
-  // UC-006 BR-003: the one script and the connections it makes stay within the security policy of the live site.
+  // NFR-003: the one script and the connections it makes stay within the security policy of the live site.
   function loadAnalytics() {
     if (window.__gtagLoaded) {
       return;
