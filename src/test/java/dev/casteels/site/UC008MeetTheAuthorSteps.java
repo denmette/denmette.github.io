@@ -48,21 +48,26 @@ public class UC008MeetTheAuthorSteps {
                 .isEqualTo(frontMatter(REAL, file).path("title").asText());
     }
 
-    @Then("the page explains the cookies")
-    public void cookies() {
-        assertThat(text(visit.html())).containsIgnoringCase("cookie");
+    /** What BR-002 names, in the words of the page's own source privacy/index.adoc. */
+    static final List<String> PRIVACY_STORED = List.of("thema", "keuze", "onthouden");
+    static final List<String> PRIVACY_MEASURING = List.of("Google Analytics", "toestemming", "anoniem", "populair");
+    static final List<String> PRIVACY_CHANGE = List.of("Cookievoorkeuren", "footer", "op elk moment");
+
+    @Then("the page names what the site keeps on the Reader's device: the colour theme and the choice about cookies")
+    public void privacyStored() {
+        assertThat(PRIVACY_STORED).allSatisfy(w -> assertThat(text(visit.html())).containsIgnoringCase(w));
     }
 
-    @Then("the page says what is stored, what is measured only with consent, and why")
-    public void privacyExplains() {
-        assertThat(PRIVACY_CONCEPTS).allSatisfy(concept -> assertThat(text(visit.html())).containsIgnoringCase(concept));
+    @Then("the page says that Google Analytics is loaded only after the Reader agreed, and what it measures")
+    public void privacyMeasuring() {
+        assertThat(PRIVACY_MEASURING).allSatisfy(w -> assertThat(text(visit.html())).containsIgnoringCase(w));
     }
 
-    /** What step 4 names (stores, measures, why), in the words of the page's own source privacy/index.adoc. */
-    static final List<String> PRIVACY_CONCEPTS = List.of("thema", "Google Analytics", "toestemming", "betere content");
-
-    @Then("the main content links the home page and the tag overview")
-    public void notFoundLinks() {
-        assertThat(first("<main[^>]*>(.*?)</main>", visit.html())).contains("href=\"/\"").contains("href=\"/tags/\"");
+    @Then("the page tells how to change the choice at any time through the cookie preferences in the footer")
+    public void privacyChange() {
+        assertThat(PRIVACY_CHANGE).allSatisfy(w -> assertThat(text(visit.html())).containsIgnoringCase(w));
     }
+
+    static final List<String> PRIVACY_CONCEPTS = java.util.stream.Stream
+            .of(PRIVACY_STORED, PRIVACY_MEASURING, PRIVACY_CHANGE).flatMap(List::stream).toList();
 }

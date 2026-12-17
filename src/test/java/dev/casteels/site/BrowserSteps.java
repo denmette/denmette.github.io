@@ -484,7 +484,7 @@ public class BrowserSteps {
         }
     }
 
-    @Then("the browser shows the privacy page saying what is stored, what is measured only with consent, and why")
+    @Then("the browser shows the privacy page saying what is stored, what is measured only with consent, and how to change the choice")
     public void showsPrivacy() {
         String text = page.locator("main").innerText().toLowerCase();
         for (String concept : UC008MeetTheAuthorSteps.PRIVACY_CONCEPTS) {
