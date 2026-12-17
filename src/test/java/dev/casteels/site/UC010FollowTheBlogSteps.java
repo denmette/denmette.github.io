@@ -63,28 +63,6 @@ public class UC010FollowTheBlogSteps {
         assertThat(named).containsEntry(title, address);
     }
 
-    @Then("the tag overview offers a visible RSS link for every tag with published posts")
-    public void visibleTopicSubscriptions() {
-        Matcher links = Pattern.compile("<a\\b[^>]*href=\"(/tags/[^\"]+/index.xml)\"[^>]*"
-                + "type=\"application/rss\\+xml\"[^>]*>(.*?)</a>", Pattern.DOTALL).matcher(visit.html());
-        Map<String, String> actual = new LinkedHashMap<>();
-        while (links.find()) {
-            actual.put(links.group(1), unescape(links.group(2)).strip());
-        }
-        Map<String, String> expected = new LinkedHashMap<>();
-        for (String tag : releasedTags(SiteSupport.REAL)) {
-            expected.put("/tags/" + tag + "/index.xml", "Volg " + tagTitle(tag) + " via RSS");
-            assertThat(get("/tags/" + tag + "/"))
-                    .contains("href=\"" + SITE + "/tags/" + tag + "/index.xml\" type=\"application/rss+xml\"");
-        }
-        assertThat(actual).containsExactlyInAnyOrderEntriesOf(expected);
-    }
-
-    @Then("the tag overview explains that each tag can be followed separately")
-    public void tagOverviewExplains() {
-        assertThat(text(visit.html())).contains("apart volgen via RSS");
-    }
-
     @Then("every tag page of a published post offers a visible link to its own feed")
     public void everyTagPageLinksOwnFeed() {
         for (String tag : releasedTags(SiteSupport.REAL)) {
@@ -433,5 +411,12 @@ public class UC010FollowTheBlogSteps {
             }
         }
         return values;
+    }
+
+    @Then("the page links to no feed other than the feed of the blog in its footer")
+    public void noFeedLinksButFooter() {
+        String html = visit.html();
+        List<String> feeds = all("<a\\b[^>]*href=\"([^\"]*\\.xml)\"", html.replaceAll("(?s)<footer\\b.*?</footer>", ""));
+        assertThat(feeds).as("%s: feed links outside the footer", visit.path()).isEmpty();
     }
 }

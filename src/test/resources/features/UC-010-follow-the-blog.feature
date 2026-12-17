@@ -33,10 +33,9 @@ Feature: UC-010 Follow The Blog
       Then the feed explains that tags can be followed separately
       And the feed names exactly the feeds of tags with published posts as related feeds
 
-    Scenario: Readers can find tag subscriptions on the site
+    Scenario: The tag overview offers no feed links
       Given the Reader opens "/tags/"
-      Then the tag overview offers a visible RSS link for every tag with published posts
-      And the tag overview explains that each tag can be followed separately
+      Then the page links to no feed other than the feed of the blog in its footer
 
     Scenario: Every tag of a published post has a tag page with a visible link to its own feed
       Then every tag page of a published post offers a visible link to its own feed
