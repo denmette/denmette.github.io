@@ -62,7 +62,8 @@ key) with " - Pagina " and its number, followed by " | Maarten's Blog".
 ### BR-002: Description
 
 The description is the description of the page, else its summary. A page with neither shows the description of the
-site; the home page shows the long description of the site. A description is at most 220 characters.
+site; the home page shows the long description of the site. A description is at most 220 characters, and the
+preview for social media shows the same description.
 
 ### BR-003: Structured Description
 
