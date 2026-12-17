@@ -64,8 +64,9 @@
 
 ### BR-001: One Authoring Format
 
-All posts and ordinary text pages under site/content use .adoc, including drafts and future content. Markdown content
-is rejected, even when it is nested outside a post bundle. HTML pages that compose dynamic lists, search results or
+All posts and ordinary text pages under site/content use .adoc, including drafts and future content. Content in any
+other text format is rejected: Markdown (.md, .markdown, .mdown, .mkd), reStructuredText (.rst), and AsciiDoc under another file
+extension (.asciidoc, .asc), even when it is nested outside a post bundle. HTML pages that compose dynamic lists, search results or
 other site output remain templates. Repository documentation, use case specifications and agent instructions are
 outside this rule. A post bundle has one index.adoc and its assets.
 
