@@ -13,7 +13,6 @@
 ## Preconditions
 
 - Reader is reading a published post (UC-002)
-- The post links, in its text, to an image file, for example a full screenshot next to a detail of it in a figure
 
 ## Main Success Scenario
 
@@ -44,12 +43,13 @@
 2. Reader returns to the post with the back button.
 3. Use case ends.
 
-### A3: Image Of Another Site
+### A3: Image Outside The Post
 
-**Trigger:** The link points to an image on another site (step 1)  
+**Trigger:** The link points to an image that is not in the post's own folder, such as one on another site (step 1)  
 **Flow:**
 
-1. The link is an ordinary link to another site and opens in a new tab (UC-002 BR-006); System opens no pop-over.
+1. The link stays an ordinary link, and a link to another site opens in a new tab (UC-002 BR-006); System opens no
+   pop-over.
 2. Use case ends.
 
 ## Postconditions
