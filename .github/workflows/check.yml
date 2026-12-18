@@ -42,7 +42,7 @@ jobs:
           PREVIOUS_SITEMAP: target/live-sitemap.xml
         run: bash scripts/submit-indexnow.sh
 
-  # UC-007 A12: the prose of the changed posts is reviewed on every proposal, as advice only: its remarks never stop
+  # UC-007 A12: the prose of every post is reviewed on every proposal, as advice only: its remarks never stop
   # the check, and no job waits for it.
   prose:
     name: Blog prose (Vale, advisory)
