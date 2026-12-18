@@ -15,3 +15,7 @@ images: ["cover.webp"]
 ---
 
 De vierde post.
+
+image::vector.svg["Een groene rechthoek als vectorafbeelding"]
+
+image::kader.svg["Een kader als vectorafbeelding"]

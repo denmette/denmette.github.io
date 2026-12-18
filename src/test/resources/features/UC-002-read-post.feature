@@ -124,6 +124,16 @@ Feature: UC-002 Read Post
       And every published post serves its cover as WebP
 
     @fixture-site
+    Scenario: BR-008 A vector image is offered as it is, in one width, and states the size written in it
+      Given the Reader opens the fixture post "2026-01-04-vier"
+      Then the image "vector.svg" in the text states the size 300 by 150 and offers no resized widths
+      And the image "kader.svg" in the text states the size 120 by 80 and offers no resized widths
+      And the address of the image "vector.svg" serves the vector image itself
+
+    Scenario: BR-008 Every vector image of a post, a draft included, has a size the site reads as it is written in it
+      Then every vector image written in a post has the size written in it
+
+    @fixture-site
     Scenario: BR-010 An image in the text without a description takes the title of the post
       Given the Reader opens the fixture post "2025-12-31-met-afbeelding"
       Then the image "cover.webp" in the text has the description "Met afbeelding"

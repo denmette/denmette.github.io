@@ -267,6 +267,51 @@ public class UC002ReadPostSteps {
         assertThat(alts).contains(description);
     }
 
+    @Then("the image {string} in the text states the size {int} by {int} and offers no resized widths")
+    public void vectorImage(String file, int width, int height) {
+        String img = first("(<img\\b[^>]*src=\"[^\"]*" + java.util.regex.Pattern.quote(file) + "\"[^>]*>)",
+                prose(visit.html()));
+        assertThat(img).contains("width=\"" + width + "\"").contains("height=\"" + height + "\"")
+                .doesNotContain("srcset=");
+    }
+
+    @Then("the address of the image {string} serves the vector image itself")
+    public void vectorImageServed(String file) {
+        when().get(visit.path() + file).then().statusCode(200).contentType(org.hamcrest.Matchers.containsString("svg"));
+        when().get(visit.path() + file.replace(".svg", "-320w.svg")).then().statusCode(404);
+    }
+
+    @Then("every vector image written in a post has the size written in it")
+    public void everyVectorImage() throws Exception {
+        List<java.nio.file.Path> vectors = new ArrayList<>();
+        for (Root root : List.of(REAL, FIXTURE)) {
+            try (var files = java.nio.file.Files.walk(root.content().resolve("posts"))) {
+                files.filter(f -> f.toString().endsWith(".svg")).forEach(vectors::add);
+            }
+        }
+        assertThat(vectors).as("vector images in posts").isNotEmpty();
+        for (java.nio.file.Path file : vectors) {
+            // The oracle: width and height as written, else the viewBox, read with an XML parser.
+            var factory = javax.xml.parsers.DocumentBuilderFactory.newInstance();
+            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+            org.w3c.dom.Element svg = factory.newDocumentBuilder().parse(file.toFile()).getDocumentElement();
+            int[] written = writtenSize(svg);
+            var size = dev.casteels.site.images.Pictures.svgSize(file);
+            assertThat(size).as(file.toString()).isNotNull();
+            assertThat(new int[] {size.width(), size.height()}).as(file.toString()).containsExactly(written);
+        }
+    }
+
+    private static int[] writtenSize(org.w3c.dom.Element svg) {
+        String width = svg.getAttribute("width").replace("px", "").strip();
+        String height = svg.getAttribute("height").replace("px", "").strip();
+        if (!width.isEmpty() && !height.isEmpty()) {
+            return new int[] {(int) Math.round(Double.parseDouble(width)), (int) Math.round(Double.parseDouble(height))};
+        }
+        String[] box = svg.getAttribute("viewBox").strip().split("[\\s,]+");
+        return new int[] {(int) Math.round(Double.parseDouble(box[2])), (int) Math.round(Double.parseDouble(box[3]))};
+    }
+
     @Then("the cover of the post is hidden from screen readers")
     public void decorativeCover() {
         String img = first("(<img\\b[^>]*>)", first("<article[^>]*>(.*?)</article>", visit.html()));

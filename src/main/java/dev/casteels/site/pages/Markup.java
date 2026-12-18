@@ -173,14 +173,17 @@ final class Markup {
         return afterSpace && !Character.isWhitespace(next);
     }
 
-    /** An accessible {@code <img>} with responsive sources when available. */
+    /** An accessible {@code <img>} with responsive sources when available, and its size when known (UC-002 BR-008). */
     static String img(Pictures.Picture picture, String src, String alt, String cssClass, String sizes,
             String loading, String fetchPriority) {
         StringBuilder img = new StringBuilder("<img src=\"").append(escape(src)).append('"');
         if (picture != null && picture.responsive()) {
             img.append(" srcset=\"").append(escape(picture.srcset())).append('"')
-                    .append(" sizes=\"").append(escape(sizes)).append('"')
-                    .append(" width=\"").append(picture.width()).append('"')
+                    .append(" sizes=\"").append(escape(sizes)).append('"');
+        }
+        // UC-002 BR-008: every image states its size; a vector image has the size written in it and no srcset
+        if (picture != null && picture.width() != null) {
+            img.append(" width=\"").append(picture.width()).append('"')
                     .append(" height=\"").append(picture.height()).append('"');
         }
         img.append(" alt=\"").append(alt).append('"');

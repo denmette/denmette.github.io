@@ -31,7 +31,6 @@ public final class Posts {
     private static final int RELATED = 2;
     /** Reading speed: words per minute, rounded up (UC-002 BR-001). */
     private static final int WORDS_PER_MINUTE = 213;
-    /** An automatic summary contains at most the first seventy words. */
 
     private static final Locale DUTCH = Locale.forLanguageTag("nl-BE");
     private static final Pattern BLOCK_TAGS = Pattern.compile(
