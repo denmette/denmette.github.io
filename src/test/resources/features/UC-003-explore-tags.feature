@@ -7,11 +7,20 @@ Feature: UC-003 Explore Tags
   I want to see the posts about a subject
   So that I read more about what interests me
 
-  Scenario: Step 2, BR-002, BR-003: the overview lists every tag of a published post, alphabetically
+  Scenario: Step 2, BR-002, UC-007 BR-014: the overview lists every tag of a published post, alphabetically
     Given at least one post is published
     And the Reader opens "/tags/"
     Then the overview lists every tag of a published post, in alphabetical order
     And every tag in the overview shows its title, its description and its number of published posts
+
+  @built-site
+  Scenario: Steps 1 to 5 in a browser: from the tag overview to a tag page and a post
+    When the Reader opens "/tags/" in a browser
+    And the Reader accepts only the necessary cookies
+    And the Reader picks the tag "homelab" in the overview
+    Then the browser shows the tag page of "homelab" with its title and its posts, newest first
+    When the Reader opens the first post of the list
+    Then the browser shows the post that was picked
 
   Scenario: Step 4, BR-001: a tag page shows the tag and its posts, newest first
     Then every tag page shows the title and the description of its tag

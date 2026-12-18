@@ -64,9 +64,14 @@ public class UC001BrowsePostsSteps {
     }
 
     @Then("the first card is the newest post, with its tags as labels and not as links")
-    public void featuredCard() {
+    public void newestCard() {
         assertThat(first(CARD, visit.html())).contains("href=\"" + released().getFirst().path() + "\"")
                 .doesNotContain("href=\"/tags/");
+    }
+
+    @Then("the first card shows its tags as links")
+    public void firstCardLinks() {
+        assertThat(all(CARD, visit.html()).getFirst()).contains("href=\"/tags/");
     }
 
     @Then("the second card shows its tags as links")
@@ -74,51 +79,22 @@ public class UC001BrowsePostsSteps {
         assertThat(all(CARD, visit.html()).get(1)).contains("href=\"/tags/");
     }
 
-    @Then("every card shows the title, the date in Dutch, the summary and the tag titles of its post")
+    @Then("every card shows the cover, the title, the date in Dutch, the summary and the tag titles of its post")
     public void cardContents() {
         List<Post> posts = released();
         List<String> cards = all(CARD, visit.html());
         for (int i = 0; i < cards.size(); i++) {
             Post post = posts.get(i);
             String text = text(cards.get(i));
+            String cover = post.path() + post.data().path("cover").path("image").asText();
+            assertThat(first("(<img\\b[^>]*>)", cards.get(i))).as(post.folder() + " cover")
+                    .contains("src=\"" + cover + "\"")
+                    .contains("alt=\"" + escape(post.data().path("cover").path("alt").asText()) + "\"");
             assertThat(text).as(post.folder()).contains(post.title()).contains(dutchDate(post.date()));
             assertThat(text).as(post.folder()).contains(post.text("summary").strip());
             for (String tag : post.tags()) {
                 assertThat(text).as(post.folder()).contains(tags(REAL).path(tag).path("title").asText());
             }
-        }
-    }
-
-    @Then("the released content has a draft or a post dated in the future")
-    public void hasUnreleased() {
-        assertThat(unreleased(REAL)).isNotEmpty();
-    }
-
-    @Then("no draft and no post dated in the future is served, listed or in the sitemap")
-    public void unreleasedNowhere() {
-        String sitemap = get("/sitemap.xml");
-        for (Post post : unreleased(REAL)) {
-            when().get(post.path()).then().statusCode(404);
-            assertThat(sitemap).doesNotContain(post.path());
-            assertThat(get("/index.xml")).doesNotContain(post.path());
-            for (int n = 1; n <= pages(); n++) {
-                assertThat(get(page("/", n))).doesNotContain(post.path());
-            }
-        }
-    }
-
-    @Then("the fixture site has {int} published posts")
-    public void fixturePosts(int count) {
-        assertThat(released(FIXTURE)).hasSize(count);
-    }
-
-    @Then("the fixture posts {string} and {string} are not served, not listed and not in the sitemap")
-    public void fixtureUnreleased(String draft, String future) {
-        String sitemap = get("/sitemap.xml");
-        for (Post post : List.of(SiteSteps.fixturePost(draft), SiteSteps.fixturePost(future))) {
-            when().get(post.path()).then().statusCode(404);
-            assertThat(get("/") + get("/page/2/")).doesNotContain(post.path());
-            assertThat(sitemap).doesNotContain(post.path());
         }
     }
 
@@ -195,58 +171,11 @@ public class UC001BrowsePostsSteps {
         }
     }
 
-    @Then("every tag page of five published posts or fewer shows no page navigation")
-    public void smallTagsNoNavigation() {
-        List<String> small = releasedTags(REAL).stream().filter(t -> taggedWith(REAL, t).size() <= 5).toList();
-        assertThat(small).as("a tag with five posts or fewer").isNotEmpty();
-        for (String tag : small) {
-            assertThat(get("/tags/" + tag + "/")).as(tag).doesNotContain("aria-label=\"Paginering\"");
-        }
-    }
-
-    @Then("every tag page of more than five published posts shows five per page, newest first")
-    public void bigTagsFivePerPage() {
-        List<String> big = releasedTags(REAL).stream().filter(t -> taggedWith(REAL, t).size() > 5).toList();
-        assertThat(big).as("a tag with more than five posts").isNotEmpty();
-        for (String tag : big) {
-            List<String> expected = taggedWith(REAL, tag).stream().map(Post::path).toList();
-            List<String> shown = new ArrayList<>();
-            for (int n = 1; n <= (expected.size() + 4) / 5; n++) {
-                List<String> cards = cardLinks(get(page("/tags/" + tag + "/", n)));
-                assertThat(cards).as("%s page %d", tag, n).hasSize(Math.min(5, expected.size() - shown.size()));
-                shown.addAll(cards);
-            }
-            assertThat(shown).as(tag).isEqualTo(expected);
-        }
+    private static String escape(String text) {
+        return text.replace("&", "&amp;").replace("\"", "&quot;");
     }
 
     private static String navigation(String list, int n) {
         return first("(<nav aria-label=\"Paginering\".*?</nav>)", get(page(list, n)));
-    }
-
-    @Then("the first link of the page skips to the main content")
-    public void skipLinkFirst() {
-        assertThat(first("(<a\\b[^>]*>)", body())).as(visit.path()).contains("href=\"#main\"");
-    }
-
-    @Then("the page has a header, the main menu, the main content and a footer")
-    public void landmarks() {
-        assertThat(body()).as(visit.path()).contains("<header").contains("<main id=\"main\"").contains("<footer")
-                .contains("aria-label=\"Hoofdnavigatie\"");
-    }
-
-    @Then("the page has exactly one first-level heading")
-    public void oneHeading() {
-        assertThat(allMatches(body(), "<h1\\b")).as(visit.path()).hasSize(1);
-    }
-
-    @Then("the main menu marks {string} as the current page")
-    public void menuMarks(String path) {
-        String menu = first("(<nav aria-label=\"Hoofdnavigatie\".*?</nav>)", visit.html());
-        assertThat(first("<a[^>]*href=\"([^\"]+)\"[^>]*aria-current=\"page\"", menu)).isEqualTo(path);
-    }
-
-    private String body() {
-        return first("<body[^>]*>(.*)</body>", visit.html());
     }
 }

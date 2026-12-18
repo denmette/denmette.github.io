@@ -27,7 +27,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * The steps of the scenarios tagged {@code @built-site}: the finished site of target/roq/ in a headless Chromium, as
  * CloudFront serves it and under the security policy of the live site (see {@link BuiltSiteServer}). Requests to other
- * hosts are recorded and aborted, or answered by a stand-in, so nothing leaves the machine. Used by UC-001 (keyboard),
+ * hosts are recorded and aborted, or answered by a stand-in, so nothing leaves the machine. Used by UC-001 (keyboard, the list), UC-003 (tags),
  * UC-002 (comments), UC-004 (search), UC-006 (analytics consent), and by UC-011 (the pop-over of a larger image) with
  * {@code @browser} on the fixture site, under the same security policy.
  */
@@ -450,6 +450,74 @@ public class BrowserSteps {
         Locator pre = page.locator("details pre").first();
         pre.focus();
         assertThat(pre.evaluate("p => document.activeElement === p")).isEqualTo(true);
+    }
+
+    // ------------------------------------------------------------------ UC-001 and UC-003 the lists
+
+    private String openedTitle;
+
+    @Then("the browser shows {int} post cards, newest first, each with a cover, a title and a date")
+    public void showsCards(int count) {
+        List<Post> posts = released();
+        Locator cards = page.locator("main article");
+        assertThat(cards.count()).isEqualTo(count);
+        for (int i = 0; i < count; i++) {
+            Locator card = cards.nth(i);
+            assertThat(card.locator("h2").innerText().strip()).isEqualTo(posts.get(i).title());
+            assertThat(card.locator("img").getAttribute("src")).startsWith(posts.get(i).path());
+            assertThat(card.locator("p").first().innerText().strip()).contains(dutchDate(posts.get(i).date()));
+        }
+    }
+
+    @When("the Reader goes to the next page of the list")
+    public void nextPage() {
+        page.locator("nav[aria-label='Paginering'] a[rel=next]").click();
+        page.waitForLoadState(LoadState.NETWORKIDLE);
+    }
+
+    @Then("the browser shows page {int} of the list as the current page, with the posts {int} to {int}")
+    public void showsPageOfList(int number, int from, int to) {
+        assertThat(page.url()).endsWith("/page/" + number + "/");
+        assertThat(page.locator("nav[aria-label='Paginering'] [aria-current=page]").innerText().strip())
+                .isEqualTo(String.valueOf(number));
+        List<Post> posts = released().subList(from - 1, Math.min(to, released().size()));
+        Locator cards = page.locator("main article");
+        assertThat(cards.count()).isEqualTo(posts.size());
+        for (int i = 0; i < posts.size(); i++) {
+            assertThat(cards.nth(i).locator("h2").innerText().strip()).isEqualTo(posts.get(i).title());
+        }
+    }
+
+    @When("the Reader opens the first post of the list")
+    public void opensFirstPostOfList() {
+        Locator link = page.locator("main article h2 a").first();
+        openedTitle = link.innerText().strip();
+        link.click();
+        page.waitForLoadState(LoadState.NETWORKIDLE);
+    }
+
+    @Then("the browser shows the post that was picked")
+    public void showsPickedPost() {
+        assertThat(page.locator("article h1").innerText().strip()).isEqualTo(openedTitle);
+        assertThat(page.locator("article .prose").innerText().split("\\s+").length).isGreaterThan(50);
+    }
+
+    @When("the Reader picks the tag {string} in the overview")
+    public void picksTag(String key) {
+        page.locator("main a[href='/tags/" + key + "/']").click();
+        page.waitForLoadState(LoadState.NETWORKIDLE);
+    }
+
+    @Then("the browser shows the tag page of {string} with its title and its posts, newest first")
+    public void showsTagPage(String key) {
+        assertThat(page.url()).endsWith("/tags/" + key + "/");
+        assertThat(page.locator("main h1").innerText().strip()).isEqualTo(tags(REAL).path(key).path("title").asText());
+        List<Post> posts = taggedWith(REAL, key);
+        Locator cards = page.locator("main article");
+        assertThat(cards.count()).isEqualTo(Math.min(5, posts.size()));
+        for (int i = 0; i < cards.count(); i++) {
+            assertThat(cards.nth(i).locator("h2").innerText().strip()).isEqualTo(posts.get(i).title());
+        }
     }
 
     // ------------------------------------------------------------------ UC-008 the author and the privacy page

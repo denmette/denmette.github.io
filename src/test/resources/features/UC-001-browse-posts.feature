@@ -12,6 +12,16 @@ Feature: UC-001 Browse Posts
     Then the list shows every published post, newest first, at most five per page
     And the page after the last page of the list does not exist
 
+  @built-site
+  Scenario: Steps 1 to 6 in a browser: from the home page to the second page and a post
+    When the Reader opens "/" in a browser
+    And the Reader accepts only the necessary cookies
+    Then the browser shows 5 post cards, newest first, each with a cover, a title and a date
+    When the Reader goes to the next page of the list
+    Then the browser shows page 2 of the list as the current page, with the posts 6 to 10
+    When the Reader opens the first post of the list
+    Then the browser shows the post that was picked
+
   Scenario: A1 Post overview: the same list as the home page
     When the Reader pages through the list at "/posts/"
     Then the list shows every published post, newest first, at most five per page
@@ -27,18 +37,25 @@ Feature: UC-001 Browse Posts
     And "/posts/" does not show the introduction
     And "/page/2/" does not show the introduction
 
-  Rule: BR-001 Five posts per page, the newest one larger
+  Rule: BR-001 Five posts per page, the tags of the newest post as labels
 
-    Scenario: The newest post is featured, with its tags as labels
+    Scenario: On the first page the newest post shows its tags as labels, the others as links
       Given the Reader opens "/"
       Then the first card is the newest post, with its tags as labels and not as links
       And the second card shows its tags as links
+
+    Scenario: The post overview does the same on its first page, and a later page shows every tag as a link
+      Given the Reader opens "/posts/"
+      Then the first card is the newest post, with its tags as labels and not as links
+      And the second card shows its tags as links
+      When the Reader opens "/page/2/"
+      Then the first card shows its tags as links
 
   Rule: BR-002 and BR-003 Dates in Dutch and the summary of the post
 
     Scenario: A card shows the title, the date in Dutch, the summary and the tags of its post
       Given the Reader opens "/"
-      Then every card shows the title, the date in Dutch, the summary and the tag titles of its post
+      Then every card shows the cover, the title, the date in Dutch, the summary and the tag titles of its post
 
   Rule: BR-004 Page navigation
 

@@ -6,9 +6,11 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import jakarta.inject.Inject;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static dev.casteels.site.SiteSupport.*;
+import static dev.casteels.site.UC001BrowsePostsSteps.page;
 import static io.restassured.RestAssured.when;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -130,5 +132,30 @@ public class UC003ExploreTagsSteps {
     @Then("the page is titled {string}")
     public void titled(String title) {
         assertThat(text(first("<h1[^>]*>(.*?)</h1>", visit.html()))).isEqualTo(title);
+    }
+
+    @Then("every tag page of five published posts or fewer shows no page navigation")
+    public void smallTagsNoNavigation() {
+        List<String> small = releasedTags(REAL).stream().filter(t -> taggedWith(REAL, t).size() <= 5).toList();
+        assertThat(small).as("a tag with five posts or fewer").isNotEmpty();
+        for (String tag : small) {
+            assertThat(get("/tags/" + tag + "/")).as(tag).doesNotContain("aria-label=\"Paginering\"");
+        }
+    }
+
+    @Then("every tag page of more than five published posts shows five per page, newest first")
+    public void bigTagsFivePerPage() {
+        List<String> big = releasedTags(REAL).stream().filter(t -> taggedWith(REAL, t).size() > 5).toList();
+        assertThat(big).as("a tag with more than five posts").isNotEmpty();
+        for (String tag : big) {
+            List<String> expected = taggedWith(REAL, tag).stream().map(Post::path).toList();
+            List<String> shown = new ArrayList<>();
+            for (int n = 1; n <= (expected.size() + 4) / 5; n++) {
+                List<String> cards = cardLinks(get(page("/tags/" + tag + "/", n)));
+                assertThat(cards).as("%s page %d", tag, n).hasSize(Math.min(5, expected.size() - shown.size()));
+                shown.addAll(cards);
+            }
+            assertThat(shown).as(tag).isEqualTo(expected);
+        }
     }
 }
