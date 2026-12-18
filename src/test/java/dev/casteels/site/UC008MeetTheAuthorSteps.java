@@ -49,9 +49,10 @@ public class UC008MeetTheAuthorSteps {
     }
 
     /** What BR-002 names, in the words of the page's own source privacy/index.adoc. */
-    static final List<String> PRIVACY_STORED = List.of("thema", "keuze", "onthouden");
-    static final List<String> PRIVACY_MEASURING = List.of("Google Analytics", "toestemming", "anoniem", "populair");
-    static final List<String> PRIVACY_CHANGE = List.of("Cookievoorkeuren", "footer", "op elk moment");
+    static final List<String> PRIVACY_STORED = List.of("je gekozen thema", "je keuze over cookies", "onthouden");
+    static final List<String> PRIVACY_MEASURING = List.of("Alleen als jij toestemming geeft", "Google Analytics", "Zonder toestemming wordt er niets geladen",
+            "anoniem", "populair");
+    static final List<String> PRIVACY_CHANGE = List.of("Cookievoorkeuren", "in de footer", "op elk moment");
 
     @Then("the page names what the site keeps on the Reader's device: the colour theme and the choice about cookies")
     public void privacyStored() {
