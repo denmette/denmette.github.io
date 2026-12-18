@@ -75,12 +75,21 @@ public class UC011ViewALargerImageSteps {
         assertThat(actual).isEqualTo(expected);
     }
 
+    // UC-011 A3: a link to an image outside the post's folder stays an ordinary link; one to another site opens in a new tab.
     @Then("the link {string} is an ordinary link that opens in a new tab")
     public void ordinaryLink(String text) {
         Element link = Jsoup.parse(visit.html()).select("main a").stream().filter(a -> a.text().equals(text))
                 .findFirst().orElseThrow(() -> new AssertionError("no link " + text));
         assertThat(link.hasAttr("data-image-viewer")).isFalse();
         assertThat(link.attr("target")).isEqualTo("_blank");
+    }
+
+    @Then("the link {string} is an ordinary link without the pop-over")
+    public void noViewer(String text) {
+        Element link = Jsoup.parse(visit.html()).select("main a").stream().filter(a -> a.text().equals(text))
+                .findFirst().orElseThrow(() -> new AssertionError("no link " + text));
+        assertThat(link.hasAttr("data-image-viewer")).isFalse();
+        assertThat(link.hasAttr("data-image-alt")).isFalse();
     }
 
     @Then("the page loads the script of the pop-over")

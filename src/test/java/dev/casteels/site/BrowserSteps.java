@@ -27,7 +27,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * The steps of the scenarios tagged {@code @built-site}: the finished site of target/roq/ in a headless Chromium, as
  * CloudFront serves it and under the security policy of the live site (see {@link BuiltSiteServer}). Requests to other
- * hosts are recorded and aborted, or answered by a stand-in, so nothing leaves the machine. Used by UC-001 (keyboard),
+ * hosts are recorded and aborted, or answered by a stand-in, so nothing leaves the machine. Used by UC-001 (keyboard, the list), UC-003 (tags),
  * UC-002 (comments), UC-004 (search), UC-006 (analytics consent), and by UC-011 (the pop-over of a larger image) with
  * {@code @browser} on the fixture site, under the same security policy.
  */
@@ -142,11 +142,77 @@ public class BrowserSteps {
         page.waitForLoadState(LoadState.NETWORKIDLE);
     }
 
+    private final List<String> pageErrors = new CopyOnWriteArrayList<>();
+
+    @When("the Reader opens the newest post in a browser while the Comment Service does not answer")
+    public void opensNewestPostWithoutComments() {
+        // Every request to another host is aborted unless a stand-in answers it: utteranc.es is not reachable.
+        page = visit().newPage();
+        page.onPageError(pageErrors::add);
+        page.navigate(site.url(released().getFirst().path()));
+        page.waitForLoadState(LoadState.NETWORKIDLE);
+        assertThat(outside).as("the page asked for the comments").contains("https://utteranc.es/client.js");
+    }
+
+    @Then("the browser shows the title and the text of that post")
+    public void showsNewestPost() {
+        assertThat(page.locator("article h1").innerText().strip()).isEqualTo(released().getFirst().title());
+        assertThat(page.locator("article .prose").innerText().split("\\s+").length).isGreaterThan(50);
+    }
+
+    @Then("the browser shows no comment frame")
+    public void noCommentFrame() {
+        assertThat(page.locator("iframe.utterances-frame").count()).isZero();
+        assertThat(page.locator("#utterances-container").locator("iframe").count()).isZero();
+    }
+
+    @Then("the page reported no error")
+    public void noPageError() {
+        assertThat(pageErrors).isEmpty();
+    }
+
     @When("the Reader opens {string} in a browser")
     public void opens(String path) {
         page = visit().newPage();
         page.navigate(site.url(path));
         page.waitForLoadState(LoadState.NETWORKIDLE);
+    }
+
+    // ------------------------------------------------------------------ UC-010 the footer link to the feed
+
+    private String footerHref;
+    private java.net.http.HttpResponse<String> feedAnswer;
+
+    @When("the Reader follows the footer link {string}")
+    public void readsFooterLink(String text) {
+        footerHref = page.locator("footer a").filter(new Locator.FilterOptions().setHasText(text)).first()
+                .getAttribute("href");
+        assertThat(footerHref).isNotBlank();
+    }
+
+    @When("the Feed Reader asks the generated site for the address of that link")
+    public void asksSiteForFooterLink() throws java.io.IOException, InterruptedException {
+        String path = footerHref.replaceFirst("^https://casteels\\.dev", "");
+        try (java.net.http.HttpClient client = java.net.http.HttpClient.newHttpClient()) {
+            feedAnswer = client.send(java.net.http.HttpRequest.newBuilder(URI.create(site.url(path))).build(),
+                    java.net.http.HttpResponse.BodyHandlers.ofString());
+        }
+    }
+
+    @Then("the generated site answers with status {int}")
+    public void generatedStatus(int status) {
+        assertThat(feedAnswer.statusCode()).isEqualTo(status);
+    }
+
+    @Then("the answer is an RSS 2.0 feed called {string}")
+    public void answerIsFeedCalled(String title) throws Exception {
+        javax.xml.parsers.DocumentBuilderFactory factory = javax.xml.parsers.DocumentBuilderFactory.newInstance();
+        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        org.w3c.dom.Element rss = factory.newDocumentBuilder()
+                .parse(new org.xml.sax.InputSource(new java.io.StringReader(feedAnswer.body()))).getDocumentElement();
+        assertThat(rss.getTagName()).isEqualTo("rss");
+        assertThat(rss.getAttribute("version")).isEqualTo("2.0");
+        assertThat(rss.getElementsByTagName("title").item(0).getTextContent().strip()).isEqualTo(title);
     }
 
     @When("the Reader presses {string}")
@@ -252,6 +318,104 @@ public class BrowserSteps {
         assertThat(page.locator("#search-results li").count()).isZero();
     }
 
+    @Then("every result shows the title, the date in Dutch, the tags and a summary of at most 240 characters of the post it leads to")
+    public void resultsShowDetails() {
+        Locator results = page.locator("#search-results li");
+        results.first().waitFor();
+        int checked = 0;
+        for (Locator result : results.all()) {
+            String href = result.locator("a").first().getAttribute("href");
+            var post = released().stream().filter(p -> p.path().equals(href)).findFirst();
+            if (post.isEmpty()) {
+                continue; // a page that is not a post has no tags or date to compare with
+            }
+            String shown = result.innerText();
+            assertThat(result.locator("a").first().innerText().strip()).as(href).isEqualTo(post.get().title());
+            assertThat(shown).as(href).contains(dutchDate(post.get().date()));
+            for (String tag : post.get().tags()) {
+                assertThat(shown).as("%s: tag", href).contains(tag);
+            }
+            String summary = result.locator("p").last().innerText().strip();
+            String description = post.get().text("description").strip();
+            assertThat(summary.length()).as("%s: summary length", href).isLessThanOrEqualTo(240);
+            if (description.length() <= 240) {
+                assertThat(summary).as(href).isEqualTo(description);
+            }
+            checked++;
+        }
+        assertThat(checked).as("results that are posts").isPositive();
+    }
+
+    @Then("the result that leads to {string} shows its title and a summary of at most 240 characters, and no date and no tags")
+    public void resultWithoutDateAndTags(String path) {
+        page.locator("#search-results li").first().waitFor();
+        Locator result = page.locator("#search-results li").filter(new Locator.FilterOptions()
+                .setHas(page.locator("a[href='" + path + "']"))).first();
+        assertThat(result.locator("a").first().innerText().strip()).as(path).isNotBlank();
+        String summary = result.locator("p").last().innerText().strip();
+        assertThat(summary).as("%s: summary", path).isNotBlank();
+        assertThat(summary.length()).as("%s: summary length", path).isLessThanOrEqualTo(240);
+        assertThat(result.locator("div").count()).as("%s: date and tags", path).isZero();
+    }
+
+    @Given("the word {string} is written in {string} and in no post")
+    public void wordOnlyOnPage(String word, String file) throws Exception {
+        assertThat(java.nio.file.Files.readString(REAL.content().resolve(file)).toLowerCase()).contains(word);
+        for (var post : all(REAL)) {
+            assertThat(post.body().toLowerCase()).as(post.folder()).doesNotContain(word);
+        }
+    }
+
+    @Then("a result leads to {string}")
+    public void resultLeadsTo(String path) {
+        page.locator("#search-results li").first().waitFor();
+        assertThat(page.locator("#search-results li a").evaluateAll("els => els.map(e => e.getAttribute('href'))"))
+                .asList().contains(path);
+    }
+
+    @Then("no result leads to {string}")
+    public void noResultLeadsTo(String path) {
+        page.waitForCondition(() -> {
+            String status = page.locator("#search-status").innerText();
+            return !status.isBlank() && !status.startsWith("Zoeken");
+        });
+        assertThat(page.locator("#search-results li a").evaluateAll("els => els.map(e => e.getAttribute('href'))"))
+                .asList().doesNotContain(path);
+    }
+
+    private String openedResult;
+
+    @When("the Reader opens the first result")
+    public void opensFirstResult() {
+        Locator first = page.locator("#search-results li a").first();
+        first.waitFor();
+        openedResult = first.getAttribute("href");
+        first.click();
+        page.waitForURL("**" + openedResult);
+        page.waitForLoadState(LoadState.NETWORKIDLE);
+    }
+
+    @Then("the post of that result is open")
+    public void resultPostOpen() {
+        var post = released().stream().filter(p -> p.path().equals(openedResult)).findFirst().orElseThrow();
+        assertThat(page.locator("article h1").innerText().strip()).isEqualTo(post.title());
+    }
+
+    @When("the Reader puts the focus in a field of the page")
+    public void focusInField() {
+        page.evaluate("() => { const f = document.createElement('input'); f.id = 'test-field'; f.type = 'text';"
+                + " document.body.appendChild(f); f.focus();"
+                + " window.__prevented = null;"
+                + " window.addEventListener('keydown', e => { if (e.key.toLowerCase() === 'k') { window.__prevented = e.defaultPrevented; } }); }");
+    }
+
+    @Then("the page is still {string} and the shortcut was left to the field")
+    public void shortcutLeftToField(String path) {
+        page.waitForCondition(() -> page.evaluate("window.__prevented") != null);
+        assertThat(page.evaluate("window.__prevented")).isEqualTo(false);
+        assertThat(java.net.URI.create(page.url()).getPath()).isEqualTo(path);
+    }
+
     @When("the Reader presses the search shortcut")
     public void searchShortcut() {
         boolean mac = (Boolean) page.evaluate("/Mac/.test(navigator.platform || '')");
@@ -262,6 +426,138 @@ public class BrowserSteps {
     public void searchPageOpens() {
         page.waitForURL("**/zoeken/**");
         assertThat(page.url()).contains("/zoeken/");
+    }
+
+    // ------------------------------------------------------------------ UC-002 BR-011 the collapsible example
+
+    @When("the Reader moves the focus to the example {string}")
+    public void focusExample(String title) {
+        page.locator("details > summary").filter(new Locator.FilterOptions().setHasText(title)).first().focus();
+    }
+
+    @Then("the example is open")
+    public void exampleOpen() {
+        assertThat(page.locator("details").first().evaluate("d => d.open")).isEqualTo(true);
+    }
+
+    @Then("the example is closed")
+    public void exampleClosed() {
+        assertThat(page.locator("details").first().evaluate("d => d.open")).isEqualTo(false);
+    }
+
+    @Then("the code of the example can take the focus")
+    public void codeFocusable() {
+        Locator pre = page.locator("details pre").first();
+        pre.focus();
+        assertThat(pre.evaluate("p => document.activeElement === p")).isEqualTo(true);
+    }
+
+    // ------------------------------------------------------------------ UC-001 and UC-003 the lists
+
+    private String openedTitle;
+
+    @Then("the browser shows {int} post cards, newest first, each with a cover, a title and a date")
+    public void showsCards(int count) {
+        List<Post> posts = released();
+        Locator cards = page.locator("main article");
+        assertThat(cards.count()).isEqualTo(count);
+        for (int i = 0; i < count; i++) {
+            Locator card = cards.nth(i);
+            assertThat(card.locator("h2").innerText().strip()).isEqualTo(posts.get(i).title());
+            assertThat(card.locator("img").getAttribute("src")).startsWith(posts.get(i).path());
+            assertThat(card.locator("p").first().innerText().strip()).contains(dutchDate(posts.get(i).date()));
+        }
+    }
+
+    @When("the Reader goes to the next page of the list")
+    public void nextPage() {
+        page.locator("nav[aria-label='Paginering'] a[rel=next]").click();
+        page.waitForLoadState(LoadState.NETWORKIDLE);
+    }
+
+    @Then("the browser shows page {int} of the list as the current page, with the posts {int} to {int}")
+    public void showsPageOfList(int number, int from, int to) {
+        assertThat(page.url()).endsWith("/page/" + number + "/");
+        assertThat(page.locator("nav[aria-label='Paginering'] [aria-current=page]").innerText().strip())
+                .isEqualTo(String.valueOf(number));
+        List<Post> posts = released().subList(from - 1, Math.min(to, released().size()));
+        Locator cards = page.locator("main article");
+        assertThat(cards.count()).isEqualTo(posts.size());
+        for (int i = 0; i < posts.size(); i++) {
+            assertThat(cards.nth(i).locator("h2").innerText().strip()).isEqualTo(posts.get(i).title());
+        }
+    }
+
+    @When("the Reader opens the first post of the list")
+    public void opensFirstPostOfList() {
+        Locator link = page.locator("main article h2 a").first();
+        openedTitle = link.innerText().strip();
+        link.click();
+        page.waitForLoadState(LoadState.NETWORKIDLE);
+    }
+
+    @Then("the browser shows the post that was picked")
+    public void showsPickedPost() {
+        assertThat(page.locator("article h1").innerText().strip()).isEqualTo(openedTitle);
+        assertThat(page.locator("article .prose").innerText().split("\\s+").length).isGreaterThan(50);
+    }
+
+    @When("the Reader picks the tag {string} in the overview")
+    public void picksTag(String key) {
+        page.locator("main a[href='/tags/" + key + "/']").click();
+        page.waitForLoadState(LoadState.NETWORKIDLE);
+    }
+
+    @Then("the browser shows the tag page of {string} with its title and its posts, newest first")
+    public void showsTagPage(String key) {
+        assertThat(page.url()).endsWith("/tags/" + key + "/");
+        assertThat(page.locator("main h1").innerText().strip()).isEqualTo(tags(REAL).path(key).path("title").asText());
+        List<Post> posts = taggedWith(REAL, key);
+        Locator cards = page.locator("main article");
+        assertThat(cards.count()).isEqualTo(Math.min(5, posts.size()));
+        for (int i = 0; i < cards.count(); i++) {
+            assertThat(cards.nth(i).locator("h2").innerText().strip()).isEqualTo(posts.get(i).title());
+        }
+    }
+
+    // ------------------------------------------------------------------ UC-008 the author and the privacy page
+
+    @When("the Reader clicks the menu item {string}")
+    public void clicksMenuItem(String name) {
+        page.locator("nav[aria-label='Hoofdnavigatie'] a").filter(new Locator.FilterOptions().setHasText(name))
+                .first().click();
+        page.waitForLoadState(LoadState.NETWORKIDLE);
+    }
+
+    @Then("the browser shows a first-level heading")
+    public void showsAHeading() {
+        assertThat(page.locator("main h1").count()).isEqualTo(1);
+        assertThat(page.locator("main h1").innerText()).isNotBlank();
+    }
+
+    @Then("the browser shows the first-level heading of {string}")
+    public void showsHeading(String file) {
+        assertThat(page.locator("main h1").innerText().strip()).isEqualTo(frontMatter(REAL, file).path("title").asText());
+    }
+
+    @Then("the browser shows at least {int} profile links of the author, each with a name")
+    public void showsProfiles(int count) {
+        Locator profiles = page.locator("main a[target=_blank][href*='github.com'], main a[target=_blank][href*='linkedin.com'],"
+                + " main a[target=_blank][href*='bsky.app'], main a[target=_blank][href*='x.com/']");
+        assertThat(profiles.count()).isGreaterThanOrEqualTo(count);
+        for (Locator profile : profiles.all()) {
+            assertThat(profile.isVisible()).isTrue();
+            assertThat(profile.innerText().strip().isEmpty() ? profile.getAttribute("aria-label") : profile.innerText())
+                    .isNotBlank();
+        }
+    }
+
+    @Then("the browser shows the privacy page saying what is stored, what is measured only with consent, and how to change the choice")
+    public void showsPrivacy() {
+        String text = page.locator("main").innerText().toLowerCase();
+        for (String concept : UC008MeetTheAuthorSteps.PRIVACY_CONCEPTS) {
+            assertThat(text).contains(concept.toLowerCase());
+        }
     }
 
     // ------------------------------------------------------------------ UC-006 analytics consent
@@ -302,6 +598,43 @@ public class BrowserSteps {
         assertThat(page.locator("[data-cookie-banner]").isVisible()).isFalse();
     }
 
+
+    @When("the measuring cookie {string} is on the device and the requests so far are forgotten")
+    public void measuringCookie(String name) {
+        // Google itself is never reached from the test, so the cookie it would set is put there by hand.
+        page.evaluate("name => { document.cookie = name + '=GA1.1.1.1; Path=/'; }", name);
+        assertThat((String) page.evaluate("document.cookie")).contains(name + "=");
+        outside.clear();
+    }
+
+    @When("the Reader opens the cookie preferences from the footer")
+    public void opensPreferences() {
+        page.locator("footer [data-cookie-open-preferences]").click();
+        page.locator("[data-cookie-modal]").waitFor();
+    }
+
+    @Then("the preferences show that analytics is on")
+    public void analyticsOn() {
+        assertThat(page.locator("[data-cookie-analytics]").isChecked()).isTrue();
+    }
+
+    @When("the Reader switches analytics off and saves")
+    public void switchOff() {
+        page.locator("[data-cookie-analytics]").uncheck();
+        page.locator("[data-cookie-save]").click();
+        page.locator("[data-cookie-modal]").waitFor(new Locator.WaitForOptions()
+                .setState(com.microsoft.playwright.options.WaitForSelectorState.HIDDEN));
+    }
+
+    @Then("the measuring cookie {string} is gone")
+    public void measuringCookieGone(String name) {
+        assertThat((String) page.evaluate("document.cookie")).doesNotContain(name + "=");
+    }
+
+    @Then("the preferences remember that analytics is off")
+    public void analyticsOffRemembered() {
+        assertThat((String) page.evaluate("localStorage.getItem('cookie-consent')")).contains("\"analytics\":false");
+    }
 
     // ------------------------------------------------------------------ UC-011 the pop-over of a larger image
 
@@ -393,9 +726,14 @@ public class BrowserSteps {
 
     @Then("the bottom of the image is in view, with the close button")
     public void bottomInView() {
-        page.waitForTimeout(400);
-        assertThat(page.evaluate("document.querySelector('" + DIALOG + " img').getBoundingClientRect().bottom"
-                + " <= innerHeight")).as("scrolled to the bottom of the image").isEqualTo(true);
+        String bottomShown = "document.querySelector('" + DIALOG + " img').getBoundingClientRect().bottom <= innerHeight";
+        try {
+            // Wait for what the Reader sees: the scroll has reached the bottom of the image.
+            page.waitForFunction(bottomShown, null, new Page.WaitForFunctionOptions().setTimeout(5000));
+        } catch (com.microsoft.playwright.TimeoutError e) {
+            // Fall through: the assertion below reports it.
+        }
+        assertThat(page.evaluate(bottomShown)).as("scrolled to the bottom of the image").isEqualTo(true);
         assertThat(page.locator(CLOSE).isVisible()).isTrue();
         assertThat(page.evaluate("(() => { const r = document.querySelector('" + CLOSE + "').getBoundingClientRect();"
                 + " return r.top >= 0 && r.bottom <= innerHeight; })()")).as("the close button in view").isEqualTo(true);

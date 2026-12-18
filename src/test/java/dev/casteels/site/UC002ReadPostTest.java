@@ -15,6 +15,6 @@ import org.junit.jupiter.api.Tag;
 @Tag("UC-002")
 @DisplayName("UC-002 Read Post")
 @CucumberOptions(features = "classpath:features/UC-002-read-post.feature", glue = "dev.casteels.site",
-        tags = "not @fixture-site and not @built-site", plugin = "summary")
+        tags = "not @fixture-site and not @one-post-site and not @built-site", plugin = "summary")
 class UC002ReadPostTest extends CucumberQuarkusTest {
 }

@@ -43,7 +43,8 @@ final class Markup {
             return "";
         }
         String done = typographer(html);
-        // A code block can scroll sideways; tabindex lets a keyboard user reach and scroll it (UC-001 BR-006).
+        // UC-002 BR-011: a long code block of an example can be reached and scrolled with the keyboard.
+        // NFR-001: a code block can scroll sideways; tabindex lets a keyboard user reach and scroll it.
         done = done.replaceAll("<pre(?![^>]*\\btabindex=)(?=[\\s>])", "<pre tabindex=\"0\"");
         done = NOTE.matcher(done).replaceAll(m -> Matcher.quoteReplacement(m.group(1) + m.group(2) + m.group(3)));
         done = LINK.matcher(done).replaceAll(m -> Matcher.quoteReplacement("<a href=\"" + m.group(1) + "\""
@@ -82,6 +83,7 @@ final class Markup {
     }
 
     /** Elements whose text the typographer leaves alone: code, and what came from a tag parameter rather than Markdown. */
+    // UC-002 BR-007: code keeps what was written; the typographer leaves it alone, so it is shown, never run.
     private static final Pattern VERBATIM_START = Pattern.compile(
             "<(code|pre|kbd|script|style|figcaption)\\b|<p class=\"m-0 text-sm font-semibold");
     private static final Pattern TAG = Pattern.compile("<[^>]*>");
@@ -171,14 +173,17 @@ final class Markup {
         return afterSpace && !Character.isWhitespace(next);
     }
 
-    /** An accessible {@code <img>} with responsive sources when available. */
+    /** An accessible {@code <img>} with responsive sources when available, and its size when known (UC-002 BR-008). */
     static String img(Pictures.Picture picture, String src, String alt, String cssClass, String sizes,
             String loading, String fetchPriority) {
         StringBuilder img = new StringBuilder("<img src=\"").append(escape(src)).append('"');
         if (picture != null && picture.responsive()) {
             img.append(" srcset=\"").append(escape(picture.srcset())).append('"')
-                    .append(" sizes=\"").append(escape(sizes)).append('"')
-                    .append(" width=\"").append(picture.width()).append('"')
+                    .append(" sizes=\"").append(escape(sizes)).append('"');
+        }
+        // UC-002 BR-008: every image states its size; a vector image has the size written in it and no srcset
+        if (picture != null && picture.width() != null) {
+            img.append(" width=\"").append(picture.width()).append('"')
                     .append(" height=\"").append(picture.height()).append('"');
         }
         img.append(" alt=\"").append(alt).append('"');

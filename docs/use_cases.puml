@@ -8,6 +8,7 @@ actor "Search Engine" as searchengine
 actor "Comment Service" as comments
 actor "Analytics Provider" as analytics
 actor "Feed Reader" as feedreader
+actor "Contributor" as contributor
 
 rectangle "casteels.dev" {
     usecase "UC-001\nBrowse Posts" as UC001
@@ -18,7 +19,6 @@ rectangle "casteels.dev" {
     usecase "UC-006\nGive Analytics Consent" as UC006
     usecase "UC-007\nPublish Post" as UC007
     usecase "UC-008\nMeet The Author" as UC008
-    usecase "UC-009\nWrite Content in AsciiDoc" as UC009
     usecase "UC-010\nFollow The Blog" as UC010
     usecase "UC-011\nView A Larger Image" as UC011
 }
@@ -33,11 +33,11 @@ reader --> UC010
 reader --> UC011
 searchengine --> UC005
 author --> UC007
-author --> UC009
 scheduler --> UC007
 
 UC002 --> comments
 UC006 --> analytics
+UC007 --> contributor
 UC007 --> searchengine
 UC010 --> feedreader
 

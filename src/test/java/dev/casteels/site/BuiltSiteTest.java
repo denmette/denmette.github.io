@@ -12,10 +12,16 @@ import org.junit.jupiter.api.Tag;
  * {@code ./mvnw surefire:test -Dgroups=built-site -Dtests.excluded=}
  */
 @Tag("built-site")
+@Tag("NFR-001")
+@Tag("NFR-003")
 @Tag("UC-001")
 @Tag("UC-002")
+@Tag("UC-003")
 @Tag("UC-004")
+@Tag("UC-005")
 @Tag("UC-006")
+@Tag("UC-008")
+@Tag("UC-010")
 @DisplayName("Browser scenarios (built site)")
 @CucumberOptions(features = "classpath:features", glue = "dev.casteels.site", tags = "@built-site",
         plugin = "summary")

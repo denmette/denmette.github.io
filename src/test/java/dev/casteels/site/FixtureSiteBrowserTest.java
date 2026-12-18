@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Tag;
 @TestProfile(FixtureSiteProfile.class)
 @RoqAndRoll(port = 18311) // its own port, see RoqServerReady
 @Tag("built-site")
+@Tag("UC-002")
 @Tag("UC-011")
 @DisplayName("Browser scenarios (fixture site)")
 @CucumberOptions(features = "classpath:features", glue = "dev.casteels.site", tags = "@fixture-site and @browser",

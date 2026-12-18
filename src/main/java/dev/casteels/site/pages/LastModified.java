@@ -24,20 +24,17 @@ import io.quarkiverse.roq.frontmatter.runtime.model.SourceFile;
  * is the last change a reader can see:
  * <ul>
  * <li>a post: its {@code lastmod} front matter, the date the author states and the page itself shows as
- * {@code dateModified}; without one, the last commit that changed what a reader sees of it ({@link VisibleChanges}),
- * never before its own date; a commit that only touched a key only the build reads does not count;</li>
+ * {@code dateModified}, never before its own date; the front matter check requires it, so there is no fallback;</li>
  * <li>the home page, the post overview, the tag overview and a tag page: the newest post they show;</li>
  * <li>any other page: the last source change, ignoring pure renames.</li>
  * </ul>
  * A change of a layout, the CSS or the build moves no date. Without git history (no repository, or a file not
- * committed yet) a page falls back to its own date, or has no {@code lastmod} at all, which the sitemap protocol
- * allows. A shallow clone dates everything at its one commit, so every workflow that builds checks out the full
+ * committed yet) such a page has no {@code lastmod} at all, which the sitemap protocol allows. A shallow clone dates everything at its one commit, so every workflow that builds checks out the full
  * history.
  */
 final class LastModified {
 
     private static final Map<Path, Map<String, ZonedDateTime>> HISTORY = new ConcurrentHashMap<>();
-    private static final Map<Path, Map<String, ZonedDateTime>> VISIBLE = new ConcurrentHashMap<>();
 
     private LastModified() {
     }
@@ -62,28 +59,9 @@ final class LastModified {
     }
 
     private static ZonedDateTime document(Page page) {
-        if (page.data().getValue("lastmod") != null) {
-            ZonedDateTime stated = PostDates.lastmod(page);
-            ZonedDateTime date = page.date();
-            return date != null && date.isAfter(stated) ? date : stated;
-        }
-        SourceFile source = page.source().file();
-        String file = source.relativePath().replace('\\', '/');
-        // a bundle is its folder; a page that is one file is that file
-        int slash = file.lastIndexOf('/');
-        String name = file.substring(slash + 1);
-        String bundle = name.startsWith("index.") ? file.substring(0, slash + 1) : file;
-        Path siteDir = Path.of(source.siteDirPath());
-        ZonedDateTime commit = VISIBLE.computeIfAbsent(siteDir, VisibleChanges::read).get(bundle);
-        if (commit == null) {
-            // no usable history for the page: the last commit of its files
-            commit = lastCommit(siteDir, bundle);
-        }
+        ZonedDateTime stated = PostDates.lastmod(page);
         ZonedDateTime date = page.date();
-        if (commit == null || (date != null && date.isAfter(commit))) {
-            return date;
-        }
-        return commit;
+        return date != null && (stated == null || date.isAfter(stated)) ? date : stated;
     }
 
     private static ZonedDateTime newest(Collection<? extends DocumentPage> pages) {

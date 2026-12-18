@@ -42,19 +42,56 @@ public class UC008MeetTheAuthorSteps {
         }
     }
 
+    // UC-008 Step 2: the roles line names a role and its organisation of person.memberOf in site/data/blog.yml.
+    @Then("the page shows the roles of the author written in {string} of the site data")
+    public void roles(String key) {
+        var members = dataFile(REAL, "blog.yml").path("person").path(key);
+        assertThat(members.size()).isPositive();
+        String roles = text(first("<h1[^>]*>.*?</h1>\\s*<p[^>]*>(.*?)</p>", visit.html()));
+        var entry = members.get(0);
+        assertThat(roles).contains(entry.path("roleName").asText()).contains(entry.path("name").asText());
+        for (var member : members) {
+            assertThat(text(visit.html())).contains(member.path("name").asText());
+        }
+    }
+
+    // UC-008 Step 2: the story is the body of site/content/over-mij/index.adoc.
+    @Then("the page shows the story written in {string}, section by section")
+    public void story(String file) throws Exception {
+        List<String> sections = java.nio.file.Files.readAllLines(java.nio.file.Path.of("site/content", file)).stream()
+                .filter(l -> l.startsWith("== ")).map(l -> l.substring(3).strip()).toList();
+        assertThat(sections).isNotEmpty();
+        List<String> headings = all("<h2[^>]*>(.*?)</h2>", visit.html()).stream().map(h -> text(h)).toList();
+        assertThat(headings).containsAll(sections);
+    }
+
     @Then("the page has the title of its front matter in {string}")
     public void frontMatterTitle(String file) {
         assertThat(text(first("<h1[^>]*>(.*?)</h1>", visit.html())))
                 .isEqualTo(frontMatter(REAL, file).path("title").asText());
     }
 
-    @Then("the page explains the cookies")
-    public void cookies() {
-        assertThat(text(visit.html())).containsIgnoringCase("cookie");
+    /** What BR-002 names, in the words of the page's own source privacy/index.adoc. */
+    static final List<String> PRIVACY_STORED = List.of("je gekozen thema", "je keuze over cookies", "onthouden");
+    static final List<String> PRIVACY_MEASURING = List.of("Alleen als jij toestemming geeft", "Google Analytics", "Zonder toestemming wordt er niets geladen",
+            "anoniem", "populair");
+    static final List<String> PRIVACY_CHANGE = List.of("Cookievoorkeuren", "in de footer", "op elk moment");
+
+    @Then("the page names what the site keeps on the Reader's device: the colour theme and the choice about cookies")
+    public void privacyStored() {
+        assertThat(PRIVACY_STORED).allSatisfy(w -> assertThat(text(visit.html())).containsIgnoringCase(w));
     }
 
-    @Then("the main content links the home page and the tag overview")
-    public void notFoundLinks() {
-        assertThat(first("<main[^>]*>(.*?)</main>", visit.html())).contains("href=\"/\"").contains("href=\"/tags/\"");
+    @Then("the page says that Google Analytics is loaded only after the Reader agreed, and what it measures")
+    public void privacyMeasuring() {
+        assertThat(PRIVACY_MEASURING).allSatisfy(w -> assertThat(text(visit.html())).containsIgnoringCase(w));
     }
+
+    @Then("the page tells how to change the choice at any time through the cookie preferences in the footer")
+    public void privacyChange() {
+        assertThat(PRIVACY_CHANGE).allSatisfy(w -> assertThat(text(visit.html())).containsIgnoringCase(w));
+    }
+
+    static final List<String> PRIVACY_CONCEPTS = java.util.stream.Stream
+            .of(PRIVACY_STORED, PRIVACY_MEASURING, PRIVACY_CHANGE).flatMap(List::stream).toList();
 }

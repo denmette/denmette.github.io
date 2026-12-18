@@ -6,15 +6,13 @@
 **Use Case Name:** View A Larger Image  
 **Primary Actor:** Reader  
 **Goal:** See an image of a post larger, or in full, without leaving the post  
-**Trigger:** Reader activates a link in the text of a post to a larger image of that post  
+**Trigger:** Reader activates a link in the text of a post to an image file  
 **Status:** Tested  
 **Scenarios:** [`UC-011-view-a-larger-image.feature`](../../src/test/resources/features/UC-011-view-a-larger-image.feature)  
 
 ## Preconditions
 
 - Reader is reading a published post (UC-002)
-- The post links, in its text, to an image file that belongs to the post, for example a full screenshot next to a
-  detail of it in a figure
 
 ## Main Success Scenario
 
@@ -45,12 +43,13 @@
 2. Reader returns to the post with the back button.
 3. Use case ends.
 
-### A3: Image Of Another Site
+### A3: Image Outside The Post
 
-**Trigger:** The link points to an image on another site (step 1)  
+**Trigger:** The link points to an image that is not in the post's own folder, such as one on another site (step 1)  
 **Flow:**
 
-1. The link is an ordinary link to another site and opens in a new tab (UC-002 BR-006); System opens no pop-over.
+1. The link stays an ordinary link, and a link to another site opens in a new tab (UC-002 BR-006); System opens no
+   pop-over.
 2. Use case ends.
 
 ## Postconditions
@@ -88,7 +87,7 @@ link. The pop-over is announced by that description.
 
 The pop-over is a modal dialog. Opening it moves the focus to its close button; Tab stays within the pop-over while it
 is open, and the post behind it does not scroll. Escape, the close button and a click next to the image close it, and
-the focus returns to the link that opened it. Everything stays within the security policy of the site (UC-006 BR-003).
+the focus returns to the link that opened it. Everything stays within the security policy of the site (NFR-003).
 
 ## Notes
 

@@ -68,7 +68,8 @@ final class PageMetadata {
         return page.title();
     }
 
-    /** The browser and search-result title (UC-005 BR-001). */
+    /** The browser and search-result title. */
+    // UC-005 BR-001: a post's own title; other pages and later pages as the rule lists.
     static String headTitle(Page page) {
         String site = settings().title();
         int number = pageNumber(page);
@@ -89,19 +90,17 @@ final class PageMetadata {
         if (tag != null) {
             return "Onderwerp: " + tag + " | " + site;
         }
-        String seoTitle = page.data().getString("seoTitle");
-        String title = seoTitle != null && !seoTitle.isBlank() ? seoTitle : page.title();
-        return isPost(page) ? title : title + " | " + site;
+        return isPost(page) ? page.title() : page.title() + " | " + site;
     }
 
     /** The page description before truncation: explicit description, summary, then site fallback. */
     static String rawDescription(Page page) {
+        // UC-005 BR-002: the home page shows the long description of the site.
         if (isHome(page)) {
             return settings().descriptionLong();
         }
         if (isTagPage(page)) {
-            String own = tags().of(page.data().getString("tag")).description();
-            return own != null ? own : settings().description();
+            return tags().of(page.data().getString("tag")).description();
         }
         if (isTagDirectory(page)) {
             return settings().tagsDescription();
@@ -114,23 +113,18 @@ final class PageMetadata {
         if (summary != null && !summary.isBlank()) {
             return Posts.plain(summary);
         }
-        return isPost(page) ? Posts.summary(page) : settings().description();
+        return settings().description();
     }
 
-    /** The meta description: at most 220 characters (UC-005 BR-002). */
+    /** The meta description. */
+    // UC-005 BR-002: description, else summary, else the site's; at most 220 characters.
     static String metaDescription(Page page) {
         return Posts.truncate(rawDescription(page), DESCRIPTION_CHARS);
     }
 
-    /** The Open Graph description, with a shorter site description on the home page. */
-    static String ogDescription(Page page) {
-        if (isHome(page)) {
-            return settings().description();
-        }
-        return rawDescription(page);
-    }
 
     /** The site's keywords on the home page, else the tags of a post; empty when there are none. */
+    // UC-005 BR-007: a post offers its tags, the home page the site's keywords, others none.
     static String keywords(Page page) {
         if (isHome(page)) {
             return String.join(",", settings().keywords());
@@ -138,7 +132,8 @@ final class PageMetadata {
         return String.join(",", Posts.tags(page));
     }
 
-    /** Pages after the first of a list are not indexed (UC-005 BR-004); a page can set its own robots. */
+    /** The robots rule of a page; a page can set its own, as the search page does. */
+    // UC-005 BR-004: a later page of a list and the search page ask not to be indexed.
     static String robots(Page page) {
         if (pageNumber(page) > 1) {
             return NO_INDEX;
@@ -158,7 +153,8 @@ final class PageMetadata {
         return paginator != null ? paginator.firstUrl().absolute() : page.url().absolute();
     }
 
-    /** The image for social cards: the cover of a post, else the site's portrait. */
+    /** The image for social cards. */
+    // UC-005 BR-006: the preview of a post shows its cover, any other page the portrait.
     static String socialImage(Page page) {
         String site = page.site().url().absolute().replaceAll("/$", "");
         if (isPost(page)) {
@@ -170,14 +166,10 @@ final class PageMetadata {
         return site + settings().image();
     }
 
-    /** The search summary: the description, else the summary, at most 240 characters (UC-004 BR-002). */
+    /** The search summary (UC-004 BR-002). */
+    // UC-004 BR-002: description, else summary, else the site's (as UC-005 BR-002); at most 240.
     static String searchSummary(Page page) {
-        String own = page.data().getString("description");
-        String text = own != null && !own.isBlank() ? Posts.plain(own)
-                : isTagPage(page) ? rawDescription(page)
-                : isTagDirectory(page) ? settings().tagsDescription()
-                : isPost(page) ? Posts.summary(page) : "";
-        return Posts.truncate(text, SEARCH_SUMMARY_CHARS);
+        return Posts.truncate(rawDescription(page), SEARCH_SUMMARY_CHARS);
     }
 
     private static Settings settings() {

@@ -3,13 +3,21 @@ package dev.casteels.site;
 import dev.casteels.site.SiteSupport.Post;
 import io.cucumber.java.en.Then;
 import jakarta.inject.Inject;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static dev.casteels.site.SiteSupport.*;
 import static io.restassured.RestAssured.when;
@@ -65,6 +73,20 @@ public class UC002ReadPostSteps {
             assertThat(Integer.parseInt(first("<p>(\\d+) min leestijd</p>", html))).as(post.folder())
                     .isEqualTo((words + wordsPerMinute - 1) / wordsPerMinute);
         }
+    }
+
+    @Then("the words shown count the words of the code of the closed example")
+    public void codeCounts() {
+        String html = visit.html();
+        int shown = Integer.parseInt(first("<p>(\\d+) woorden</p>", html));
+        Document prose = Jsoup.parse(prose(html));
+        int code = prose.select("details pre").text().split(" ").length;
+        int all = text(prose(html).replaceAll("(?s)<svg\\b.*?</svg>", "")).split(" ").length;
+        assertThat(code).as("words of the code").isPositive();
+        assertThat(shown).as("words shown").isEqualTo(all);
+        prose.select("details pre").remove();
+        assertThat(shown).as("more than the words around the code")
+                .isGreaterThan(prose.text().split(" ").length);
     }
 
     @Then("the post shows that it was published on its date and updated on its last change date")
@@ -161,13 +183,139 @@ public class UC002ReadPostSteps {
         }
     }
 
-    @Then("every link in the text of a post to another site opens in a new tab")
+    @Then("the post shows its text {string}")
+    public void showsText(String sentence) {
+        assertThat(plain(text(prose(visit.html())))).as(visit.path()).contains(sentence);
+    }
+
+    // UC-002 A1: without a related, a newer and an older post the system shows no section to continue reading.
+    @Then("the post shows no related post, no newer and no older post")
+    public void showsNothingToContinueWith() {
+        assertThat(visit.html()).as(visit.path()).doesNotContain("Verder lezen").doesNotContain("Meer blogposts")
+                .doesNotContain("rel=\"next\"").doesNotContain("rel=\"prev\"");
+    }
+
+    // UC-002 BR-006: a link to another site opens in a new tab, safely, and is marked with the external-link icon.
+    @Then("every link in the text of a post to another site opens in a new tab and is marked as such")
     public void externalLinks() {
+        int checked = 0;
         for (Post post : released()) {
-            for (String link : all("(<a href=\"https?://[^\"]*\"[^>]*>)", prose(get(post.path())))) {
-                assertThat(link).as(post.folder()).contains("target=\"_blank\"").contains("rel=\"noopener\"");
+            for (String link : all("(<a href=\"https?://[^\"]*\"[^>]*>.*?</a>)", prose(get(post.path())))) {
+                String opening = link.substring(0, link.indexOf('>') + 1);
+                assertThat(opening).as(post.folder()).contains("target=\"_blank\"").contains("rel=\"noopener\"");
+                assertThat(link.substring(opening.length())).as("%s: %s is marked as a link to another site",
+                        post.folder(), opening).contains("<svg");
+                checked++;
             }
         }
+        assertThat(checked).as("links to other sites").isPositive();
+    }
+
+    @Then("every published post shows its cover caption when its front matter has one, and none otherwise")
+    public void coverCaptions() {
+        int withCaption = 0;
+        for (Post post : released()) {
+            String cover = first("(<figure class=\"relative.*?</figure>)", get(post.path()));
+            String caption = post.data().path("cover").path("caption").asText("");
+            if (caption.isBlank()) {
+                assertThat(cover).as(post.folder()).doesNotContain("<figcaption");
+            } else {
+                assertThat(text(first("<figcaption[^>]*>(.*?)</figcaption>", cover))).as(post.folder())
+                        .isEqualTo(caption.strip());
+                withCaption++;
+            }
+        }
+        assertThat(withCaption).as("published posts with a cover caption").isPositive();
+    }
+
+    /** Typographic variants of a quote, ellipsis or apostrophe folded to what the source writes. */
+    private static String plain(String text) {
+        return text.replace('’', '\'').replace('‘', '\'').replace('”', '"').replace('“', '"').replace("…", "...")
+                .replaceAll("\\s+", " ").strip();
+    }
+
+    @Then("every note title written in a published post is shown in the text of that post")
+    public void noteTitles() {
+        int notes = 0;
+        for (Post post : released()) {
+            String shown = plain(text(prose(get(post.path()))));
+            for (String title : allMatches(post.body(), "(?m)^\\[\\.brief\\]\\R\\.(.+)$")) {
+                assertThat(shown).as("%s: note %s", post.folder(), title).contains(plain(title.strip()));
+                notes++;
+            }
+        }
+        assertThat(notes).as("notes in published posts").isPositive();
+    }
+
+    @Then("every figure caption written in a published post is shown in the text of that post")
+    public void figureCaptions() {
+        int captions = 0;
+        for (Post post : released()) {
+            String shown = plain(text(prose(get(post.path()))));
+            for (String caption : allMatches(post.body(), "(?s)<figcaption>(.*?)</figcaption>")) {
+                assertThat(shown).as("%s: caption", post.folder()).contains(plain(text(caption)));
+                captions++;
+            }
+        }
+        assertThat(captions).as("figure captions in published posts").isPositive();
+    }
+
+    @Then("the image {string} in the text has the description {string}")
+    public void imageDescription(String file, String description) {
+        List<String> alts = all("<img\\b[^>]*src=\"[^\"]*" + java.util.regex.Pattern.quote(file) + "\"[^>]*alt=\"([^\"]*)\"",
+                prose(visit.html()));
+        assertThat(alts).contains(description);
+    }
+
+    @Then("the image {string} in the text states the size {int} by {int} and offers no resized widths")
+    public void vectorImage(String file, int width, int height) {
+        String img = first("(<img\\b[^>]*src=\"[^\"]*" + java.util.regex.Pattern.quote(file) + "\"[^>]*>)",
+                prose(visit.html()));
+        assertThat(img).contains("width=\"" + width + "\"").contains("height=\"" + height + "\"")
+                .doesNotContain("srcset=");
+    }
+
+    @Then("the address of the image {string} serves the vector image itself")
+    public void vectorImageServed(String file) {
+        when().get(visit.path() + file).then().statusCode(200).contentType(org.hamcrest.Matchers.containsString("svg"));
+        when().get(visit.path() + file.replace(".svg", "-320w.svg")).then().statusCode(404);
+    }
+
+    @Then("every vector image written in a post has the size written in it")
+    public void everyVectorImage() throws Exception {
+        List<java.nio.file.Path> vectors = new ArrayList<>();
+        for (Root root : List.of(REAL, FIXTURE)) {
+            try (var files = java.nio.file.Files.walk(root.content().resolve("posts"))) {
+                files.filter(f -> f.toString().endsWith(".svg")).forEach(vectors::add);
+            }
+        }
+        assertThat(vectors).as("vector images in posts").isNotEmpty();
+        for (java.nio.file.Path file : vectors) {
+            // The oracle: width and height as written, else the viewBox, read with an XML parser.
+            var factory = javax.xml.parsers.DocumentBuilderFactory.newInstance();
+            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+            org.w3c.dom.Element svg = factory.newDocumentBuilder().parse(file.toFile()).getDocumentElement();
+            int[] written = writtenSize(svg);
+            var size = dev.casteels.site.images.Pictures.svgSize(file);
+            assertThat(size).as(file.toString()).isNotNull();
+            assertThat(new int[] {size.width(), size.height()}).as(file.toString()).containsExactly(written);
+        }
+    }
+
+    private static int[] writtenSize(org.w3c.dom.Element svg) {
+        String width = svg.getAttribute("width").replace("px", "").strip();
+        String height = svg.getAttribute("height").replace("px", "").strip();
+        if (!width.isEmpty() && !height.isEmpty()) {
+            return new int[] {(int) Math.round(Double.parseDouble(width)), (int) Math.round(Double.parseDouble(height))};
+        }
+        String[] box = svg.getAttribute("viewBox").strip().split("[\\s,]+");
+        return new int[] {(int) Math.round(Double.parseDouble(box[2])), (int) Math.round(Double.parseDouble(box[3]))};
+    }
+
+    @Then("the cover of the post is hidden from screen readers")
+    public void decorativeCover() {
+        String img = first("(<img\\b[^>]*>)", first("<article[^>]*>(.*?)</article>", visit.html()));
+        assertThat(img).contains("alt=\"\"").contains("aria-hidden=\"true\"");
     }
 
     private static Post postContaining(String text) {
@@ -241,12 +389,129 @@ public class UC002ReadPostSteps {
         }
     }
 
-    @Then("every image address of the Hugo site is still served")
-    public void hugoImages() {
+    @Then("every image address of the Hugo site is still served, in the width it had")
+    public void hugoImages() throws IOException {
         List<String> legacy = liveLines("asset-addresses.txt").stream().filter(a -> a.contains("_hu_")).toList();
         assertThat(legacy).hasSizeGreaterThan(100);
-        for (String address : legacy) {
-            when().get(address).then().statusCode(200);
+        // The widths Hugo published, recorded from the live Hugo site at the migration.
+        Map<String, Integer> widths = new java.util.HashMap<>();
+        try (var in = getClass().getResourceAsStream("/legacy-images.tsv")) {
+            for (String line : new String(in.readAllBytes(), StandardCharsets.UTF_8).split("\n")) {
+                String[] cells = line.split("\t");
+                if (!line.startsWith("#") && cells.length == 2) {
+                    widths.put(cells[0], Integer.parseInt(cells[1].trim()));
+                }
+            }
         }
+        for (String address : legacy) {
+            byte[] bytes = when().get(address).then().statusCode(200).extract().asByteArray();
+            assertThat(widths).as(address + " has a recorded width").containsKey(address);
+            BufferedImage image = ImageIO.read(new ByteArrayInputStream(bytes));
+            assertThat(image).as(address + " is an image").isNotNull();
+            assertThat(image.getWidth()).as(address + " width").isEqualTo(widths.get(address));
+        }
+    }
+
+    private Document page() {
+        return Jsoup.parse(visit.html());
+    }
+
+    @Then("the post has no collapsible example and no empty example control")
+    public void noExample() {
+        assertThat(page().select("details, summary, [data-collapsible]")).isEmpty();
+        assertThat(visit.html()).doesNotContain("Bekijk het");
+    }
+
+    @Then("the post shows the ordinary code block {string} outside any collapsible example")
+    public void ordinaryCodeBlock(String code) {
+        var block = page().select("pre").stream().filter(pre -> pre.text().contains(code)).findFirst();
+        assertThat(block).as("the code block with " + code).isPresent();
+        assertThat(block.get().parents().stream().map(Element::tagName)).doesNotContain("details");
+    }
+
+    @Then("the headings, list items, links and images written in every published post are in its page")
+    public void contentKept() {
+        int headings = 0, items = 0, links = 0, images = 0;
+        for (Post post : released()) {
+            Document page = Jsoup.parse(get(post.path()));
+            String prose = page.select(".prose").text().replace('’', '\'').replace('“', '"').replace('”', '"')
+                    .replace("…", "...");
+            for (String heading : all("(?m)^={2,4} ([^*_`+<\\[]+?)\\s*$", post.body())) {
+                assertThat(page.select(".prose h2, .prose h3, .prose h4").eachText().stream()
+                        .map(t -> t.replace('’', '\'')).toList()).as("%s: heading", post.folder())
+                        .contains(heading.strip().replace('’', '\''));
+                headings++;
+            }
+            int bullets = allMatches(post.body(), "(?m)^\\*{1,3} \\S").size();
+            assertThat(page.select(".prose li").size()).as("%s: list items", post.folder())
+                    .isGreaterThanOrEqualTo(bullets);
+            items += bullets;
+            for (String url : all("(?<![\\w:\"])(https?://[^\\s\\[\"]+)\\[[^\\]]+]", post.body())) {
+                assertThat(page.select(".prose a[href]").eachAttr("href")).as("%s: link", post.folder())
+                        .contains(unescape(url));
+                links++;
+            }
+            for (String image : all("image::([^\\[]+)\\[\"", post.body())) {
+                assertThat(page.select(".prose img").eachAttr("src").stream().anyMatch(s -> s.contains(
+                        image.substring(image.lastIndexOf('/') + 1).replaceAll("\\.\\w+$", ""))))
+                        .as("%s: image %s", post.folder(), image).isTrue();
+                images++;
+            }
+        }
+        assertThat(headings).as("headings").isPositive();
+        assertThat(items).as("list items").isPositive();
+        assertThat(links).as("links").isPositive();
+        assertThat(images).as("images").isPositive();
+    }
+
+    @Then("the post has a closed example titled {string}")
+    public void closedExample(String title) {
+        Element details = page().selectFirst("details");
+        assertThat(details).isNotNull();
+        assertThat(details.hasAttr("open")).isFalse();
+        assertThat(details.selectFirst("summary").text()).contains(title);
+    }
+
+    @Then("the code of the example is in a block the keyboard can reach")
+    public void reachable() {
+        assertThat(visit.html()).contains("<pre tabindex=\"0\"", "<code");
+    }
+
+    @Then("the example has the numbered explanations {string} and {string} below its code")
+    public void numbers(String one, String two) {
+        assertThat(visit.html()).contains("<b class=\"conum\">" + one + "</b>", "<b class=\"conum\">" + two + "</b>");
+    }
+
+    @Then("the explanations read {string} and {string}")
+    public void explanations(String one, String two) {
+        assertThat(text(visit.html())).contains(one, two);
+    }
+
+    @Then("the numbers are not part of the JSON of the example")
+    public void literalJson() {
+        Element json = page().select("details pre code").first().clone();
+        json.select(".conum").remove();
+        String literal = json.wholeText().lines().map(String::stripTrailing).collect(Collectors.joining("\n"))
+                .stripTrailing();
+        assertThat(literal).isEqualTo("""
+                {
+                  "@context": "https://schema.org",
+                  "@type": "Person",
+                  "name": "Voorbeeldpersoon"
+                }
+                """.stripTrailing());
+    }
+
+    @Then("no AsciiDoc markup is left in the page")
+    public void noMarkup() {
+        assertThat(visit.html()).doesNotContain("[%collapsible]", "&lt;1&gt;");
+    }
+
+    @Then("the script in the last code block is shown as code and never run")
+    public void literalScript() {
+        Document page = page();
+        assertThat(page.select(".prose script")).isEmpty();
+        assertThat(page.select(".prose pre code").last().wholeText().strip())
+                .isEqualTo("<script>alert(\"voorbeeld\")</script>");
     }
 }

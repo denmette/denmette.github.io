@@ -15,6 +15,6 @@ import org.junit.jupiter.api.Tag;
 @Tag("UC-003")
 @DisplayName("UC-003 Explore Tags")
 @CucumberOptions(features = "classpath:features/UC-003-explore-tags.feature", glue = "dev.casteels.site",
-        tags = "not @fixture-site and not @built-site", plugin = "summary")
+        tags = "not @fixture-site and not @one-post-site and not @built-site", plugin = "summary")
 class UC003ExploreTagsTest extends CucumberQuarkusTest {
 }

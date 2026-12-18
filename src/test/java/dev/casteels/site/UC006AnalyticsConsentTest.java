@@ -13,6 +13,6 @@ import org.junit.jupiter.api.Tag;
 @Tag("UC-006")
 @DisplayName("UC-006 Give Analytics Consent")
 @CucumberOptions(features = "classpath:features/UC-006-give-analytics-consent.feature", glue = "dev.casteels.site",
-        tags = "not @fixture-site and not @built-site", plugin = "summary")
+        tags = "not @fixture-site and not @one-post-site and not @built-site", plugin = "summary")
 class UC006AnalyticsConsentTest extends CucumberQuarkusTest {
 }

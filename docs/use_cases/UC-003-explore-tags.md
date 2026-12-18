@@ -18,9 +18,10 @@
 
 1. Reader opens the tag overview.
 2. System shows every tag of a published post, in alphabetical order, with its title, its description and its number
-   of posts (BR-002, BR-003).
+   of posts; a tag only drafts or future posts use is not there (BR-002, UC-007 BR-014).
 3. Reader picks a tag.
-4. System shows the title and description of the tag, and its posts, newest first, five per page (UC-001 BR-001).
+4. System shows, at the address of the tag, its title and description, and its posts, newest first, five per page,
+   with the page navigation to the older pages (BR-001, UC-001 BR-001, UC-001 BR-004).
 5. Reader opens a post (UC-002).
 
 ## Alternative Flows
@@ -32,11 +33,19 @@
 
 1. Use case continues at step 4.
 
+### A2: Only One Page
+
+**Trigger:** The tag has five published posts or fewer (step 4)  
+**Flow:**
+
+1. System shows no page navigation.
+2. Use case continues at step 5.
+
 ## Postconditions
 
 ### Success Postconditions
 
-- Reader sees every published post with the tag
+- Reader can reach every published post with the tag, page by page
 
 ### Failure Postconditions
 
@@ -51,12 +60,3 @@ A tag is served at /tags/ followed by its key, such as /tags/homelab/.
 ### BR-002: Tag Title And Description
 
 Every tag has a title and a description for its page, kept in the tag list.
-
-### BR-003: Only Tags With Published Posts
-
-A tag that only drafts or future posts use has no page and is not in the overview.
-
-### BR-004: Tag Without Entry
-
-A tag that is missing from the tag list is shown with its key as title, its words capitalized; the publication check
-stops such a tag before it goes live (UC-007 BR-003).

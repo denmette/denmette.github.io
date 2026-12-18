@@ -85,6 +85,7 @@
     return dnt === 1;
   }
 
+  // UC-006 A3: a browser that asks not to be tracked is never measured, whatever the reader chose.
   function normalizeConsent(consent) {
     if (isDoNotTrackEnabled()) {
       return {
@@ -96,6 +97,7 @@
     return consent;
   }
 
+  // UC-006 BR-002: the choice is remembered on the reader's device (local storage and cookie), so it is asked once.
   function writeConsent(consent) {
     var normalized = normalizeConsent(consent);
     try {
@@ -117,7 +119,6 @@
   function createTrackingManager() {
     var categories = {
       analytics: [],
-      marketing: [],
       functional: []
     };
 
@@ -160,24 +161,7 @@
     disable: disableAnalytics
   });
 
-  window.trackingManager.register("marketing", {
-    name: "FacebookPixel",
-    enable: function () {},
-    disable: function () {}
-  });
-
-  window.trackingManager.register("marketing", {
-    name: "LinkedInInsightTag",
-    enable: function () {},
-    disable: function () {}
-  });
-
-  window.trackingManager.register("marketing", {
-    name: "InstagramMeta",
-    enable: function () {},
-    disable: function () {}
-  });
-
+  // UC-006 BR-001: analytics loads only when the reader agreed; otherwise nothing goes to the Analytics Provider.
   function applyConsent(consent) {
     if (isDoNotTrackEnabled()) {
       disableAnalytics();
@@ -191,6 +175,7 @@
     }
   }
 
+  // NFR-003: the one script and the connections it makes stay within the security policy of the live site.
   function loadAnalytics() {
     if (window.__gtagLoaded) {
       return;
@@ -213,6 +198,7 @@
     gtag("config", MEASUREMENT_ID, { anonymize_ip: true });
   }
 
+  // UC-006 A2: refusing measuring stops it and removes the measuring cookies (_ga, _gid, _gat, _ga_*).
   function disableAnalytics() {
     window["ga-disable-" + MEASUREMENT_ID] = true;
     var existing = document.getElementById("ga-gtag");
@@ -380,6 +366,7 @@
     button.addEventListener("click", closeModal);
   });
 
+  // UC-006 A2: saving the preferences remembers the new choice and applies it at once.
   saveButton.addEventListener("click", function () {
     var dntEnabled = isDoNotTrackEnabled();
     var consent = {
@@ -401,6 +388,7 @@
   if (existing) {
     applyConsent(existing);
   }
+  // UC-006 BR-001, BR-002: without a remembered choice the banner asks, and nothing is measured meanwhile.
   if (!hasStored) {
     showBanner();
   }

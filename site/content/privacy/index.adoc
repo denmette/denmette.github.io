@@ -5,10 +5,13 @@ description: "Hoe deze site cookies en privacy behandelt."
 
 Ik hou het graag eenvoudig. Deze site gebruikt zo weinig mogelijk cookies en data.
 
+// UC-008 BR-002: this page names what the site keeps on the device (the colour theme and the choice about cookies), that
+// Google Analytics loads only after consent and what it measures, and how to change the choice through the footer.
+
 [id="noodzakelijke-cookies"]
 == Noodzakelijke cookies
 
-De site slaat enkel een paar basisvoorkeuren op, zoals je gekozen thema (licht of donker). Dit is nodig om de site goed te laten werken en jouw keuze te onthouden.
+De site slaat enkel een paar basisvoorkeuren op: je gekozen thema (licht of donker) en je keuze over cookies, zodat ik je die vraag niet bij elk bezoek opnieuw stel. Dit is nodig om de site goed te laten werken en jouw keuze te onthouden.
 
 [id="analytics-cookies-google-analytics-4"]
 == Analytics cookies (Google Analytics 4)

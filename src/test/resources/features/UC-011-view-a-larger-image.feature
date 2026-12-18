@@ -1,6 +1,6 @@
 # The scenarios and rules of docs/use_cases/UC-011-view-a-larger-image.md.
 # @fixture-site runs on the small test site of src/test/fixture-site/. With @browser too, it runs in a browser under the
-# security policy of the live site, next to the @built-site scenarios (FixtureSiteBrowserTest).
+# security policy of the live site (BR-004, NFR-003), next to the @built-site scenarios (FixtureSiteBrowserTest).
 @UC-011
 Feature: UC-011 View A Larger Image
   As a Reader
@@ -20,13 +20,27 @@ Feature: UC-011 View A Larger Image
         | text                           | image        | description                                | width | height |
         | Bekijk het volledige vlak.     | volledig.png | Het volledige groene vlak, hoger dan breed | 1200  | 1530   |
         | Het volledige vlak in AsciiDoc | volledig.png | Het volledige vlak in AsciiDoc             | 1200  | 1530   |
-      And the link "Een beeld op een andere site" is an ordinary link that opens in a new tab
       And the page loads the script of the pop-over
+
+    @fixture-site
+    Scenario: A link to a page and a link to a file that is not an image stay ordinary links
+      Given the Reader opens the fixture post "2025-12-31-met-afbeelding"
+      Then the link "Het onderwerp beta" is an ordinary link without the pop-over
+      And the link "De bijlage" is an ordinary link without the pop-over
+
+  Rule: A3 An image outside the post stays an ordinary link
+
+    @fixture-site
+    Scenario: A3: a link to an image of the site or of another post opens no pop-over, one on another site opens in a new tab
+      Given the Reader opens the fixture post "2025-12-31-met-afbeelding"
+      Then the link "Een afbeelding van de site" is an ordinary link without the pop-over
+      And the link "De cover van een andere post" is an ordinary link without the pop-over
+      And the link "Een beeld op een andere site" is an ordinary link that opens in a new tab
 
   Rule: BR-002 and BR-004 The pop-over in a browser
 
     @fixture-site @browser
-    Scenario: Steps 1 to 3: a click opens the whole image in a modal pop-over
+    Scenario: Steps 1 to 3: a click opens the whole image in a modal pop-over, within the security policy (BR-004, NFR-003)
       Given the Reader opens the fixture post "2025-12-31-met-afbeelding" in a browser
       When the Reader clicks the link "Bekijk het volledige vlak."
       Then the pop-over is open and announced as "Het volledige groene vlak, hoger dan breed"

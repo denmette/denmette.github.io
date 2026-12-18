@@ -10,7 +10,7 @@ draft: false
 tags: [alpha]
 cover:
   image: "cover.webp"
-  alt: "Een groen vlak"
+  alt: ""
 images: ["cover.webp"]
 ---
 

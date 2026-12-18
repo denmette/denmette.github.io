@@ -16,6 +16,11 @@ images: ["cover.webp"]
 
 Deze post werd later nog aangepast.
 
+[id="uitleg"]
+== Uitleg
+
+Een sectie met een eigen adres.
+
 .Bekijk het JSON-LD-voorbeeld
 [%collapsible]
 ====

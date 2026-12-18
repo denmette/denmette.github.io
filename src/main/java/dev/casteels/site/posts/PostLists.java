@@ -45,7 +45,7 @@ public final class PostLists {
 
     /**
      * The page numbers the pagination shows: the first, the last, the current one and its neighbours, with null for
-     * a gap (UC-001 BR-005).
+     * a gap (UC-001 BR-004).
      */
     static List<Integer> pageLinks(Paginator paginator) {
         int current = paginator.currentIndex();

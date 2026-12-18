@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>{! An RSS 2.0 feed (UC-010): the posts of the feed, newest first, each with its summary and cover; the summary,
    not the whole text, so the reader reads the post on the site (BR-004). Used for the feed of every post and for the
    feed of each tag. Param: feed, a dev.casteels.site.feeds.Feed. !}
+{! UC-010 BR-006: valid RSS 2.0, well-formed XML, every address absolute (the feed is served as RSS or XML). !}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
+    {! UC-010 BR-005: title, description, home page, language, own address and date of the newest post. !}
     <title>{=feed.title}</title>
     <link>{=feed.home}</link>
     <description>{=feed.description}</description>
     <language>{=cdi:blog.locale}</language>
     <atom:link href="{=feed.self}" rel="self" type="application/rss+xml"/>
+{! UC-010 BR-002: the feeds of the tags with published posts, as related Atom links. !}
 {#for topic in feed.relatedFeeds}
     <atom:link href="{=topic.url}" rel="related" type="application/rss+xml" title="{=topic.title}"/>
 {/for}
     <lastBuildDate>{=feed.date}</lastBuildDate>
+{! UC-010 BR-003: the posts the feed holds are the published ones, newest first. !}
+{! UC-010 BR-004: one item per post: title, canonical link as identity, date, tags, author, cover, summary only. !}
 {#for post in feed.posts}
     <item>
       <title>{=post.title}</title>

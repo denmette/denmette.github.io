@@ -1,11 +1,15 @@
 ///usr/bin/env jbang "$0" "$@" ; exit $?
 //DEPS org.jsoup:jsoup:1.24.1
+//DEPS org.yaml:snakeyaml:2.5
 //JAVA 25+
 
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.parser.Parser;
+import org.yaml.snakeyaml.LoaderOptions;
+import org.yaml.snakeyaml.Yaml;
+import org.yaml.snakeyaml.constructor.SafeConstructor;
 
 import java.io.IOException;
 import java.net.URI;
@@ -13,6 +17,11 @@ import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Date;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -39,9 +48,13 @@ import java.util.stream.Stream;
  * or as its redirect, so a restructuring never leaves a dead address behind. A link to a redirect page works, but
  * costs the reader a detour: it is a warning, to be replaced by the new address.
  *
+ * <p>The feed of every tag page of the live sitemap must be in the build too (step 5). What is removed on purpose is
+ * not lost (UC-007 BR-014): a post that is now a draft or dated in the future, and a tag page and tag feed no published
+ * post uses. The site folder, the third argument, tells which those are; without it nothing is removed on purpose.
+ *
  * <p>Usage, from the root of the repository: {@code jbang scripts/validate/BuiltSite.java [output-dir]
- * [live-sitemap]}; the output directory defaults to {@code target/roq}. An empty or missing live sitemap (the live
- * site could not be read) skips that check.
+ * [live-sitemap] [site-dir]}; the output directory defaults to {@code target/roq}. An empty or missing live sitemap
+ * (the live site could not be read) skips that check.
  */
 public class BuiltSite {
 
@@ -74,7 +87,7 @@ public class BuiltSite {
         BuiltSite check = new BuiltSite(output);
         check.run();
         if (args.length > 1) {
-            check.keepsLiveAddresses(Path.of(args[1]));
+            check.keepsLiveAddresses(Path.of(args[1]), args.length > 2 ? Path.of(args[2]) : null);
         }
         System.exit(check.print());
     }
@@ -131,24 +144,90 @@ public class BuiltSite {
     }
 
     /**
-     * UC-007 BR-005 and A4: every address of the live sitemap is still served by the build, as the page or as the
-     * redirect of an alias. A page that moved without an alias would leave a dead address behind.
+     * UC-007 BR-005 and A4: every address of the live sitemap, and the feed of every tag page in it, is still served by
+     * the build, as the page, the feed or the redirect of an alias; except what is removed on purpose (BR-014). A page
+     * that moved without an alias would leave a dead address behind.
      */
-    void keepsLiveAddresses(Path liveSitemap) throws IOException {
+    void keepsLiveAddresses(Path liveSitemap, Path site) throws IOException {
         if (!Files.isRegularFile(liveSitemap) || Files.size(liveSitemap) == 0) {
             System.out.println("warning: no live sitemap at " + liveSitemap + "; the addresses of the live site are not"
                     + " checked");
             return;
         }
+        Removed removed = Removed.read(site);
         Document sitemap = Jsoup.parse(Files.readString(liveSitemap), SITE, Parser.xmlParser());
         for (Element loc : sitemap.select("loc")) {
             String path = sitePath(loc.text());
-            if (path != null) {
+            if (path == null) {
+                continue;
+            }
+            // UC-007 BR-014: removed on purpose, so its address answers as not existing.
+            if (removed.contains(path)) {
+                continue;
+            }
+            checked++;
+            if (!exists(path)) {
+                lost.add(path);
+            }
+            Matcher tag = TAG_PAGE.matcher(path);
+            if (tag.matches()) {
                 checked++;
-                if (!exists(path)) {
-                    lost.add(path);
+                if (!exists(path + "index.xml")) {
+                    lost.add(path + "index.xml");
                 }
             }
+        }
+    }
+
+    static final Pattern TAG_PAGE = Pattern.compile("/tags/[^/]+/");
+
+    /**
+     * UC-007 BR-014: the addresses removed on purpose, read from the sources: a post that is a draft or dated after
+     * today (Brussels) has no address; a tag no published post uses has no page and no feed.
+     */
+    record Removed(Set<String> posts, Set<String> publishedTags) {
+
+        static Removed read(Path site) throws IOException {
+            Set<String> posts = new TreeSet<>();
+            Set<String> tags = new TreeSet<>();
+            if (site == null || !Files.isDirectory(site.resolve("content/posts"))) {
+                return new Removed(posts, null);
+            }
+            LocalDate today = LocalDate.now(ZoneId.of("Europe/Brussels"));
+            try (Stream<Path> folders = Files.list(site.resolve("content/posts"))) {
+                for (Path page : folders.map(f -> f.resolve("index.adoc")).filter(Files::isRegularFile).toList()) {
+                    Matcher fm = Pattern.compile("\\A---\\R(.*?)\\R---", Pattern.DOTALL).matcher(Files.readString(page));
+                    if (!fm.find() || !(new Yaml(new SafeConstructor(new LoaderOptions())).load(fm.group(1))
+                            instanceof Map<?, ?> data)) {
+                        continue;
+                    }
+                    boolean published = !Boolean.TRUE.equals(data.get("draft")) && !after(data.get("date"), today);
+                    if (published) {
+                        if (data.get("tags") instanceof List<?> list) {
+                            list.forEach(tag -> tags.add(String.valueOf(tag)));
+                        }
+                    } else if (data.get("slug") != null) {
+                        posts.add("/posts/" + data.get("slug") + "/");
+                    }
+                }
+            }
+            return new Removed(posts, tags);
+        }
+
+        private static boolean after(Object date, LocalDate today) {
+            if (date instanceof Date value) {
+                return value.toInstant().atZone(ZoneId.of("UTC")).toLocalDate().isAfter(today);
+            }
+            return date != null && date.toString().length() >= 10
+                    && LocalDate.parse(date.toString().substring(0, 10)).isAfter(today);
+        }
+
+        boolean contains(String path) {
+            if (posts.contains(path)) {
+                return true;
+            }
+            Matcher tag = Pattern.compile("/tags/([^/]+)/(?:index\\.xml)?").matcher(path);
+            return publishedTags != null && tag.matches() && !publishedTags.contains(tag.group(1));
         }
     }
 
@@ -239,11 +318,12 @@ public class BuiltSite {
         boolean actions = System.getenv("GITHUB_ACTIONS") != null;
         print(warnings, "warning", actions);
         print(errors, "error", actions);
-        lost.forEach(path -> System.out.println(actions
-                ? "::error::" + path + " is live but not in the build: add it to the aliases of the page that"
-                        + " replaces it"
-                : "error: " + path + " is live but not in the build: add it to the aliases of the page that replaces"
-                        + " it"));
+        lost.forEach(path -> {
+            String remedy = path.startsWith("/posts/")
+                    ? "add it to the aliases of the post that replaces it" : "restore it";
+            System.out.println(actions ? "::error::" + path + " is live but not in the build: " + remedy
+                    : "error: " + path + " is live but not in the build: " + remedy);
+        });
         int errorCount = errors.values().stream().mapToInt(Set::size).sum() + lost.size();
         int warningCount = warnings.values().stream().mapToInt(Set::size).sum();
         System.out.println(checked + " link(s) checked: " + errorCount + " error(s), " + warningCount + " warning(s)");

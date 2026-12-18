@@ -42,9 +42,12 @@ jobs:
           PREVIOUS_SITEMAP: target/live-sitemap.xml
         run: bash scripts/submit-indexnow.sh
 
+  # UC-007 A12: the prose of every post is reviewed on every proposal, as advice only: its remarks never stop
+  # the check, and no job waits for it.
   prose:
     name: Blog prose (Vale, advisory)
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - name: Checkout posts and rules
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

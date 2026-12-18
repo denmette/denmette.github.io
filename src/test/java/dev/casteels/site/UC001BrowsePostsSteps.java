@@ -6,7 +6,6 @@ import io.cucumber.java.en.When;
 import jakarta.inject.Inject;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import static dev.casteels.site.SiteSupport.*;
@@ -23,8 +22,6 @@ public class UC001BrowsePostsSteps {
 
     private String list;
     private final List<String> shown = new ArrayList<>();
-    private String card;
-    private Post cardPost;
 
     /** The address of page n of a list. */
     static String page(String list, int n) {
@@ -67,9 +64,14 @@ public class UC001BrowsePostsSteps {
     }
 
     @Then("the first card is the newest post, with its tags as labels and not as links")
-    public void featuredCard() {
+    public void newestCard() {
         assertThat(first(CARD, visit.html())).contains("href=\"" + released().getFirst().path() + "\"")
                 .doesNotContain("href=\"/tags/");
+    }
+
+    @Then("the first card shows its tags as links")
+    public void firstCardLinks() {
+        assertThat(all(CARD, visit.html()).getFirst()).contains("href=\"/tags/");
     }
 
     @Then("the second card shows its tags as links")
@@ -77,63 +79,22 @@ public class UC001BrowsePostsSteps {
         assertThat(all(CARD, visit.html()).get(1)).contains("href=\"/tags/");
     }
 
-    @Then("every card shows the title, the date in Dutch, the summary and the tag titles of its post")
+    @Then("every card shows the cover, the title, the date in Dutch, the summary and the tag titles of its post")
     public void cardContents() {
         List<Post> posts = released();
         List<String> cards = all(CARD, visit.html());
         for (int i = 0; i < cards.size(); i++) {
             Post post = posts.get(i);
             String text = text(cards.get(i));
+            String cover = post.path() + post.data().path("cover").path("image").asText();
+            assertThat(first("(<img\\b[^>]*>)", cards.get(i))).as(post.folder() + " cover")
+                    .contains("src=\"" + cover + "\"")
+                    .contains("alt=\"" + escape(post.data().path("cover").path("alt").asText()) + "\"");
             assertThat(text).as(post.folder()).contains(post.title()).contains(dutchDate(post.date()));
             assertThat(text).as(post.folder()).contains(post.text("summary").strip());
             for (String tag : post.tags()) {
                 assertThat(text).as(post.folder()).contains(tags(REAL).path(tag).path("title").asText());
             }
-        }
-    }
-
-    @Then("the first card is the fixture post {string}")
-    public void firstCardIsFixturePost(String folder) {
-        cardPost = SiteSteps.fixturePost(folder);
-        card = first(CARD, visit.html());
-        assertThat(card).contains("href=\"" + cardPost.path() + "\"");
-    }
-
-    @Then("that card shows the first seventy words of its text and not the seventy-first")
-    public void seventyWords() {
-        String expected = String.join(" ", Arrays.copyOf(cardPost.body().strip().split("\\s+"), 70)) + "…";
-        assertThat(text(card)).contains(expected).doesNotContain("woord71");
-    }
-
-    @Then("the released content has a draft or a post dated in the future")
-    public void hasUnreleased() {
-        assertThat(unreleased(REAL)).isNotEmpty();
-    }
-
-    @Then("no draft and no post dated in the future is served, listed or in the sitemap")
-    public void unreleasedNowhere() {
-        String sitemap = get("/sitemap.xml");
-        for (Post post : unreleased(REAL)) {
-            when().get(post.path()).then().statusCode(404);
-            assertThat(sitemap).doesNotContain(post.path());
-            for (int n = 1; n <= pages(); n++) {
-                assertThat(get(page("/", n))).doesNotContain(post.path());
-            }
-        }
-    }
-
-    @Then("the fixture site has {int} published posts")
-    public void fixturePosts(int count) {
-        assertThat(released(FIXTURE)).hasSize(count);
-    }
-
-    @Then("the fixture posts {string} and {string} are not served, not listed and not in the sitemap")
-    public void fixtureUnreleased(String draft, String future) {
-        String sitemap = get("/sitemap.xml");
-        for (Post post : List.of(SiteSteps.fixturePost(draft), SiteSteps.fixturePost(future))) {
-            when().get(post.path()).then().statusCode(404);
-            assertThat(get("/") + get("/page/2/")).doesNotContain(post.path());
-            assertThat(sitemap).doesNotContain(post.path());
         }
     }
 
@@ -174,33 +135,47 @@ public class UC001BrowsePostsSteps {
         }
     }
 
+    @Then("every page of the list at {string} links the first page, the last page and the pages around it, with a gap mark where pages are left out")
+    public void linksFirstLastAndGaps(String list) {
+        int total = pages();
+        for (int n = 1; n <= total; n++) {
+            java.util.TreeSet<Integer> shownNumbers = new java.util.TreeSet<>(List.of(1, total, n));
+            if (n > 1) {
+                shownNumbers.add(n - 1);
+            }
+            if (n < total) {
+                shownNumbers.add(n + 1);
+            }
+            String nav = navigation(list, n);
+            for (int number = 1; number <= total; number++) {
+                if (number == n) {
+                    continue;
+                }
+                String link = "href=\"" + page(list, number) + "\" aria-label=\"Pagina " + number + "\"";
+                if (shownNumbers.contains(number)) {
+                    assertThat(nav).as("%s page %d links page %d", list, n, number).contains(link);
+                } else {
+                    assertThat(nav).as("%s page %d leaves out page %d", list, n, number).doesNotContain(link);
+                }
+            }
+            long gaps = 0;
+            Integer previous = null;
+            for (int number : shownNumbers) {
+                if (previous != null && number - previous > 1) {
+                    gaps++;
+                }
+                previous = number;
+            }
+            assertThat(allMatches(nav, "aria-hidden=\"true\">…</span>")).as("%s page %d gap marks", list, n)
+                    .hasSize((int) gaps);
+        }
+    }
+
+    private static String escape(String text) {
+        return text.replace("&", "&amp;").replace("\"", "&quot;");
+    }
+
     private static String navigation(String list, int n) {
         return first("(<nav aria-label=\"Paginering\".*?</nav>)", get(page(list, n)));
-    }
-
-    @Then("the first link of the page skips to the main content")
-    public void skipLinkFirst() {
-        assertThat(first("(<a\\b[^>]*>)", body())).as(visit.path()).contains("href=\"#main\"");
-    }
-
-    @Then("the page has a header, the main menu, the main content and a footer")
-    public void landmarks() {
-        assertThat(body()).as(visit.path()).contains("<header").contains("<main id=\"main\"").contains("<footer")
-                .contains("aria-label=\"Hoofdnavigatie\"");
-    }
-
-    @Then("the page has exactly one first-level heading")
-    public void oneHeading() {
-        assertThat(allMatches(body(), "<h1\\b")).as(visit.path()).hasSize(1);
-    }
-
-    @Then("the main menu marks {string} as the current page")
-    public void menuMarks(String path) {
-        String menu = first("(<nav aria-label=\"Hoofdnavigatie\".*?</nav>)", visit.html());
-        assertThat(first("<a[^>]*href=\"([^\"]+)\"[^>]*aria-current=\"page\"", menu)).isEqualTo(path);
-    }
-
-    private String body() {
-        return first("<body[^>]*>(.*)</body>", visit.html());
     }
 }

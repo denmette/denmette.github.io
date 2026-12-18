@@ -18,8 +18,8 @@
 
 1. Reader opens the search page.
 2. Reader types what they are looking for.
-3. System shows the matching posts and pages while the reader types, each with its title, date, tags and summary
-   (BR-002).
+3. System shows the matching posts and pages while the reader types, each with its title and summary, and with its
+   date and tags when it has them (BR-001, BR-002).
 4. Reader opens a result.
 
 ## Alternative Flows
@@ -50,14 +50,11 @@ The search covers the main content of every page of the site, except the search 
 
 ### BR-002: Search Result
 
-A result shows the title, the date, the tags and a summary: the description of the page, else its summary, at most
-240 characters.
+A result shows the title of the page, a summary text, and the date and tags when the page has them, as every post
+does. The summary text is the description of the page, else its summary, at most 240 characters. A page with neither shows the description of the site, as its meta description does (UC-005 BR-002):
+the long description on the home page, the short one elsewhere.
 
-### BR-003: Search Works Within The Security Policy
-
-Searching works under the security policy of the live site, without loosening it.
-
-### BR-004: Keyboard Shortcut
+### BR-003: Keyboard Shortcut
 
 Command-K on a Mac, Control-K elsewhere, opens the search page from any page, except while the reader types in a
 field.

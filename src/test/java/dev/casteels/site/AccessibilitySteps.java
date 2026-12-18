@@ -21,7 +21,7 @@ import java.util.function.BiConsumer;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * UC-001 BR-006 on every page of the finished site of target/roq/, in the browser of {@link BrowserSteps}: what the
+ * NFR-001 on every page of the finished site of target/roq/, in the browser of {@link BrowserSteps}: what the
  * accessibility checklist (docs/a11y-checklist.md) asks and a tool can judge. axe-core for WCAG 2.2 A and AA and for
  * the structure of a page; the keyboard, the focus outline, reflow and reduced motion by walking each page. Each step
  * collects every problem on every page before it fails, so one run shows them all.
