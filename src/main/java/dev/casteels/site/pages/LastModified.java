@@ -29,8 +29,7 @@ import io.quarkiverse.roq.frontmatter.runtime.model.SourceFile;
  * <li>any other page: the last source change, ignoring pure renames.</li>
  * </ul>
  * A change of a layout, the CSS or the build moves no date. Without git history (no repository, or a file not
- * committed yet) a page falls back to its own date, or has no {@code lastmod} at all, which the sitemap protocol
- * allows. A shallow clone dates everything at its one commit, so every workflow that builds checks out the full
+ * committed yet) such a page has no {@code lastmod} at all, which the sitemap protocol allows. A shallow clone dates everything at its one commit, so every workflow that builds checks out the full
  * history.
  */
 final class LastModified {

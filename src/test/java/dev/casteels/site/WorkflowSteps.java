@@ -170,6 +170,35 @@ public class WorkflowSteps {
         }
     }
 
+    @Then("the workflow {string} has a yes or no input {string} for a run by hand, off unless asked")
+    public void manualInput(String file, String input) {
+        workflow = workflow(file);
+        JsonNode node = workflow.path("on").path("workflow_dispatch").path("inputs").path(input);
+        assertThat(node.path("type").asText()).isEqualTo("boolean");
+        assertThat(node.path("default").asBoolean(true)).isFalse();
+        assertThat(node.path("description").asText()).isNotBlank();
+    }
+
+    @Then("its step {string} of the job {string} tells every page of the live sitemap only when the input {string} is on")
+    public void notifyAll(String step, String job, String input) {
+        String full = step(job(workflow, job), step).path("env").path("INDEXNOW_FULL").asText();
+        assertThat(full).isEqualTo("${{ inputs." + input + " && 'true' || 'false' }}");
+    }
+
+    @Then("its job {string} reviews the prose of the posts with Vale and reports its remarks without failing")
+    public void advisoryProse(String id) {
+        JsonNode prose = job(workflow, id);
+        assertThat(prose.path("continue-on-error").asBoolean(false)).isTrue();
+        assertThat(step(prose, "Review Dutch blog prose").path("run").asText()).contains("vale").contains("--no-exit")
+                .contains("site/content/posts");
+    }
+
+    @Then("no other job of it waits for the job {string}")
+    public void nobodyWaits(String id) {
+        workflow.path("jobs").properties().forEach(job -> assertThat(job.getValue().path("needs").toString())
+                .as(job.getKey()).doesNotContain("\"" + id + "\"").isNotEqualTo("\"" + id + "\""));
+    }
+
     // ------------------------------------------------------------------ publish-due.yml
 
     @Then("the workflow {string} runs every day at {string}")

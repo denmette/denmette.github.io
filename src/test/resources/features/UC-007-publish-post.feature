@@ -55,6 +55,15 @@ Feature: UC-007 Publish Post
       And its job "deploy" syncs target/roq/ to S3, deleting what the build no longer has
       And its job "notify" checks out the whole history
 
+    Scenario: A6: by hand the Author can ask to notify every page, which the deploy hands to IndexNow
+      Then the workflow "deploy.yml" has a yes or no input "notify_all" for a run by hand, off unless asked
+      And its step "Submit URLs to IndexNow" of the job "notify" tells every page of the live sitemap only when the input "notify_all" is on
+
+    Scenario: A12: a proposal gets an advisory review of the prose, which never fails the check
+      Then the workflow "check.yml" runs for every pull request to "main"
+      And its job "prose" reviews the prose of the posts with Vale and reports its remarks without failing
+      And no other job of it waits for the job "prose"
+
     Scenario: A13: when the live site cannot be replaced, nothing after the sync runs: no check of the live site, no notification
       Then the workflow "deploy.yml" runs for every push to "main", and by hand
       And its jobs run in the order build, deploy, verify, notify, each after the one before
@@ -430,7 +439,7 @@ Feature: UC-007 Publish Post
   Rule: Step 4, A2 The generation
 
     @broken-page-site
-    Scenario: A2: a page that does not render stops the publication, the generation fails
+    Scenario: A2: a page that does not render stops the publication
       Given a site with one page that does not render
       When the site is generated
       Then the generation fails
@@ -718,7 +727,7 @@ Feature: UC-007 Publish Post
 
     @fixture-site
     Scenario: A1, BR-014: a draft and a future post of the fixture site are not built, not listed and not in the sitemap
-      Then the fixture site has 8 published posts
+      Then the fixture site has 9 published posts
       And the fixture posts "2026-01-09-concept" and "2099-01-01-toekomst" are not served, not listed and not in the sitemap
       And the fixture posts "2026-01-09-concept" and "2099-01-01-toekomst" are in no feed and no related or neighbouring post
 
@@ -741,3 +750,36 @@ Feature: UC-007 Publish Post
       Then the sitemap dates the fixture post "2026-01-07-bijgewerkt" at its last change date
       And the sitemap dates the home page at the newest last change of a published fixture post
       And the sitemap does not list "/page/2/"
+
+    @fixture-site
+    Scenario: BR-007 A post is never dated before its own date in the sitemap
+      Then the sitemap dates the fixture post "2026-01-08-teruggezet" at its own date, not at its earlier last change
+      And the sitemap dates every published fixture post at its last change date or its date, whichever is later
+
+    @fixture-site
+    Scenario: BR-007 A tag page is dated at the newest post it shows
+      Then the sitemap dates the tag page "/tags/alpha/" at the newest post with that tag
+      And the sitemap dates the tag page "/tags/beta/" at the newest post with that tag
+
+    @generated-site
+    Scenario: BR-007 Any other page is dated at the last change of its source
+      Then the sitemap dates the page "/over-mij/" of "site/content/over-mij/index.adoc" at the last commit that changed its source
+      And the sitemap dates the page "/privacy/" of "site/content/privacy/index.adoc" at the last commit that changed its source
+
+    @generated-site
+    Scenario: BR-007 In the sitemap of the released site, no post is dated before its own date
+      Then the sitemap dates every published post at its last change date or its date, whichever is later
+
+  Rule: BR-013 Proposals follow the same checks
+
+    Scenario: BR-013 The contribution guide states the rules for Contributors
+      Then the contribution guide "CONTRIBUTING.md" names each rule, in Dutch, with the words it is known by:
+        | rule   | words                                     |
+        | BR-001 | één regel                                 |
+        | BR-002 | slug, jjjjmm-, aliases                    |
+        | BR-003 | lastmod, draft, onderwerp                 |
+        | BR-004 | cover.webp, cover.alt, 2400 × 1260        |
+        | BR-010 | AsciiDoc, .md, Hugo-shortcodes            |
+        | BR-011 | eerste niveau, één niveau dieper          |
+        | BR-012 | uitklapbaar, titel, uitleg                 |
+        | BR-013 | dezelfde controles, voorstel              |
