@@ -5,6 +5,9 @@ description: "Hoe deze site cookies en privacy behandelt."
 
 Ik hou het graag eenvoudig. Deze site gebruikt zo weinig mogelijk cookies en data.
 
+// UC-008 BR-002: this page names what the site keeps on the device (the colour theme and the choice about cookies), that
+// Google Analytics loads only after consent and what it measures, and how to change the choice through the footer.
+
 [id="noodzakelijke-cookies"]
 == Noodzakelijke cookies
 

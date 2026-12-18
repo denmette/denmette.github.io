@@ -42,6 +42,29 @@ public class UC008MeetTheAuthorSteps {
         }
     }
 
+    // UC-008 Step 2: the roles line names a role and its organisation of person.memberOf in site/data/blog.yml.
+    @Then("the page shows the roles of the author written in {string} of the site data")
+    public void roles(String key) {
+        var members = dataFile(REAL, "blog.yml").path("person").path(key);
+        assertThat(members.size()).isPositive();
+        String roles = text(first("<h1[^>]*>.*?</h1>\\s*<p[^>]*>(.*?)</p>", visit.html()));
+        var entry = members.get(0);
+        assertThat(roles).contains(entry.path("roleName").asText()).contains(entry.path("name").asText());
+        for (var member : members) {
+            assertThat(text(visit.html())).contains(member.path("name").asText());
+        }
+    }
+
+    // UC-008 Step 2: the story is the body of site/content/over-mij/index.adoc.
+    @Then("the page shows the story written in {string}, section by section")
+    public void story(String file) throws Exception {
+        List<String> sections = java.nio.file.Files.readAllLines(java.nio.file.Path.of("site/content", file)).stream()
+                .filter(l -> l.startsWith("== ")).map(l -> l.substring(3).strip()).toList();
+        assertThat(sections).isNotEmpty();
+        List<String> headings = all("<h2[^>]*>(.*?)</h2>", visit.html()).stream().map(h -> text(h)).toList();
+        assertThat(headings).containsAll(sections);
+    }
+
     @Then("the page has the title of its front matter in {string}")
     public void frontMatterTitle(String file) {
         assertThat(text(first("<h1[^>]*>(.*?)</h1>", visit.html())))

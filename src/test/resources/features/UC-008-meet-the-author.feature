@@ -12,6 +12,11 @@ Feature: UC-008 Meet The Author
     And the page links at least 4 profiles of the author
     And every profile opens on the other site, in a new tab, with a name a screen reader reads out
 
+  Scenario: Step 2: the page about the author shows the roles and the story of the author
+    Given the Reader opens "/over-mij/"
+    Then the page shows the roles of the author written in "memberOf" of the site data
+    And the page shows the story written in "over-mij/index.adoc", section by section
+
   Rule: BR-002 Privacy page
 
     Scenario: Step 4, BR-002: the privacy page names what the site keeps on the device, what the Analytics Provider measures and how to change the choice
