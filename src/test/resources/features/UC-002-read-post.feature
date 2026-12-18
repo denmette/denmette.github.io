@@ -102,6 +102,11 @@ Feature: UC-002 Read Post
       Given the Reader opens the fixture post "2026-01-01-een"
       Then the post has no collapsible example and no empty example control
 
+    @fixture-site
+    Scenario: BR-011: an ordinary code block is not collapsible
+      Given the Reader opens the fixture post "2026-01-07-bijgewerkt"
+      Then the post shows the ordinary code block "alert(" outside any collapsible example
+
     @fixture-site @browser
     Scenario: BR-011: the example opens and closes with the keyboard and its code can be focused
       Given the Reader opens the fixture post "2026-01-07-bijgewerkt" in a browser

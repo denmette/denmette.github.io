@@ -422,6 +422,13 @@ public class UC002ReadPostSteps {
         assertThat(visit.html()).doesNotContain("Bekijk het");
     }
 
+    @Then("the post shows the ordinary code block {string} outside any collapsible example")
+    public void ordinaryCodeBlock(String code) {
+        var block = page().select("pre").stream().filter(pre -> pre.text().contains(code)).findFirst();
+        assertThat(block).as("the code block with " + code).isPresent();
+        assertThat(block.get().parents().stream().map(Element::tagName)).doesNotContain("details");
+    }
+
     @Then("the headings, list items, links and images written in every published post are in its page")
     public void contentKept() {
         int headings = 0, items = 0, links = 0, images = 0;
