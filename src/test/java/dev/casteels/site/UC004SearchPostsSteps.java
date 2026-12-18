@@ -25,4 +25,14 @@ public class UC004SearchPostsSteps {
             assertThat(summary).as(visit.path()).startsWith(expected.substring(0, max - 40));
         }
     }
+
+    // UC-004 BR-002: a page with a summary and no description offers its summary, at most 240.
+    @Then("the search summary of the page is the summary written in {string} of the fixture site, at most {int} characters")
+    public void searchSummaryIsPageSummary(String file, int max) throws Exception {
+        String source = java.nio.file.Files.readString(java.nio.file.Path.of("src/test/fixture-site/content", file));
+        String expected = first("(?m)^summary:\\s*\"([^\"]*)\"", source);
+        String summary = unescape(first("<meta data-pagefind-meta=\"summary:([^\"]*)\"", visit.html()));
+        assertThat(summary.codePointCount(0, summary.length())).as(visit.path()).isLessThanOrEqualTo(max);
+        assertThat(summary).as(visit.path()).isEqualTo(expected);
+    }
 }

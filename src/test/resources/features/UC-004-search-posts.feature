@@ -34,6 +34,11 @@ Feature: UC-004 Search Posts
       | /       | long        |
       | /posts/ | short       |
 
+  @fixture-site
+  Scenario: BR-002: a page with a summary and no description offers its summary as search summary
+    Given the Reader opens "/met-samenvatting/"
+    Then the search summary of the page is the summary written in "met-samenvatting.adoc" of the fixture site, at most 240 characters
+
   @built-site
   Scenario: Step 3, BR-002: a result shows the title, the date, the tags and a summary of at most 240 characters of a post
     When the Reader searches for "homelab"
