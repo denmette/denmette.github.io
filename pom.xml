@@ -135,7 +135,7 @@
             <version>${quarkus-playwright.version}</version>
             <scope>test</scope>
         </dependency>
-        <!-- WCAG 2.2 A and AA checks of every built page in the browser (UC-001 BR-006), with the Playwright above. -->
+        <!-- WCAG 2.2 A and AA checks of every built page in the browser (NFR-001), with the Playwright above. -->
         <dependency>
             <groupId>com.deque.html.axe-core</groupId>
             <artifactId>playwright</artifactId>
