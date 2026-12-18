@@ -635,6 +635,38 @@ Feature: UC-007 Publish Post
       And the summary of the publication has the line "dry run: nothing sent"
       And the summary of the publication has the line "Would submit 1 address(es)."
 
+    Scenario: Step 8: an address that left the live sitemap and is now the redirect of an alias is reported as moved and told to the Search Engine
+      Given the live sitemap lists:
+        | address       | lastmod    |
+        | /posts/oud/   | 2026-01-01 |
+        | /posts/a/     | 2026-01-01 |
+      And the sitemap of the build lists:
+        | address   | lastmod    |
+        | /posts/a/ | 2026-01-01 |
+      And the build answers "/posts/oud/" with the redirect of an alias
+      When the Search Engine is told what changed, with a summary of the publication
+      Then the check passes
+      And the check reports "Pages that left the sitemap (moved, now a redirect):"
+      And the check reports "- https://casteels.dev/posts/oud/"
+      And the summary of the publication has the line "| https://casteels.dev/posts/oud/ | moved: now a redirect to its new address |"
+      And the Search Engine is told "https://casteels.dev/posts/oud/"
+      And the Search Engine is not told "https://casteels.dev/posts/a/"
+
+    Scenario: Step 8: an address that left the live sitemap without a redirect is reported and not told to the Search Engine
+      Given the live sitemap lists:
+        | address       | lastmod    |
+        | /posts/weg/   | 2026-01-01 |
+        | /posts/a/     | 2026-01-01 |
+      And the sitemap of the build lists:
+        | address   | lastmod    |
+        | /posts/a/ | 2026-01-01 |
+      When the Search Engine is told what changed, with a summary of the publication
+      Then the check passes
+      And the check reports "Pages that left the sitemap but are no redirect (not notified):"
+      And the check reports "- https://casteels.dev/posts/weg/"
+      And the Search Engine is not told "https://casteels.dev/posts/weg/"
+      And the Search Engine is told nothing
+
     Scenario: A11, BR-008: a page told less than five minutes ago is left out, the others are still told
       Given "https://casteels.dev/posts/a/" was told to the Search Engine a minute ago
       And the live sitemap lists:

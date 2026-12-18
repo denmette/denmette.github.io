@@ -106,6 +106,12 @@ public class SearchEngineNotificationSteps {
         write(repository.resolve("out/sitemap.xml"), sitemap(table));
     }
 
+    @Given("the build answers {string} with the redirect of an alias")
+    public void aliasRedirect(String address) throws Exception {
+        write(repository.resolve("out" + address + "index.html"),
+                "<meta http-equiv=\"refresh\" content=\"0; url=/posts/a/\">");
+    }
+
     @Given("{string} was told to the Search Engine a minute ago")
     public void toldRecently(String address) throws Exception {
         long now = System.currentTimeMillis() / 1000;
