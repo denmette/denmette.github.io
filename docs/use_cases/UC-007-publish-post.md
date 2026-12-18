@@ -135,8 +135,8 @@ missing from the build (step 4)
 **Flow:**
 
 1. System runs the checks of steps 3 to 5 on the Proposal and shows their result and the report of step 8 on it,
-   without replacing the live site or telling the Search Engine (BR-013). An advisory check of the prose of changed
-   posts reports its remarks, without stopping anything.
+   without replacing the live site or telling the Search Engine (BR-013). An advisory check of the prose of every
+   post reports its remarks, without stopping anything.
 2. Use case ends.
 
 ### A13: Live Site Not Replaced
@@ -241,8 +241,8 @@ Explanation with that number below the code, and every Numbered Explanation has 
 
 ### BR-013: Proposals Follow The Same Checks
 
-A Proposal, from the Author or a Contributor, runs the same checks as a publication. The Author takes a Proposal onto
-the main line only when its checks pass. The repository's contribution guide states these rules for Contributors.
+A Proposal, from the Author or a Contributor, runs the same checks as a publication and shows their result on
+the Proposal. The repository's contribution guide states these rules for Contributors.
 
 ### BR-014: Only Published Posts Go Live
 
