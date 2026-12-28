@@ -51,6 +51,8 @@ public class UC005IndexTheSiteSteps {
     public void sitemapAddresses() {
         List<String> expected = new ArrayList<>(liveLines("sitemap-addresses.txt"));
         released().stream().map(p -> SITE + p.path()).filter(a -> !expected.contains(a)).forEach(expected::add);
+        releasedTags(REAL).stream().map(tag -> SITE + "/tags/" + tag + "/")
+                .filter(a -> !expected.contains(a)).forEach(expected::add);
         assertThat(all("<loc>([^<]+)</loc>", sitemap())).containsExactlyInAnyOrderElementsOf(expected);
     }
 
