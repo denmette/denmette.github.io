@@ -14,7 +14,8 @@
   dialog.innerHTML =
     '<button type="button" class="image-viewer-close" data-image-viewer-close autofocus>' +
     '<span aria-hidden="true">&times;</span><span class="sr-only">Sluit de afbeelding</span></button>' +
-    '<img class="image-viewer-image" decoding="async" alt="Vergrote afbeelding" />';
+    '<img class="image-viewer-image" decoding="async" alt="" />';
+  dialog.setAttribute("aria-hidden", "true");
   document.body.appendChild(dialog);
 
   var image = dialog.querySelector("img");
@@ -27,6 +28,7 @@
     image.width = Number(link.dataset.imageWidth) || 0;
     image.height = Number(link.dataset.imageHeight) || 0;
     dialog.setAttribute("aria-label", image.alt);
+    dialog.removeAttribute("aria-hidden");
     dialog.showModal();
     dialog.scrollTop = 0; // a tall image starts at its top, also when opened again
     dialog.querySelector("[data-image-viewer-close]").focus();
@@ -69,6 +71,8 @@
 
   dialog.addEventListener("close", function () {
     image.removeAttribute("src");
+    image.alt = "";
+    dialog.setAttribute("aria-hidden", "true");
     if (opener) {
       opener.focus();
       opener = null;
