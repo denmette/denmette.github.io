@@ -19,6 +19,7 @@
       </p>
     </section>
     {/if}
+    {! UC-004 BR-001: the search covers the main content of every page, except the search page itself. !}
     <main id="main" tabindex="-1" class="mx-auto max-w-3xl px-6 py-8"{#if page.url.path != '/zoeken/'} data-pagefind-body{/if}>
       {#insert /}
     </main>

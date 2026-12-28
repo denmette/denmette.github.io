@@ -70,7 +70,7 @@ public class Pictures {
     static final Pattern LEGACY = Pattern.compile("^(/.+)_hu_[0-9a-f]+\\.(webp|png|jpe?g)$");
     /** Either kind of address, for the route. */
     static final Pattern ANY = Pattern.compile("^/.+(-\\d+w|_hu_[0-9a-f]+)\\.(webp|png|jpe?g)$");
-    private static final Set<String> EXTENSIONS = Set.of("webp", "png", "jpg", "jpeg");
+    private static final Set<String> EXTENSIONS = Set.of("webp", "png", "jpg", "jpeg", "svg");
     private static final float QUALITY = 0.85f;
     /** Bump to throw away the cached variants after a change in how they are made. */
     private static final String RECIPE = "1";
@@ -94,7 +94,8 @@ public class Pictures {
 
     /**
      * An image ready for an {@code <img>}: {@code srcset} is null when there is nothing to resize (an external address,
-     * a file that cannot be read), and the template then shows the address as it is.
+     * a file that cannot be read, a vector image, which has a size but one width only), and the template then shows the
+     * address as it is.
      */
     public record Picture(String src, String srcset, Integer width, Integer height) {
 
@@ -117,8 +118,12 @@ public class Pictures {
             // a root-level static file, such as the header portrait: keep the original only
             return new Picture(url, url + " " + size.width() + "w", size.width(), size.height());
         }
-        String stem = stem(url);
         String extension = extension(url);
+        if (extension.equals("svg")) {
+            // UC-002 BR-008: a vector image is offered as it is, in one width, and states the size written in it
+            return new Picture(url, null, size.width(), size.height());
+        }
+        String stem = stem(url);
         List<String> candidates = new ArrayList<>();
         for (int width : WIDTHS) {
             if (size.width() >= width) {
@@ -285,6 +290,9 @@ public class Pictures {
 
     private Size size(Path source) {
         return sizes.computeIfAbsent(source, file -> {
+            if (file.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".svg")) {
+                return svgSize(file);
+            }
             try (ImageInputStream in = ImageIO.createImageInputStream(file.toFile())) {
                 ImageReader reader = reader(file);
                 reader.setInput(in);
@@ -297,6 +305,60 @@ public class Pictures {
                 return null;
             }
         });
+    }
+
+    private static final Pattern SVG_ROOT = Pattern.compile("<svg\\b[^>]*>", Pattern.DOTALL);
+    private static final Pattern NUMBER = Pattern.compile("^\\s*(\\d+(?:\\.\\d+)?)(?:px)?\\s*$");
+
+    /**
+     * The size written in a vector image (UC-002 BR-008): the width and height attributes of its svg element, else its
+     * viewBox; null when it has neither (or is no SVG).
+     */
+    public static Size svgSize(Path file) {
+        try {
+            Matcher root = SVG_ROOT.matcher(Files.readString(file));
+            if (!root.find()) {
+                return null;
+            }
+            String tag = root.group();
+            Integer width = pixels(attribute(tag, "width"));
+            Integer height = pixels(attribute(tag, "height"));
+            if (width != null && height != null) {
+                return new Size(width, height);
+            }
+            String viewBox = attribute(tag, "viewBox");
+            if (viewBox != null) {
+                String[] box = viewBox.strip().split("[\\s,]+");
+                if (box.length == 4) {
+                    Integer boxWidth = pixels(box[2]);
+                    Integer boxHeight = pixels(box[3]);
+                    if (boxWidth != null && boxHeight != null) {
+                        return new Size(boxWidth, boxHeight);
+                    }
+                }
+            }
+            return null;
+        } catch (IOException | RuntimeException unreadable) {
+            return null;
+        }
+    }
+
+    private static String attribute(String tag, String name) {
+        Matcher m = Pattern.compile("\\s" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)')").matcher(tag);
+        return m.find() ? (m.group(1) != null ? m.group(1) : m.group(2)) : null;
+    }
+
+    /** A positive length in pixels (a plain number or a number with px), rounded; null for any other unit. */
+    private static Integer pixels(String length) {
+        if (length == null) {
+            return null;
+        }
+        Matcher m = NUMBER.matcher(length);
+        if (!m.matches()) {
+            return null;
+        }
+        int value = (int) Math.round(Double.parseDouble(m.group(1)));
+        return value > 0 ? value : null;
     }
 
     /** A variant from the cache, made first when it is not there. The key covers the source's size and date. */

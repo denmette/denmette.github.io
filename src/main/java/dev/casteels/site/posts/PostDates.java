@@ -56,6 +56,7 @@ public final class PostDates {
         return date == null ? "" : DAY.format(date.withZoneSameInstant(ZONE));
     }
 
+    // UC-001 BR-002: a date is the day, the full Dutch month name and the year, such as "21 januari 2025"
     static String nlDate(ZonedDateTime date) {
         return date == null ? "" : DUTCH_DATE.format(date.withZoneSameInstant(ZONE));
     }

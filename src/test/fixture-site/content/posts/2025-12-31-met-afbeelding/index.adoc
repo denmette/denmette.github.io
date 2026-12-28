@@ -30,4 +30,12 @@ Zonder titel neemt de pop-over de tekst van de link: link:volledig.png[Het volle
 
 Een afbeelding op een andere site blijft een gewone link: https://example.org/beeld.png[Een beeld op een andere site].
 
+Een afbeelding van de site buiten deze post blijft een gewone link: link:/maarten.png[Een afbeelding van de site]. Dat geldt ook voor een afbeelding in de map van een andere post: link:../2026-01-01-een/cover.webp[De cover van een andere post].
+
+Een link naar een pagina blijft gewoon: link:/tags/beta/[Het onderwerp beta]. Een bestand dat geen afbeelding is, ook: link:bijlage.txt[De bijlage].
+
+++++
+<img src="cover.webp" alt="">
+++++
+
 Het einde van de tekst, onder de afbeelding.

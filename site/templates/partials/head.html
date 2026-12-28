@@ -5,23 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="color-scheme" content="light dark">
 <title>{=page.headTitle}</title>
-{#let description=page.metaDescription keywords=page.keywords ogTitle=page.displayTitle ogDescription=page.ogDescription image=page.socialImage}
+{#let description=page.metaDescription keywords=page.keywords ogTitle=page.displayTitle image=page.socialImage}
 {#if description}<meta name="description" content="{=description}">{/if}
 <meta name="author" content="{=cdi:blog.author}">
 {#if keywords}<meta name="keywords" content="{=keywords}">{/if}
 <meta name="robots" content="{=page.robots}">
 <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)">
+{! UC-005 BR-005: every page names its own address as the canonical one. !}
 <link rel="canonical" href="{=page.url.absolute}">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
+{! UC-010 BR-002: every page names the feed of the blog, and a tag page also the feed of its tag. !}
 <link rel="alternate" type="application/rss+xml" title="{=cdi:blog.title}" href="{=page.feedUrl}">
 {#let tagFeed=page.tagFeedUrl}{#if tagFeed}<link rel="alternate" type="application/rss+xml" title="{=page.displayTitle} | {=cdi:blog.title}" href="{=tagFeed}">
 {/if}{/let}
 {#if page.isPost}
-<meta property="article:published_time" content="{=page.date.isoSeconds}">
-{#if page.modified}<meta property="article:modified_time" content="{=page.modified.isoSeconds}">{/if}
-{#for tag in page.tags}<meta property="article:tag" content="{=tag}">
-{/for}
 <meta name="twitter:label1" content="Leestijd">
 <meta name="twitter:data1" content="{=page.readingMinutes} min">
 <meta name="twitter:label2" content="Woorden">
@@ -50,13 +48,14 @@
 <meta property="og:url" content="{=page.ogUrl}">
 <meta property="og:site_name" content="{=cdi:blog.title}">
 <meta property="og:title" content="{=ogTitle}">
-<meta property="og:description" content="{=ogDescription}">
+{! UC-005 BR-002: the preview for social media shows the same description as the page. !}
+<meta property="og:description" content="{=description}">
 <meta property="og:locale" content="{=cdi:blog.ogLocale}">
 {#if page.isPost}
 <meta property="og:type" content="article">
 <meta property="article:section" content="posts">
 <meta property="article:published_time" content="{=page.date.isoSeconds}">
-<meta property="article:modified_time" content="{=page.lastmod.isoSeconds}">
+{#if page.modified}<meta property="article:modified_time" content="{=page.modified.isoSeconds}">{/if}
 {#for key in page.tagKeys}<meta property="article:tag" content="{=key.tagTitle}">
 {/for}
 {#else}
@@ -66,7 +65,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{=image}">
 <meta name="twitter:title" content="{=ogTitle}">
-<meta name="twitter:description" content="{=ogDescription}">
+<meta name="twitter:description" content="{=description}">
 {/let}
 <script type="application/ld+json">{=page.jsonLd}</script>
 {#include partials/theme-script /}

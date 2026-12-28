@@ -12,7 +12,13 @@ on:
     branches:
       - main
   # By hand, and by publish-due.yml when a post dated in the future came due.
-  workflow_dispatch: {}
+  # UC-007 A6: by hand, the Author can ask to tell IndexNow every page, for example after moving the site.
+  workflow_dispatch:
+    inputs:
+      notify_all:
+        description: "Notify every page: tell IndexNow every address of the live sitemap, changed or not"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -123,6 +129,8 @@ jobs:
           BEFORE_SHA: ${{ steps.live.outputs.sha || github.event.before }}
           PREVIOUS_SITEMAP: target/live-sitemap.xml
           AFTER_SHA: ${{ github.sha }}
+          # UC-007 A6: "Notify every page" tells every address of the live sitemap, without looking at changes.
+          INDEXNOW_FULL: ${{ inputs.notify_all && 'true' || 'false' }}
         run: bash scripts/submit-indexnow.sh
 
       - name: Save IndexNow submission state

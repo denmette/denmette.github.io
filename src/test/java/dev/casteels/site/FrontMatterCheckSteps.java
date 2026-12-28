@@ -12,7 +12,7 @@ import static dev.casteels.site.ScriptRunner.write;
 
 /**
  * The front matter check (scripts/validate/Frontmatter.java) on a small site of its own, with one post that passes
- * every rule; a step changes one thing about it. Used by UC-007 (step 3, A3) and UC-009 (BR-001, BR-006).
+ * every rule; a step changes one thing about it. Used by UC-007 (step 3, A3, BR-001 to BR-004, BR-010 to BR-012).
  */
 public class FrontMatterCheckSteps {
 
@@ -112,6 +112,13 @@ public class FrontMatterCheckSteps {
         change("lastmod: " + date, "lastmod: " + lastmod);
     }
 
+    @Given("the tag list also has the tag {string} that no post uses")
+    public void unusedTag(String tag) throws Exception {
+        Path tags = site.resolve("data/tags.yml");
+        Files.writeString(tags, Files.readString(tags) + "  " + tag + ":\n    title: \"Ongebruikt\"\n"
+                + "    description: \"Een tag zonder posts.\"\n");
+    }
+
     @Given("the post has no cover.webp")
     public void noCover() throws Exception {
         Files.delete(site.resolve("content/posts/" + POST + "/cover.webp"));
@@ -151,6 +158,22 @@ public class FrontMatterCheckSteps {
     @Given("the site has the Markdown page {string}")
     public void markdownPage(String page) throws Exception {
         write(site.resolve(page), "---\ntitle: Draft\n---\nText.");
+    }
+
+    @Given("the site has the page {string} in a format other than AsciiDoc")
+    public void otherFormat(String page) throws Exception {
+        write(site.resolve(page), "Text.");
+    }
+
+    @Given("the text of the post is:")
+    public void text(String text) throws Exception {
+        String current = Files.readString(index());
+        Files.writeString(index(), current.substring(0, current.indexOf("\n---\n", 4) + 5) + "\n" + text + "\n");
+    }
+
+    @Given("a page {string} with the text:")
+    public void page(String file, String text) throws Exception {
+        write(site.resolve(file), "---\ntitle: \"Pagina\"\n---\n\n" + text + "\n");
     }
 
     @When("the front matter is checked")

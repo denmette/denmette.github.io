@@ -38,7 +38,7 @@
     color: var(--color-forest);
   }
 
-  /* UC-001 BR-006: nothing moves or fades for a reader who asks for less motion, whatever a template sets. */
+  /* NFR-001: nothing moves or fades for a reader who asks for less motion, whatever a template sets. */
   @media (prefers-reduced-motion: reduce) {
     html:focus-within {
       scroll-behavior: auto;
@@ -54,7 +54,7 @@
     }
   }
 
-  /* UC-001 BR-006: a 2px focus outline with 3:1 contrast wherever a template sets none of its own, such as the links
+  /* NFR-001: a 2px focus outline with 3:1 contrast wherever a template sets none of its own, such as the links
      in a post and its code blocks; the classes of a template still win. */
   :where(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: 2px solid var(--color-moss);
@@ -71,6 +71,7 @@
 @source inline("inline-flex items-center gap-1 my-6 rounded-lg h-4 w-4 stroke-current");
 
 /* Native AsciiDoc disclosure blocks and numbered code annotations. */
+/* UC-002 BR-011: a collapsible example starts closed, has a visible title and a focus mark on its summary. */
 .prose details {
   @apply my-6 rounded-lg border border-slate-300 px-4 dark:border-slate-700;
 }
@@ -83,6 +84,7 @@
   @apply rounded outline-2 outline-offset-2 outline-moss dark:outline-mustard;
 }
 
+/* UC-002 BR-011: the annotation numbers are visibly distinct from the code. */
 .prose .conum {
   @apply rounded px-1 font-bold text-mustard;
 }

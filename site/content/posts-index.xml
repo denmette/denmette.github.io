@@ -1,5 +1,7 @@
 ---
+# UC-010 BR-001: the same feed stays at the address the site offered before.
 link: /posts/index.xml
+# UC-010 BR-001: no feed is in the sitemap.
 sitemap: false
 ---
 {#include partials/feed feed=site.blogFeed(page.url.path) /}{! The feed of every post at the address the Hugo site offered (UC-010 BR-001, A1). !}

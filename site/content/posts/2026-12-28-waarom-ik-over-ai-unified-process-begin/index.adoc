@@ -6,11 +6,12 @@ author: "Maarten"
 date: 2026-12-28
 lastmod: 2026-12-28
 slug: "202612-waarom-ik-over-ai-unified-process-begin"
-draft: true
+draft: false
 tags: [ai, java, reflectie]
 cover:
   image: "cover.webp"
   alt: "Een hand plaatst een geel blokje in een groen vertakkend schema op een document, terwijl een robotgrijper rechts een groen blok vasthoudt."
+  title: "Eerst gedrag, dan code"
   caption: "De use case geeft richting aan wat AI bouwt. Ik blijf de keuzes maken."
 images: ["cover.webp"]
 ---
@@ -26,7 +27,7 @@ Op maandag 5 oktober zat ik op Devoxx in https://m.devoxx.com/events/dvbe26/talk
 [.brief]
 .AI Unified Process, kort uitgelegd
 ****
-De https://unifiedprocess.ai/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-waarom-ik-over-ai-unified-process-begin[AI Unified Process] (AIUP) is een aanpak van https://martinelli.ch/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-waarom-ik-over-ai-unified-process-begin[Simon Martinelli]. Je beschrijft wat een systeem moet doen in requirements en use cases. Van daaruit laat je AI code, tests en documentatie maken. De beschrijvingen blijven naast de code staan en worden mee aangepast als je iets bijleert.
+De https://unifiedprocess.ai/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-waarom-ik-over-ai-unified-process-begin[AI Unified Process] (AIUP) is een aanpak van https://martinelli.ch/?utm_source=casteels.dev&utm_medium=referral&utm_campaign=202612-waarom-ik-over-ai-unified-process-begin[Simon Martinelli]. Je beschrijft wat een systeem moet doen in requirements en use cases. Van daaruit gebruik je AI om code, tests en documentatie te maken. De beschrijvingen blijven naast de code staan en worden mee aangepast als je iets bijleert.
 
 De naam verwijst naar de Unified Process van Jacobson, Booch en Rumbaugh. De use cases en korte iteraties komen terug, zonder de volledige documentenstroom van RUP over te nemen. Het is dus niet de bedoeling om eerst alles uit te schrijven en pas daarna te bouwen.
 ****

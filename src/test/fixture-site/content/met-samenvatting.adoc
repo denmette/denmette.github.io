@@ -1,0 +1,6 @@
+---
+title: "Met samenvatting"
+summary: "Een pagina met een samenvatting en zonder eigen beschrijving."
+---
+
+Deze pagina toont dat de samenvatting de beschrijving wordt als een pagina er zelf geen heeft (UC-005 BR-002).

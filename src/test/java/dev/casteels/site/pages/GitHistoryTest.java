@@ -34,10 +34,9 @@ class GitHistoryTest {
     }
 
     @Test
-    void movingTheSiteKeepsFileAndVisiblePostDates() throws Exception {
+    void movingTheSiteKeepsFileDates() throws Exception {
         Path site = moveSite();
         assertThat(GitHistory.lastChanges(site).get("content/privacy.md")).isEqualTo(ZonedDateTime.parse(ORIGINAL));
-        assertThat(VisibleChanges.read(site).get("content/posts/example/")).isEqualTo(ZonedDateTime.parse(ORIGINAL));
     }
 
     @Test
@@ -47,21 +46,6 @@ class GitHistoryTest {
         Files.writeString(site.resolve("content/posts/example/index.md"), "---\ntitle: Example\n---\nUpdated text.");
         commit(CHANGED);
         assertThat(GitHistory.lastChanges(site).get("content/privacy.md")).isEqualTo(ZonedDateTime.parse(CHANGED));
-        assertThat(VisibleChanges.read(site).get("content/posts/example/")).isEqualTo(ZonedDateTime.parse(CHANGED));
-    }
-
-    @Test
-    void asciidocPostHistoryFollowsRenamesAndLaterEdits() throws Exception {
-        Path markdown = repository.resolve("content/posts/example/index.md");
-        Path asciidoc = markdown.resolveSibling("index.adoc");
-        Files.move(markdown, asciidoc);
-        commit(MOVED);
-        assertThat(VisibleChanges.read(repository).get("content/posts/example/"))
-                .isEqualTo(ZonedDateTime.parse(ORIGINAL));
-        Files.writeString(asciidoc, "---\ntitle: Example\n---\nUpdated text.");
-        commit(CHANGED);
-        assertThat(VisibleChanges.read(repository).get("content/posts/example/"))
-                .isEqualTo(ZonedDateTime.parse(CHANGED));
     }
 
     private Path moveSite() throws Exception {

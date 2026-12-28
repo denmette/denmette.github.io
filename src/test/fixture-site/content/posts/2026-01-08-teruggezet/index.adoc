@@ -1,0 +1,17 @@
+---
+title: "Teruggezet"
+description: "Beschrijving van Teruggezet."
+summary: "Samenvatting van Teruggezet."
+author: "Maarten"
+date: 2026-01-08
+lastmod: 2026-01-07
+slug: "202601-teruggezet"
+draft: false
+tags: [beta]
+cover:
+  image: "cover.webp"
+  alt: "Een groen vlak"
+images: ["cover.webp"]
+---
+
+Een post met een laatste wijziging vóór zijn eigen datum: de sitemap dateert hem nooit vóór die datum (UC-007 BR-007).

@@ -15,6 +15,6 @@ import org.junit.jupiter.api.Tag;
 @Tag("UC-011")
 @DisplayName("UC-011 View A Larger Image")
 @CucumberOptions(features = "classpath:features/UC-011-view-a-larger-image.feature", glue = "dev.casteels.site",
-        tags = "not @fixture-site and not @built-site", plugin = "summary")
+        tags = "not @fixture-site and not @one-post-site and not @built-site", plugin = "summary")
 class UC011ViewALargerImageTest extends CucumberQuarkusTest {
 }

@@ -71,7 +71,3 @@ No request goes to the Analytics Provider before the reader agreed.
 ### BR-002: Choice Remembered
 
 The choice is remembered on the reader's device, so it is asked only once.
-
-### BR-003: Within The Security Policy
-
-The cookie banner, the preferences and the measuring work under the security policy of the live site.

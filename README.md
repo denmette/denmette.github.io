@@ -82,7 +82,7 @@ De Java-code staat in drie vlakke packages onder `dev.casteels.site`, binnen é�
 |---|---|
 | `posts` | Leesinformatie en artikelnavigatie (`Posts`), lijstselectie en paginering (`PostLists`), auteursdatums (`PostDates`) en onderwerpen (`Tags`) |
 | `images` | Afbeeldingsvarianten, afmetingen, cache, oude adressen, HTTP-route en Roq-generatorselectie |
-| `pages` | Paginasamenstelling, HTML en iconen, metadata (`PageMetadata`, `JsonLd`) en sitemapgeschiedenis (`LastModified`, `VisibleChanges`) |
+| `pages` | Paginasamenstelling, HTML en iconen, metadata (`PageMetadata`, `JsonLd`) en sitemapgeschiedenis (`LastModified`, `GitHistory`) |
 
 `pages` gebruikt `images` en `posts`; `images` gebruikt `posts` voor de gepubliceerde artikels.
 `posts` hangt niet af van de andere packages. Gedrag staat bij zijn eigenaar: `SiteExtensions` stelt alleen
@@ -124,7 +124,7 @@ GitHub Pages publiceert de root van die branch. De Roq-build en S3-deploy hebben
   en `images`. `Frontmatter.java` controleert ze allemaal, ook of elk onderwerp in `site/data/tags.yml` staat.
 - Alle blogposts en gewone tekstpagina’s gebruiken AsciiDoc (`.adoc`) met YAML-front matter. Markdown-site-inhoud wordt
   door de bestaande front matter-check afgewezen, ook voor concepten. HTML-pagina’s voor Qute blijven templates;
-  repositorydocumentatie blijft Markdown. Dit is vastgelegd in [UC-009](docs/use_cases/UC-009-write-content-in-asciidoc.md).
+  repositorydocumentatie blijft Markdown. Dit is vastgelegd in [UC-007](docs/use_cases/UC-007-publish-post.md) (BR-010 tot BR-012).
 - Roqs Java AsciiDoc-plugin is vastgepind op de Roq-versie. Gebruik native `[%collapsible]`-blokken voor inklapbare voorbeelden
   en callouts (`<1>` met toelichting onder het codeblok). De JSON-LD-conceptpost bevat voorbeelden.
 - Het adres komt uit de `slug`: `/posts/<slug>/`. Verander je de slug van een gepubliceerde post, zet dan het oude adres
@@ -200,7 +200,7 @@ elke stapzin maar één keer bestaat. De verwachtingen komen uit de posts en `si
   `@Tag("UC-00x")`. Alleen de scenario’s van één use case draaien:
 
   ```sh
-  TZ=Europe/Brussels ./mvnw test -Dgroups=UC-009
+  TZ=Europe/Brussels ./mvnw test -Dgroups=UC-007
   ```
 
 - Scenario’s met `@fixture-site` draaien in `FixtureSiteTest` op de kleine testsite (`src/test/fixture-site/`).

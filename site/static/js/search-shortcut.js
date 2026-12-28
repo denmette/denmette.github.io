@@ -32,12 +32,14 @@
       return;
     }
 
+    // UC-004 BR-003: Command-K on a Mac, Control-K elsewhere, opens the search page from any page.
     var isMac = isMacPlatform();
     var hasModifier = isMac ? event.metaKey : event.ctrlKey;
     if (!(hasModifier && event.key.toLowerCase() === "k")) {
       return;
     }
 
+    // UC-004 BR-003: the shortcut is left to the field while the reader types in one.
     if (isEditableTarget(event.target)) {
       return;
     }

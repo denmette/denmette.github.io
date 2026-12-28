@@ -115,9 +115,11 @@ jobs:
       # Every link, image, script and stylesheet the templates emit must point
       # at a file in target/roq/. A link typed in a post is only a warning.
       # Every address of the live site must still be served, as the page or as
-      # the redirect of an alias, so a page never moves without its old address.
+      # the redirect of an alias, so a page never moves without its old address;
+      # a draft, a future post and a tag no published post uses are removed on
+      # purpose (UC-007 BR-014).
       - name: Check the links in the built site
-        run: jbang scripts/validate/BuiltSite.java target/roq target/live-sitemap.xml
+        run: jbang scripts/validate/BuiltSite.java target/roq target/live-sitemap.xml site
 
       # The checked site, exactly as the deploy uploads it. Kept a few days, so
       # a reviewer can download what a pull request builds.

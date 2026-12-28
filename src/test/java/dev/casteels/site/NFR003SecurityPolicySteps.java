@@ -11,11 +11,8 @@ import java.util.regex.Pattern;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/**
- * The steps of UC-006 (src/test/resources/features/UC-006-give-analytics-consent.feature) outside the browser; the
- * browser steps are in {@link BrowserSteps}.
- */
-public class UC006AnalyticsConsentSteps {
+/** The steps of NFR-003 (src/test/resources/features/NFR-003-security-policy.feature) that read infra/cloudfront.tf. */
+public class NFR003SecurityPolicySteps {
 
     private static final List<String> DIRECTIVES = List.of("default-src", "script-src", "script-src-elem", "style-src",
             "font-src", "img-src", "frame-src", "connect-src");

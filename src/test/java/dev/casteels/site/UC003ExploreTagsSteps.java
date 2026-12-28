@@ -2,12 +2,15 @@ package dev.casteels.site;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import dev.casteels.site.SiteSupport.Post;
+import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import jakarta.inject.Inject;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static dev.casteels.site.SiteSupport.*;
+import static dev.casteels.site.UC001BrowsePostsSteps.page;
 import static io.restassured.RestAssured.when;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -16,6 +19,22 @@ public class UC003ExploreTagsSteps {
 
     @Inject
     Visit visit;
+
+    @Given("at least one post is published")
+    public void onePublished() {
+        assertThat(releasedTags(REAL)).as("tags of published posts").isNotEmpty();
+        assertThat(released()).isNotEmpty();
+    }
+
+    @Then("every tag link of the post leads to a tag page that lists the post")
+    public void tagLinkLeadsToPage() {
+        Post post = released().getFirst();
+        List<String> links = all("href=\"/tags/([^/\"]+)/\"", visit.html());
+        assertThat(links).as("tag links on the post").containsExactlyInAnyOrderElementsOf(post.tags());
+        for (String tag : links) {
+            assertThat(cardLinks(get("/tags/" + tag + "/"))).as(tag).contains(post.path());
+        }
+    }
 
     @Then("the overview lists every tag of a published post, in alphabetical order")
     public void overviewLists() {
@@ -61,7 +80,7 @@ public class UC003ExploreTagsSteps {
         }
     }
 
-    @Then("no tag that only drafts or future posts use has a page or is in the overview")
+    @Then("no tag that only drafts or future posts use has a page, a feed or is in the overview")
     public void unreleasedTags() {
         List<String> released = releasedTags(REAL);
         List<String> onlyUnreleased = unreleased(REAL).stream().flatMap(p -> p.tags().stream())
@@ -69,6 +88,7 @@ public class UC003ExploreTagsSteps {
         String overview = get("/tags/");
         for (String tag : onlyUnreleased) {
             when().get("/tags/" + tag + "/").then().statusCode(404);
+            when().get("/tags/" + tag + "/index.xml").then().statusCode(404);
             assertThat(overview).doesNotContain("href=\"/tags/" + tag + "/\"");
         }
     }
@@ -97,6 +117,13 @@ public class UC003ExploreTagsSteps {
         assertThat(get(path)).doesNotContain("aria-label=\"Paginering\"");
     }
 
+    @Then("{string} marks page {int} as the current page and links {string} as the {word} page")
+    public void navigation(String path, int number, String link, String direction) {
+        String nav = first("(<nav aria-label=\"Paginering\".*?</nav>)", get(path));
+        assertThat(first("<span aria-current=\"page\"[^>]*>\\s*(\\d+)", nav)).isEqualTo(String.valueOf(number));
+        assertThat(nav).contains("href=\"" + link + "\" rel=\"" + (direction.equals("next") ? "next" : "prev") + "\"");
+    }
+
     @Then("the overview does not list the tag {string}")
     public void notInOverview(String tag) {
         assertThat(get("/tags/")).doesNotContain("href=\"/tags/" + tag + "/\"");
@@ -105,5 +132,30 @@ public class UC003ExploreTagsSteps {
     @Then("the page is titled {string}")
     public void titled(String title) {
         assertThat(text(first("<h1[^>]*>(.*?)</h1>", visit.html()))).isEqualTo(title);
+    }
+
+    @Then("every tag page of five published posts or fewer shows no page navigation")
+    public void smallTagsNoNavigation() {
+        List<String> small = releasedTags(REAL).stream().filter(t -> taggedWith(REAL, t).size() <= 5).toList();
+        assertThat(small).as("a tag with five posts or fewer").isNotEmpty();
+        for (String tag : small) {
+            assertThat(get("/tags/" + tag + "/")).as(tag).doesNotContain("aria-label=\"Paginering\"");
+        }
+    }
+
+    @Then("every tag page of more than five published posts shows five per page, newest first")
+    public void bigTagsFivePerPage() {
+        List<String> big = releasedTags(REAL).stream().filter(t -> taggedWith(REAL, t).size() > 5).toList();
+        assertThat(big).as("a tag with more than five posts").isNotEmpty();
+        for (String tag : big) {
+            List<String> expected = taggedWith(REAL, tag).stream().map(Post::path).toList();
+            List<String> shown = new ArrayList<>();
+            for (int n = 1; n <= (expected.size() + 4) / 5; n++) {
+                List<String> cards = cardLinks(get(page("/tags/" + tag + "/", n)));
+                assertThat(cards).as("%s page %d", tag, n).hasSize(Math.min(5, expected.size() - shown.size()));
+                shown.addAll(cards);
+            }
+            assertThat(shown).as(tag).isEqualTo(expected);
+        }
     }
 }

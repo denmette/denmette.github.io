@@ -26,6 +26,7 @@ public class BuiltSiteCheckSteps {
 
     private Path out;
     private Path liveSitemap;
+    private Path sources;
 
     private static List<String> hugoImageAddresses() throws Exception {
         return Files.readAllLines(LEGACY_IMAGES).stream().filter(l -> !l.isBlank() && !l.startsWith("#"))
@@ -103,6 +104,38 @@ public class BuiltSiteCheckSteps {
     public void liveSitemapEmpty() throws Exception {
         liveSitemap = run.folder("live-sitemap").resolve("sitemap.xml");
         write(liveSitemap, "");
+    }
+
+    @Given("the built site has the tag page {string} and its feed")
+    public void tagPageWithFeed(String path) throws Exception {
+        write(out.resolve(path.substring(1) + "index.html"), "<p>tag</p>");
+        write(out.resolve(path.substring(1) + "index.xml"), "<rss/>");
+    }
+
+    @Given("the built site has the tag page {string} without its feed")
+    public void tagPageWithoutFeed(String path) throws Exception {
+        write(out.resolve(path.substring(1) + "index.html"), "<p>tag</p>");
+    }
+
+    @Given("the feed of the built site lists {string}, which is not in the build")
+    public void feedListsNowhere(String path) throws Exception {
+        write(out.resolve("index.xml"), "<rss><channel><item><link>https://casteels.dev" + path
+                + "</link></item></channel></rss>");
+    }
+
+    @Given("the sources have the post {string} with the tag {string}, {word}")
+    public void sourcePost(String slug, String tag, String state) throws Exception {
+        sources = sources == null ? run.folder("sources") : sources;
+        String date = state.equals("dated-in-the-future") ? "2099-01-01" : "2026-01-01";
+        write(sources.resolve("content/posts/" + date + "-" + slug + "/index.adoc"), "---\ntitle: x\nslug: \"" + slug
+                + "\"\ndate: " + date + "\ndraft: " + state.equals("draft") + "\ntags: [" + tag + "]\n---\n\nTekst.\n");
+    }
+
+    @When("the links of the built site are checked against the live sitemap and the sources")
+    public void checkLinksAgainstLiveAndSources() throws Exception {
+        run.needs("jbang");
+        run.ran(ScriptRunner.jbang(Path.of("."), "validate/BuiltSite.java", out.toString(), liveSitemap.toString(),
+                sources.toString()));
     }
 
     @When("the links of the built site are checked")

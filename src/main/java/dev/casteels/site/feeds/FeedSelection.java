@@ -20,6 +20,7 @@ class FeedSelection {
     @Produces
     @Singleton
     RoqSelection tagFeeds() {
+        // UC-010 BR-001: the feed of every tag of a published post is generated at its address.
         return new RoqSelection(Posts.tagKeysInUse(site).stream()
                 .map(tag -> SelectedPath.builder().path(Feeds.tagFeedPath(tag)).build()).toList());
     }

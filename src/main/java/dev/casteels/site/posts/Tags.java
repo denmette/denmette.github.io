@@ -18,13 +18,17 @@ public record Tags(Map<String, Tag> tags) {
     public record Tag(String title, String description) {
     }
 
-    /** The entry of a tag, or one with the tag's own name as title (UC-003 BR-004). */
+    /**
+     * The entry of a tag: every tag has a title and a description (UC-003 BR-002). A tag without an entry never reaches
+     * the build, the publication check stops it (UC-007 BR-003); here it stops the build too.
+     */
+    // UC-003 BR-002: every tag has a title and a description for its page, kept in the tag list.
     public Tag of(String key) {
         Tag tag = tags == null ? null : tags.get(key);
-        if (tag != null && tag.title() != null && !tag.title().isBlank()) {
-            return tag;
+        if (tag == null) {
+            throw new IllegalStateException("the tag '" + key + "' is not in data/tags.yml");
         }
-        return new Tag(Posts.humanize(key), tag == null ? null : tag.description());
+        return tag;
     }
 
     /** The title of a tag, as its page shows it. */

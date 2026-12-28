@@ -31,8 +31,6 @@ public final class Posts {
     private static final int RELATED = 2;
     /** Reading speed: words per minute, rounded up (UC-002 BR-001). */
     private static final int WORDS_PER_MINUTE = 213;
-    /** An automatic summary contains at most the first seventy words. */
-    private static final int SUMMARY_WORDS = 70;
 
     private static final Locale DUTCH = Locale.forLanguageTag("nl-BE");
     private static final Pattern BLOCK_TAGS = Pattern.compile(
@@ -59,7 +57,7 @@ public final class Posts {
         return page instanceof DocumentPage d && POSTS.equals(d.collectionId());
     }
 
-    /** Published posts, newest first (UC-001 Step 2); drafts and future posts are not in the collection at all. */
+    /** Published posts, newest first (UC-001 Step 2); drafts and future posts are not in the collection at all (UC-007 BR-014). */
     public static List<DocumentPage> newestFirst(Site site) {
         RoqCollection posts = site.collections().get(POSTS);
         if (posts == null) {
@@ -135,19 +133,12 @@ public final class Posts {
         return (wordCount(page) + WORDS_PER_MINUTE - 1) / WORDS_PER_MINUTE;
     }
 
-    /** The post's own summary, else the first seventy words of its text (UC-001 BR-003). */
+    /** The post's summary, which every post has (UC-001 BR-003, UC-007 BR-003). */
+    // UC-001 BR-003: a post card shows the summary of the post itself, never a text made up from its words.
     @TemplateExtension
     public static String summary(Page page) {
         String own = page.data().getString("summary");
-        if (own != null && !own.isBlank()) {
-            return plain(own);
-        }
-        String text = plain(page.content());
-        String[] words = text.isEmpty() ? new String[0] : SPACES.split(text);
-        if (words.length <= SUMMARY_WORDS) {
-            return text;
-        }
-        return String.join(" ", List.of(words).subList(0, SUMMARY_WORDS)) + "…";
+        return own == null ? "" : plain(own);
     }
 
     /** The description in the front matter, else the summary; plain text (UC-005 BR-002). */
@@ -187,21 +178,6 @@ public final class Posts {
         String key = java.text.Normalizer.normalize(tag.strip().toLowerCase(Locale.ROOT), java.text.Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "");
         return key.replaceAll("[^a-z0-9]+", "-").replaceAll("(^-|-$)", "");
-    }
-
-    /** "home-automation" → "Home Automation": the title of a tag without entry in data/tags.yml (UC-003 BR-004). */
-    static String humanize(String key) {
-        StringBuilder title = new StringBuilder();
-        for (String word : key.replace('-', ' ').split(" ")) {
-            if (word.isEmpty()) {
-                continue;
-            }
-            if (!title.isEmpty()) {
-                title.append(' ');
-            }
-            title.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
-        }
-        return title.toString();
     }
 
     /** Published posts with a tag, newest first (UC-003 Step 2). */

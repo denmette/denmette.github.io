@@ -1,7 +1,7 @@
 # Accessibility checklist
 
-The site meets WCAG 2.2 level A and AA (UC-001 BR-006). Everything below marked **automated** is checked on every
-page of the built site, in light and dark mode, by the `@built-site` scenarios of `UC-001-browse-posts.feature`
+The site meets WCAG 2.2 level A and AA (NFR-001). Everything below marked **automated** is checked on every
+page of the built site, in light and dark mode, by the `@built-site` scenarios of `NFR-001-accessibility.feature`
 (`AccessibilitySteps`). They run in CI on every pull request and before every deploy, and a failure stops both. Run them
 locally with:
 

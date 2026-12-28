@@ -1,0 +1,17 @@
+---
+title: "Alleen"
+description: "Beschrijving van Alleen."
+summary: "Samenvatting van Alleen."
+author: "Maarten"
+date: 2026-01-01
+lastmod: 2026-01-01
+slug: "202601-alleen"
+draft: false
+tags: [alpha]
+cover:
+  image: "cover.webp"
+  alt: "Een groen vlak"
+images: ["cover.webp"]
+---
+
+De enige post van deze site.

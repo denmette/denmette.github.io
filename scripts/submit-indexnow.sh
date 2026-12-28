@@ -144,16 +144,17 @@ print(json.dumps(urls))
 
   local response body
   body="$(mktemp)"
-  response=$("$CURL_BIN" -s -o "$body" -w "%{http_code}" -X POST "https://api.indexnow.org/indexnow" \
+  # UC-007 A14: no answer at all (a timeout, no connection) is a refusal as well, reported below with every address.
+  response=$("$CURL_BIN" -s --max-time 30 -o "$body" -w "%{http_code}" -X POST "https://api.indexnow.org/indexnow" \
     -H "Content-Type: application/json; charset=utf-8" \
     -d "{
       \"host\": \"${HOST}\",
       \"key\": \"${KEY}\",
       \"keyLocation\": \"https://${HOST}/${KEY}.txt\",
       \"urlList\": ${url_list_json}
-    }")
+    }") || response=""
 
-  log "IndexNow response code: ${response}"
+  log "IndexNow response code: ${response:-none (no answer)}"
   RESPONSE="$response"
   cat "$body" 2>/dev/null || true
   rm -f "$body"
@@ -166,6 +167,9 @@ print(json.dumps(urls))
   fi
 
   log "⚠️  Unexpected response code. Check key file is reachable at https://${HOST}/${KEY}.txt"
+  # UC-007 A14: the Search Engine did not accept these addresses; none of them is recorded as told.
+  log "Not accepted by IndexNow:"
+  printf '%s\n' "$urls" | sed '/^$/d' | sed 's/^/  - /'
   return 1
 }
 
@@ -410,6 +414,6 @@ if submit_urls "$FINAL_URLS"; then
   printf '%s\n' "$UPDATED_STATE" > "$STATE_FILE"
   exit 0
 else
-  RESULT="Submitting ${COUNT} address(es) failed: IndexNow answered ${RESPONSE:-nothing}. Nothing was recorded, so the next run tries them again."
+  RESULT="IndexNow did not accept ${COUNT} address(es) (it answered ${RESPONSE:-nothing}), listed below. Nothing was recorded, so the next run tries them again."
   exit 1
 fi
