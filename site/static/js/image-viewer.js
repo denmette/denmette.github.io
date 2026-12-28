@@ -14,7 +14,7 @@
   dialog.innerHTML =
     '<button type="button" class="image-viewer-close" data-image-viewer-close autofocus>' +
     '<span aria-hidden="true">&times;</span><span class="sr-only">Sluit de afbeelding</span></button>' +
-    '<img class="image-viewer-image" decoding="async" alt="" />';
+    '<img class="image-viewer-image" decoding="async" alt="Vergrote afbeelding" />';
   document.body.appendChild(dialog);
 
   var image = dialog.querySelector("img");
